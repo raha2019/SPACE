@@ -1,0 +1,108 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "emco-emcomill-e350",
+  "rev": 1,
+  "category": "cnc",
+  "label": "EMCO EMCOMILL E350 3-axis CNC machining center",
+  "short": "E350",
+  "make": "EMCO",
+  "model": "EMCOMILL E350",
+  "elementClass": "tool",
+  "widthFt": 5.25,
+  "depthFt": 5.58,
+  "risk": 4,
+  "noiseDba": 75,
+  "usageShare": 0.25,
+  "flammability": 1,
+  "fumes": 1,
+  "chemical": 2,
+  "ppe": [
+    "eye",
+    "hearing",
+    "closedtoe",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Doors closed while the spindle runs; never reach in near a turning tool or the tool changer; chips with a brush or the chip conveyor, not hands; manage coolant mist and skin contact; compressed air and power off before service.",
+  "specs": {
+    "widthIn": 62.99,
+    "depthIn": 66.93,
+    "heightIn": 86.61,
+    "weightLb": 4343,
+    "power": "9 kVA connected load; 6.8 kW (9.1 hp) spindle drive (S6); 6 bar compressed air required. Supply voltage not given in the brochure: a 3-phase industrial supply, confirm with EMCO.",
+    "workArea": "350 x 250 x 300 mm travels (13.8 x 9.8 x 11.8 in, X/Y/Z); 520 x 300 mm clamping area (20.5 x 11.8 in); 100 kg (220 lb) max table load; spindle nose to table 120-420 mm",
+    "other": "ISO 30 (DIN 69871) direct-drive spindle, 50-10,000 rpm, 34 Nm. 20-station drum magazine with dual-gripper changer, 2.5 s tool to tool; tools up to 63 (80) mm dia, 200 mm long, 5 kg. Rapids 24 m/min. Siemens or Heidenhain control. Gray cast-iron frame, fully enclosed. Options: 4th axis rotary table, electronic handwheel, tool/workpiece probing, automatic door, signal lamp, chip conveyor (adds length per the installation plan). Brochure lists height 1,980 mm (78 in); the current product page lists 2,200 mm (86.6 in)."
+  },
+  "sources": [
+    "https://emco-world.com/en/products/milling/emcomill-e-series/emcomill-e350.html",
+    "https://www.emco-world.com/fileadmin/user_upload/_Group/Brochures_PDFs/PDFs_Fr%C3%A4sen/EMCOMILL_E-Serie/CNC_Milling_Machine_EMCOMILL_E350.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://emco-world.com/en/products/milling/emcomill-e-series/emcomill-e350.html"
+    },
+    {
+      "label": "Brochure with technical data and installation plan",
+      "url": "https://www.emco-world.com/fileadmin/user_upload/_Group/Brochures_PDFs/PDFs_Fr%C3%A4sen/EMCOMILL_E-Serie/CNC_Milling_Machine_EMCOMILL_E350.pdf"
+    }
+  ],
+  "valueNotes": "Model confirmed: \"EMCO E350\" with a 9.1 hp spindle and 20-tool changer matches the EMCOMILL E350 (6.8 kW spindle, 20-station magazine). Footprint 1,600 x 1,700 mm (W x D), weight 1,970 kg, travels, spindle, magazine and the 9 kVA connected load come from EMCO's product page and English brochure (EN9069 03/23). Height uses the product page's 2,200 mm; the brochure gives 1,980 mm. Supply voltage and noise are not published. noiseDba is estimated: the Tormach 1100M (2 hp) is published at 70 dB(A) not cutting; this enclosed 9 hp VMC is set at 75 dB(A) for cutting with coolant. Ratings, usageShare and the water block are copied from the Tormach 1100MX file. Work zones (operator 3 ft in front, maintenance 2.5 ft behind) are PLACEHOLDER sizes kept from the Tormach file; check them against the installation plan and your space. The optional chip conveyor sticks out past this footprint.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 76.882,
+        "w": 100,
+        "h": 53.763
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -72.401,
+        "w": 100,
+        "h": 44.803
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "water": {
+    "drain": false,
+    "leak": 1
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

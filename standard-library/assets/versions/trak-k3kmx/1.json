@@ -1,0 +1,108 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "trak-k3kmx",
+  "rev": 1,
+  "category": "cnc",
+  "label": "TRAK K3KMX knee mill with ProtoTRAK KMX CNC",
+  "short": "TRAK K3",
+  "make": "TRAK Machine Tools (Southwestern Industries)",
+  "model": "K3KMX (K3 knee mill, ProtoTRAK KMX control)",
+  "elementClass": "tool",
+  "widthFt": 8.58,
+  "depthFt": 6.5,
+  "risk": 4,
+  "noiseDba": 80,
+  "usageShare": 0.2,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "noLoose",
+    "closedtoe",
+    "training"
+  ],
+  "safetyPractices": "Safety glasses; clamp the work; remove the drawbar wrench; no gloves, jewelry or loose sleeves near the cutter, long hair tied back; stop the spindle before measuring or clearing chips; in CNC mode keep hands clear and the E-stop in reach.",
+  "specs": {
+    "widthIn": 103,
+    "depthIn": 78,
+    "heightIn": 87,
+    "weightLb": 2800,
+    "power": "Machine 208 V or 480 V 3-phase, 8.5 A / 4.25 A; ProtoTRAK KMX control 110 V single-phase, 10 A",
+    "workArea": "10 x 50 in table; travels X 32 in, Y (saddle) 16 in, knee 16 in, quill 5 in; 850 lb max workpiece",
+    "other": "3 HP R8 spindle, 60-500 / 600-4,200 rpm (two ranges); head tilts 45 deg front/back and 90 deg left/right; 3.375 in quill. Precision ballscrews on table and saddle; 2-axis CNC (3-axis DRO) or 3-axis CNC versions. K3RMX (ProtoTRAK RMX control): same 78 x 103 in footprint, 92 in high, 2,816 lb, 208 V 3-phase 11 A."
+  },
+  "sources": [
+    "https://www.oist.jp/equipment/eng-m048",
+    "https://www.manualslib.com/manual/1861356/Trak-K3kmx.html",
+    "https://docs.make.rit.edu/Atrium%20Makerspace/Metal%20Shop%20Machines/Trak%20K3%20KMX/"
+  ],
+  "docs": [
+    {
+      "label": "K3KMX safety, programming, operating and care manual (ManualsLib)",
+      "url": "https://www.manualslib.com/manual/1861356/Trak-K3kmx.html"
+    },
+    {
+      "label": "K3KMX / K3RMX spec table (OIST equipment page)",
+      "url": "https://www.oist.jp/equipment/eng-m048"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: \"TRAK K3\" is Southwestern Industries' K3 knee mill, sold with a ProtoTRAK control; the KMX control (K3KMX) is assumed, the most common recent version. The newer K3RMX shares the footprint (see other). Footprint 78 x 103 in (the 103 in width includes the table at full travel), height, weight, power, spindle, table and travels from the K3KMX/K3RMX spec table on OIST's equipment page (copied from the maker's sheet); Southwestern Industries' own site refused automated access. noiseDba is estimated: no published figure; set at 80 dB(A), between the generic knee mill (85) and the Bridgeport Series I estimate (75). Ratings and usageShare are copied from the generic vertical mill; chemical 1 (cutting fluid) as on the Bridgeport file, since the generic has none. Work zones keep the generic's sizes in feet (5 ft wide, 3 ft in front for the operator, 2.5 ft behind) and are PLACEHOLDER; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 73.077,
+        "w": 58.275,
+        "h": 46.154
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -69.231,
+        "w": 58.275,
+        "h": 38.462
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "water": {
+    "drain": false,
+    "leak": 1
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

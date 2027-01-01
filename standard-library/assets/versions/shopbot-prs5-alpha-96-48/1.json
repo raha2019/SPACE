@@ -1,0 +1,92 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "shopbot-prs5-alpha-96-48",
+  "rev": 1,
+  "category": "cnc",
+  "label": "ShopBot PRS5 Alpha 96-48 CNC router",
+  "short": "PRS5 96x48",
+  "make": "ShopBot Tools",
+  "model": "PRS5 Alpha 96-48",
+  "elementClass": "tool",
+  "widthFt": 10,
+  "depthFt": 6.6,
+  "risk": 4,
+  "noiseDba": 85,
+  "usageShare": 0.3,
+  "flammability": 2,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "closedtoe",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Dust collection on before cutting; stay at the machine with the E-stop in reach; hold-downs checked before every job; hearing protection while the spindle runs.",
+  "specs": {
+    "widthIn": 120,
+    "depthIn": 79,
+    "heightIn": 67,
+    "power": "220 V single-phase, 230 V 3-phase or 380/460 V 3-phase depending on tool and configuration; licensed electrician required",
+    "workArea": "103 x 49 x 8 in cut/movement area",
+    "other": "Closed-loop steppers, rack and pinion; 720 in/min cutting, 1,800 in/min rapids. Dust skirt ready for a dust collector; vacuum hold-down options. Ships as four modules."
+  },
+  "sources": [
+    "https://shopbottools.com/wp-content/uploads/2024/12/PRS5AlphaSpecSheet_DEC2024.pdf"
+  ],
+  "valueNotes": "SUBSTITUTED: ShopBot's current spec sheet (Dec 2024) is for the PRS5 Alpha, which replaces the PRSalpha. Footprint 120 x 79 x 67 in for the 96-48 and the electrical options come from that sheet. Weight is not published, so weightLb is omitted. noiseDba is estimated (no published figure; router spindle plus dust collection). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 72.727,
+        "w": 100,
+        "h": 45.455
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -65.152,
+        "w": 100,
+        "h": 30.303
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

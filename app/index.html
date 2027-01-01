@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="brand/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="brand/icon-small.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="brand/icon-180.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta name="theme-color" content="#2563d8" />
+<meta name="description" content="SPACE plans makerspaces: draw the rooms, place the equipment, and check the layout for safety and accessibility." />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<script>
+  /* Colour theme: the saved choice, else light (matches the plan editor). Set before
+     the first paint so the page never flashes the other theme. */
+  (function(){ var t = null; try { t = localStorage.getItem("space.theme"); } catch(e) {}
+    document.documentElement.dataset.theme = (t === "dark" || t === "light") ? t : "light"; })();
+</script>
+<title>SPACE — Makerspace layout &amp; safety</title>
+<link rel="stylesheet" href="css/theme.css?v=63">
+<link rel="stylesheet" href="css/layout.css?v=63">
+<link rel="stylesheet" href="css/components.css?v=63">
+<link rel="stylesheet" href="css/stage.css?v=63">
+<link rel="stylesheet" href="css/sim.css?v=63">
+<link rel="stylesheet" href="css/shell.css?v=63">
+<link rel="stylesheet" href="css/light.css?v=63">
+<link rel="stylesheet" href="css/project.css?v=63">
+</head>
+<body>
+
+<!-- ============== TOP BAR ==============
+     One row: identity · layout alternatives · actions. Rarely used actions
+     (Element Builder, reset, floor-plan file, project details, about) live
+     in the "···" menu. Menus are wired by js/shell.js. -->
+<header class="topbar">
+  <div class="tb-id">
+    <a class="tb-brand" href="#/projects" title="All projects" data-brand="logo" data-brand-height="16">SPACE</a>
+    <span class="hdr-edit tb-project" id="piProject" contenteditable="true" spellcheck="false" title="Project name — click to edit"></span>
+    <span class="tb-meta" id="topMeta"></span>
+  </div>
+  <nav class="tb-proj" id="projNav" aria-label="Project views">
+    <a href="#/equipment" data-route="equipment">Equipment</a><a href="#/layout" data-route="layout">Layout &amp; analysis</a>
+  </nav>
+  <nav class="tb-alts" aria-label="Layout alternatives">
+    <div class="tabs" id="tabs">
+      <button data-preset="current" class="active">Current Layout</button>
+    </div>
+    <button class="tb-icon" id="addAltBtn" aria-label="Add a configuration" title="Add a configuration: a copy of the one shown, or the floor plan only">+</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tb-actions">
+    <input type="file" id="importImageInput" accept="image/png,image/jpeg,image/jpg,image/svg+xml,image/webp,image/gif,.png,.jpg,.jpeg,.svg,.webp,.gif,.dxf,.dwg" style="display:none" />
+    <input type="file" id="importConfigInput" accept="application/json,.json" style="display:none" />
+    <button class="btn primary tb-btn" id="engineOpenBtn" title="Draw and edit rooms, walls, doors and windows, and place tools, in the full-screen plan editor">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21h4L19 9l-4-4L3 17v4z"/><path d="M14 6l4 4"/></svg>Edit plan</button>
+    <div class="menu-wrap">
+      <button class="btn tb-btn" id="optimizeLayoutBtn" data-menu="optimizeMenu" aria-haspopup="menu" aria-expanded="false" title="Improve the layout automatically">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>Optimize</button>
+      <div class="pop-menu pm-wide pm-right" id="optimizeMenu" role="menu" hidden>
+        <button role="menuitem" class="pm-item" id="optQuickBtn">
+          <b>Quick arrange</b><span>Rearranges the unlocked tools inside the selected rooms to raise the weighted score. Asks before applying.</span></button>
+        <button role="menuitem" class="pm-item" id="simMosaBtn">
+          <b>Explore trade-offs (MOSA)</b><span>Searches for layouts that balance ADA, egress and noise. Pick one from the results under Analysis.</span></button>
+      </div>
+    </div>
+    <div class="menu-wrap">
+      <button class="btn tb-btn tb-icon-btn" id="moreBtn" data-menu="moreMenu" aria-haspopup="menu" aria-expanded="false" aria-label="More actions" title="More">···</button>
+      <div class="pop-menu pm-right" id="moreMenu" role="menu" hidden>
+        <button role="menuitem" class="pm-item" id="importProjectBtn" title="Import a project: a floor-plan image (optional) and a project file">Import project…</button>
+        <button role="menuitem" class="pm-item" id="exportBtn" title="Export this project as one file (every floor plan and its image included) that you can import later">Export project</button>
+        <button role="menuitem" class="pm-item" id="reportBtn" title="A PDF of the facility: pick the floor plans and configurations (all, at first); the scores and how they were built, every issue, each heatmap over the plan with its code checks, and the equipment list">Export report (PDF)…</button>
+        <div class="pm-section pm-layout-only">
+        <button role="menuitem" class="pm-item" id="removeAltBtn">Delete this configuration</button>
+        </div>
+        <div class="pm-section" id="menuFloorPlan" hidden>
+          <div class="pm-h">Floor plan · <span id="fpName">—</span></div>
+          <button role="menuitem" class="pm-item" id="fpDownload">Download image</button>
+          <button role="menuitem" class="pm-item" id="fpRecalibrate">Recalibrate scale</button>
+          <button role="menuitem" class="pm-item danger" id="fpClear">Remove floor plan</button>
+        </div>
+        <div class="pm-section" id="menuConfig" hidden>
+          <div class="pm-h">Imported file · <span id="csName">—</span></div>
+          <button role="menuitem" class="pm-item" id="cfgDownload">Download imported file</button>
+          <button role="menuitem" class="pm-item danger" id="csClear">Clear imported configuration</button>
+        </div>
+        <div class="pm-section">
+          <button role="menuitem" class="pm-item" id="themeToggle">Switch to dark mode</button>
+          <button role="menuitem" class="pm-item" id="aboutBtn">About &amp; disclaimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Projects home, Equipment, Rooms and Asset list pages (js/projects.js, js/project_views.js).
+     The Layout & analysis page is the workspace below. -->
+<div id="pvRoot" class="pv" hidden></div>
+
+<!-- Disclaimer: shown on first visit until acknowledged; reopened from ··· → About & disclaimer,
+     the line under the analysis column, and the Code checks report. Text mirrored in docs/DISCLAIMER.md. -->
+<div class="modal-backdrop" id="disclaimerBackdrop">
+  <div class="modal disc-modal" role="dialog" aria-modal="true" aria-labelledby="discTitle">
+    <div class="modal-hdr">
+      <h2 id="discTitle">Recommendations only</h2>
+      <span class="mh-sub">Please read before relying on any result</span>
+      <button class="mh-close" id="discClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body disc-body">
+      <p><b>SPACE gives layout recommendations, not approvals.</b> Its scores, heatmaps, code checks and optimizer suggestions are estimates from simplified models and from the values entered for each element. They are not certified, they are not a code review, and they are not a substitute for:</p>
+      <ul>
+        <li>the building, fire, accessibility, electrical and workplace-safety codes and regulations that apply to your space, in the editions your jurisdiction has adopted;</li>
+        <li>review and approval by the authority having jurisdiction, such as your building official or fire marshal;</li>
+        <li>advice from qualified professionals, such as an architect, engineer, industrial hygienist or safety officer;</li>
+        <li>each manufacturer's installation, clearance and ventilation requirements.</li>
+      </ul>
+      <p>Values in the asset library come from published specs or are estimates. They may be out of date and may not match your machines. Check every result on site, and with the people above, before you build, buy or move equipment, or open the space. You use SPACE and its results at your own risk.</p>
+      <p class="disc-proto">SPACE is a research prototype for testing a safety and accessibility scoring framework. Element zones, risk levels and weights are preliminary and should be calibrated with on-site measurements, staff feedback and observation.</p>
+    </div>
+    <div class="modal-ftr"><button class="btn primary" id="discAck">I understand</button></div>
+  </div>
+</div>
+
+<!-- ============== WORKSPACE: elements · plan · analysis ============== -->
+<div class="workspace" id="appGrid">
+
+  <aside class="ws-left" aria-label="Elements and simulation settings">
+    <section class="card el-card" id="elementsCard">
+      <div class="el-tabs" role="tablist" aria-label="Element lists">
+        <button role="tab" class="el-tab" data-eltab="tools" aria-selected="true">Tools <span class="el-tab-n" id="elTabToolsN">0</span></button>
+        <button role="tab" class="el-tab" data-eltab="plan" aria-selected="false">Plan <span class="el-tab-n" id="elTabPlanN">0</span></button>
+      </div>
+      <div class="el-scope-row">
+        <select id="elScope" class="el-scope" aria-label="Show tools from" title="Show the whole project, this floor plan or one room"></select>
+      </div>
+      <div class="el-filter-row">
+        <input type="search" id="elFilter" placeholder="Filter…" aria-label="Filter elements" autocomplete="off" />
+        <select id="elementsSort" class="el-sort" aria-label="Group tools by" title="Group tools by">
+          <option value="risk">By risk</option>
+          <option value="category">By category</option>
+        </select>
+      </div>
+      <div class="body" id="elementsBody">
+        <div class="elements-list" id="elementsList"></div>
+      </div>
+      <div class="el-foot">
+        <span id="elementCountPill"></span>
+        <button type="button" class="link-btn" id="elEditPlanLink" title="Add, move, resize or edit elements in the plan editor">Edit in plan</button>
+      </div>
+    </section>
+
+    <!-- Simulation settings, folded away. Wired by wireAnalysisPanel(). -->
+    <details class="card settings-card" id="analysisCard">
+      <summary>
+        <span class="set-title">Simulation settings<span class="set-sub" id="settingsSummary"></span></span>
+        <svg class="set-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </summary>
+      <div class="body">
+        <div class="an-section">
+          <div class="ctrl an-toggle" title="Re-run the heatmap shown after every layout change">
+            <span>Live update</span>
+            <div class="switch" id="analysisLiveSwitch"></div>
+          </div>
+          <label class="an-field" title="Which machines' operator and kickback zones count: the ones marked Active use in the Elements list, or every machine at once. They feed the Work zones checks and block walking routes in the ADA and egress heatmaps. Maintenance zones and table / shelf zones always count.">
+            <span>Operator zones count</span>
+            <select id="workZoneMode" class="ds-select">
+              <option value="active">Machines in active use</option>
+              <option value="worst">Every machine (worst case)</option>
+            </select>
+          </label>
+          <label class="an-field" title="The traffic dataset the score's congestion assumption comes from">
+            <span>Expected traffic</span>
+            <select id="analysisTrafficMode" class="ds-select"></select>
+          </label>
+          <div class="tl-info" id="trafficLevelNote"></div>
+        </div>
+        <div class="an-section">
+          <div class="an-label">Heatmap resolution</div>
+          <div class="an-slider-row">
+            <span>finer</span>
+            <input type="range" id="simResSlider" min="0.25" max="6" step="0.05" value="1" aria-label="Heatmap resolution" />
+            <span>coarser</span>
+          </div>
+          <div class="an-readout" id="simResReadout"></div>
+        </div>
+        <div class="an-section">
+          <div class="an-label">Analyze rooms</div>
+          <div class="an-rooms" id="anRooms"></div>
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <main class="ws-mid">
+    <section class="card stage-card" aria-label="Layout">
+      <div class="plan-bar" id="planBar" aria-label="Floor plans"></div>
+      <div class="stage-toolbar">
+        <div class="mode-seg" role="tablist" aria-label="Plan view">
+          <button role="tab" class="on" data-viewmode="analysis" aria-selected="true" title="Safety and accessibility heatmaps">Analysis</button>
+          <button role="tab" data-viewmode="traffic" aria-selected="false" title="Play back a traffic dataset (sign-in / sign-out log)">Traffic</button>
+        </div>
+        <div class="tb-analysis" id="analysisTools">
+        <span class="st-label" id="hmLabel">Heatmap</span>
+        <div class="hm-chips" role="group" aria-labelledby="hmLabel">
+          <button class="hm-chip sim-active" id="simClearBtn" title="Hide the heatmaps and their results">None</button>
+          <button class="hm-chip" id="simAdaBtn"    title="Corridor width + door clearance vs ADA Standards (2010): fail / marginal / OK">ADA</button>
+          <button class="hm-chip" id="simEgressBtn" title="Travel distance to the nearest exit, occupant load and exit capacity (NFPA 101), dead ends">Egress</button>
+          <button class="hm-chip" id="simFireBtn"   title="Each tool's fire hazard vs. fire-extinguisher coverage">Fire</button>
+          <button class="hm-chip" id="simNoiseBtn"  title="Expected noise level from each tool's operating dBA and schedule, with OSHA bands">Noise</button>
+          <button class="hm-chip" id="simFumesBtn"  title="Fume / odor dispersion vs. fume-hood capture">Fumes</button>
+          <button class="hm-chip" id="simZonesBtn"  title="Work zones: operators with room to stand, shared operator space, kickback paths over people, maintenance zones kept clear, table access">Zones</button>
+          <button class="hm-chip" id="simAllBtn"    title="Run all five and show every heatmap at once">All</button>
+        </div>
+        </div>
+        <div class="tb-traffic" id="trafficTools" hidden>
+          <label class="st-label" for="trafficDataset">Dataset</label>
+          <select id="trafficDataset" class="ds-select"></select>
+          <button type="button" class="btn tb-btn" id="trafficManageBtn">Manage datasets…</button>
+        </div>
+        <div class="spacer"></div>
+        <div class="menu-wrap">
+          <button class="btn tb-btn" data-menu="viewMenu" aria-haspopup="menu" aria-expanded="false">View
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="pop-menu pm-right" id="viewMenu" role="menu" hidden>
+            <div class="ctrl pm-toggle" title="Overlay an X/Y coordinate grid"><span>Grid</span><div class="switch" id="showGrid"></div></div>
+            <div class="ctrl pm-toggle" title="Show element names and outlines"><span>Labels</span><div class="switch on" id="showLabels"></div></div>
+            <div class="ctrl pm-toggle" title="Hide operator / maintenance / material / kickback zones"><span>Tools only</span><div class="switch" id="showToolsOnly"></div></div>
+            <div class="ctrl pm-toggle" title="Click two points to read the real distance between them"><span>Measure</span><div class="switch" id="measureTool"></div></div>
+            <div class="ctrl pm-toggle" title="Show or hide the left panel (elements and simulation settings)"><span>Left panel</span><div class="switch on" id="showSidebar"></div></div>
+            <div class="pm-h">Risk colours</div>
+            <div class="legend">
+              <span class="lg"><span class="sw" style="background:rgba(155,165,185,.5);border-color:rgba(220,225,235,.8)"></span>Fixed</span>
+              <span class="lg"><span class="sw" style="background:rgba(58,167,118,.5);border-color:rgba(58,167,118,.9)"></span>R1 Low</span>
+              <span class="lg"><span class="sw" style="background:rgba(109,177,90,.5);border-color:rgba(150,200,90,.9)"></span>R2 Moderate</span>
+              <span class="lg"><span class="sw" style="background:rgba(224,167,58,.5);border-color:rgba(240,180,60,.95)"></span>R3 Mod-high</span>
+              <span class="lg"><span class="sw" style="background:rgba(232,123,59,.5);border-color:rgba(240,140,60,.95)"></span>R4 High</span>
+              <span class="lg"><span class="sw" style="background:rgba(229,72,72,.55);border-color:rgba(255,90,90,.95)"></span>R5 Very high</span>
+            </div>
+            <div class="pm-note">This page is for viewing. To move or edit elements, use <b>Edit plan</b>.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Usage time-lapse player (shown by the "Usage" heatmap; js/sim_traffic.js) -->
+      <div class="tl-bar" id="trafficBar" hidden>
+        <button class="tl-play" id="tlPlay" aria-label="Play">▶</button>
+        <div class="tl-track">
+          <input type="range" id="tlSlider" min="0" max="0" value="0" aria-label="Time" />
+          <canvas id="tlSpark" aria-label="People in the space over time — click to jump" role="img"></canvas>
+        </div>
+        <span class="tl-time" id="tlTime">—</span>
+        <div class="tl-seg" role="group" aria-label="Heatmap layer">
+          <button data-tl-layer="people" class="on" aria-pressed="true" title="Where people are working during the step">People</button>
+          <button data-tl-layer="noise" aria-pressed="false" title="Noise from the machines in use during the step">Noise</button>
+          <button data-tl-layer="cumulative" aria-pressed="false" title="Person-hours accumulated since the log started">Total use</button>
+        </div>
+        <select id="tlStep" aria-label="Time step" title="Time step">
+          <option value="5">5 min</option><option value="15" selected>15 min</option><option value="30">30 min</option><option value="60">1 hour</option>
+        </select>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <div class="floor-tint"></div>
+          <!-- Region shading, flow lines and zone overlays are injected by JS -->
+        </div>
+
+        <!-- Element details (read-only; appears when an element is selected) -->
+        <div class="transform-panel info-card" id="transformPanel" role="dialog" aria-labelledby="tpTitle">
+          <div class="tp-hdr">
+            <span class="tp-title" id="tpTitle">—</span>
+            <button class="tp-close" id="tpClose" aria-label="Close" title="Close">×</button>
+          </div>
+          <div id="tpContent">
+            <div class="tp-rows" id="tpRows"></div>
+            <div class="tp-btn-row">
+              <button class="btn primary" id="tpEditInPlan" title="Move, resize or edit this element in the plan editor">Edit in plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="ws-right" aria-label="Analysis">
+    <!-- Score: the weighted score, the gate, one-line verdict, the five metrics. -->
+    <section class="card score-card" id="scoreCard">
+      <div class="sc-top">
+        <span class="score-big"><span id="overallScore">—</span><small>/ 100</small></span>
+        <span class="gate" id="gateBadge">—</span>
+        <span class="spacer"></span>
+        <button type="button" class="link-btn" id="weightsToggle" aria-expanded="false" title="Show the weight of each metric in the score">Weights</button>
+        <button type="button" class="link-btn" id="scReport" title="Download a PDF report of the whole facility (every floor plan): the scores, every issue, each heatmap with its code checks, and the equipment list">Report (PDF)</button>
+      </div>
+      <p class="sc-summary" id="statusSummary">—</p>
+      <div class="sc-metrics" id="metricsBody"></div>
+      <details class="score-math" id="scoreMath"><summary>Show the math</summary><div id="scoreMathBody"></div></details>
+    </section>
+
+    <!-- Code checks: the heatmaps as numbers against published limits (js/sim_checks.js). -->
+    <section class="card cc-card" id="codeChecksCard">
+      <h3>Code checks <span class="spacer"></span>
+        <button type="button" class="link-btn" id="ccRun" title="Recalculate from the current layout">Run</button>
+        <button type="button" class="btn" id="ccOpen">Open report</button></h3>
+      <div class="body" id="codeChecksBody"></div>
+    </section>
+
+    <!-- Results of the heatmap shown on the plan (hidden until one runs). -->
+    <section class="card" id="simResultsCard" style="display:none">
+      <h3>Results</h3>
+      <div class="body" id="simResults"></div>
+      <details class="sim-penalty" id="simPenaltyCard" style="display:none">
+        <summary>Effect on the score</summary>
+        <div class="body" id="simPenaltyBody"></div>
+      </details>
+    </section>
+
+    <p class="disc-line" role="note"><b>Recommendations only.</b> Not a certified code review or a substitute for the codes, officials and professionals that apply to your space. <button type="button" class="link-btn" data-disclaimer>Read the disclaimer</button></p>
+
+    <!-- Issues: every flag once, worst first; each opens to why + fix. -->
+    <section class="card" id="issuesCard">
+      <h3>Issues <span class="pill" id="flagCountPill">0</span>
+        <span class="issue-counts"><span class="ic crit"><b id="cnt-crit">0</b> critical</span><span class="ic warn"><b id="cnt-warn">0</b> warning</span><span class="ic notice"><b id="cnt-notice">0</b> notice</span></span>
+      </h3>
+      <div class="body">
+        <div class="warn-list" id="warnList"></div>
+      </div>
+    </section>
+
+  </aside>
+</div>
+
+<!-- ============================================================
+     CODE CHECKS REPORT (js/sim_checks.js)
+     ============================================================ -->
+<div class="modal-backdrop" id="codeChecksBackdrop">
+  <div class="modal wide cc-modal" role="dialog" aria-modal="true" aria-labelledby="ccTitle">
+    <div class="modal-hdr">
+      <h2 id="ccTitle">Code checks</h2>
+      <span class="mh-sub">Your layout's numbers against published limits, and how to check them in the room · <a href="docs/CODE_CHECKS.md" target="_blank" rel="noopener">Methods &amp; sources</a></span>
+      <button class="mh-close" id="ccClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="ccReportBody"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TRAFFIC DATASET MANAGER (js/sim_traffic.js)
+     ============================================================ -->
+<div class="modal-backdrop" id="newCfgBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newCfgTitle" style="max-width:460px">
+    <div class="modal-hdr">
+      <h2 id="newCfgTitle">New configuration</h2>
+      <button class="mh-close" id="newCfgClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <label class="cfg-field">Name <input type="text" id="newCfgName" maxlength="60" placeholder="e.g. XR_12_01_26_Proposed"></label>
+      <div class="cfg-choice" role="radiogroup" aria-label="Start from">
+        <label><input type="radio" name="newCfgMode" value="copy" checked><span><b>A copy of <span id="newCfgFromName">this configuration</span></b><small>The same equipment, placed the same way. Change what you like from there.</small></span></label>
+        <label><input type="radio" name="newCfgMode" value="plan"><span><b>The floor plan only</b><small>The same rooms, walls and equipment list, with nothing placed yet: every item waits in To place.</small></span></label>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn" id="newCfgCancel">Cancel</button>
+      <button class="btn primary" id="newCfgCreate">Create</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="trafficManagerBackdrop">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="modal-hdr">
+      <h2 id="tmTitle">Traffic datasets</h2>
+      <span class="mh-sub">Sign-in / sign-out logs to play back, and to set the score's expected traffic</span>
+      <button class="mh-close" id="tmClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="tm-actions">
+        <button type="button" class="btn primary" id="tmImport">Import dataset…</button>
+        <a href="docs/TRAFFIC_PROFILES.md" target="_blank" rel="noopener">Format guide</a>
+        <span class="tm-hint">CSV or JSON · one row per session: person, tool, sign_in, sign_out</span>
+        <input type="file" id="trafficFile" accept=".csv,.json,text/csv,application/json" multiple hidden />
+      </div>
+      <div id="tmList" class="tm-list"></div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn primary" id="tmDone">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ELEMENT BUILDER MODAL
+     ============================================================ -->
+<div class="modal-backdrop" id="elementBuilderBackdrop">
+  <div class="modal wide" role="dialog" aria-labelledby="ebTitle">
+    <div class="modal-hdr">
+      <h2 id="ebTitle">Element Builder</h2>
+      <span class="mh-sub" id="ebSubtitle">Choose what to create</span>
+      <button class="mh-close" id="ebClose" title="Close">×</button>
+    </div>
+
+    <!-- ===== SCREEN: CHOOSER ===== -->
+    <div class="modal-body builder-screen" id="screenChooser" style="display:block">
+      <div class="chooser-section-hdr">Create new</div>
+      <div class="chooser-grid">
+        <div class="chooser-card" data-choice="new-tool">
+          <div class="cc-icon">⚙</div>
+          <div class="cc-title">New Tool / Workstation</div>
+          <div class="cc-desc">Multi-shape footprint, principal axis, operator zones, risk vectors, and variable attributes.</div>
+        </div>
+        <div class="chooser-card" data-choice="new-structural">
+          <div class="cc-icon">▥</div>
+          <div class="cc-title">Draw Walls / Floor / Doors</div>
+          <div class="cc-desc">Open Edit plan to draw walls, rooms, doors and windows. Select a wall to make it a sound wall, false wall or construction line, or a window to set its glazing.</div>
+        </div>
+        <div class="chooser-card" data-choice="new-amenity">
+          <div class="cc-icon">⛑</div>
+          <div class="cc-title">Safety item or amenity</div>
+          <div class="cc-desc">Safety: extinguisher, eyewash, shower, first aid, fume hood or extractor, flammables cabinet. Amenities: sign-in kiosk, TV, sink, trash. Building: floor drain.</div>
+        </div>
+        <div class="chooser-card" data-choice="new-furniture">
+          <div class="cc-icon">▭</div>
+          <div class="cc-title">Table, shelf or storage</div>
+          <div class="cc-desc">A table, shelving unit, cart, cabinet or chair at the size you need. Tables, shelves and carts hold benchtop machines.</div>
+        </div>
+        <div class="chooser-card" data-choice="import-elements">
+          <div class="cc-icon">📥</div>
+          <div class="cc-title">Import elements file</div>
+          <div class="cc-desc">Load an elements-bundle JSON. Each definition is added as an editable element placed at (0, 0); positions can then be set via Import Configuration.</div>
+        </div>
+      </div>
+      <div class="chooser-section-hdr ce-hdr">Edit existing
+        <span class="ce-filters">
+          <select id="chooserScope" aria-label="Show elements in"></select>
+          <input type="search" id="chooserQ" placeholder="Search" aria-label="Search elements">
+        </span>
+      </div>
+      <div class="ce-count" id="chooserCount"></div>
+      <div class="custom-list" id="chooserExistingList"></div>
+      <input type="file" id="importElementsInput" accept="application/json,.json" style="display:none">
+    </div>
+
+    <!-- ===== SCREEN: TABLE / SHELF / STORAGE (furniture at any size) ===== -->
+    <div class="modal-body builder-screen" id="screenFurniture" style="display:none">
+      <div class="fu-form">
+        <div class="fu-row"><label>Type</label>
+          <div class="fu-seg" id="fuType" role="group" aria-label="Type">
+            <button type="button" data-k="table" class="on" aria-pressed="true">Table</button>
+            <button type="button" data-k="shelf" aria-pressed="false">Shelf</button>
+            <button type="button" data-k="cart" aria-pressed="false">Cart</button>
+            <button type="button" data-k="cabinet" aria-pressed="false">Cabinet</button>
+            <button type="button" data-k="chair" aria-pressed="false">Chair</button>
+            <button type="button" data-k="mat" aria-pressed="false">Mat</button>
+          </div></div>
+        <div class="fu-desc" id="fuTypeDesc"></div>
+        <div class="fu-row"><label for="fuW">Size</label>
+          <span class="fu-size"><input type="number" id="fuW" min="0.5" step="0.25" value="6" aria-label="Width"> × <input type="number" id="fuD" min="0.5" step="0.25" value="2.5" aria-label="Depth"> <span id="fuUnit">ft</span> <span class="fu-hint">width × depth</span></span></div>
+        <div class="fu-row"><label>Common sizes</label><div class="fu-presets" id="fuPresets"></div></div>
+        <div class="fu-row" id="fuActRow" style="display:none"><label>Activity zone</label>
+          <span class="fu-zone"><label class="fu-chk"><input type="checkbox" id="fuAct"> Safety cell</label>
+            <input type="number" id="fuActFt" min="0" max="20" step="0.5" value="3" aria-label="How far beyond the mat"> <span id="fuActUnit">ft</span> beyond it ·
+            <input type="number" id="fuActPpl" min="0" max="50" step="1" value="1" aria-label="People inside"> people ·
+            <label class="fu-chk"><input type="checkbox" id="fuActFence"> Fenced</label></span></div>
+        <div class="fu-desc" id="fuActDesc" style="display:none">A VR / AR space or a class area on this mat: closed to others while in use (Active use), nothing may stand in it, and walking routes go around it. Fenced blocks walking, ADA routes and egress at all times.</div>
+        <div class="fu-row" id="fuZoneRow"><label>Usable zone</label>
+          <span class="fu-zone"><span class="fu-seg fu-sides" id="fuSides" role="group" aria-label="Sides people use">
+            <button type="button" data-side="front" aria-pressed="false">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button>
+            <button type="button" data-side="left" aria-pressed="false">Left end</button><button type="button" data-side="right" aria-pressed="false">Right end</button></span>
+            <input type="number" id="fuZoneD" min="0.5" max="10" step="0.25" value="2.5" aria-label="Zone depth"> <span id="fuZoneUnit">ft</span> deep</span></div>
+        <div class="fu-desc" id="fuZoneDesc" data-hide-mat>Where people stand or sit to use it. Other machines and furniture in it are flagged; chairs and walls aren't, but they lower its accessibility.</div>
+        <div class="fu-row"><label for="fuName">Name</label><input type="text" id="fuName" maxlength="60" placeholder="Table 6 × 2.5 ft"></div>
+        <div class="fu-row" id="fuStoreRow"><label for="fuStore">Stored on it</label><select id="fuStore"></select></div>
+        <div class="fu-row"><label for="fuQty">How many</label><input type="number" id="fuQty" min="1" max="50" step="1" value="1"></div>
+        <div class="fu-row"><label for="fuRoom">Equipment list room</label><select id="fuRoom"></select></div>
+        <div class="fu-acts"><button type="button" class="btn primary" id="fuCreate">Create</button><span class="fu-hint" id="fuAfter"></span></div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: TOOL BUILDER (existing tabs) ===== -->
+    <div class="builder-screen" id="screenTool" style="display:none">
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="basic">Basic</button>
+        <button class="modal-tab" data-tab="footprint">Footprint &amp; Axis</button>
+        <button class="modal-tab" data-tab="zones">Operator / Risk Zones</button>
+        <button class="modal-tab" data-tab="attrs">Variable Attributes</button>
+        <button class="modal-tab" data-tab="export">Export</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="ebEditBanner" class="edit-banner" style="display:none">
+          <span>✎</span>
+          <span>Editing existing element — changes will overwrite the current definition.</span>
+          <button class="eb-x" id="ebExitEdit" title="Back to chooser">×</button>
+        </div>
+
+      <!-- TAB 1: BASIC -->
+      <div class="tab-panel active" data-tab="basic">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="ebLabel">Name (full label)</label>
+            <input type="text" id="ebLabel" placeholder="e.g. Vinyl Cutter Station" maxlength="60" />
+          </div>
+          <div class="form-field full">
+            <label for="ebDescription">Description (optional)</label>
+            <textarea id="ebDescription" placeholder="Notes about this tool — capabilities, materials, certifications required, etc." rows="2" maxlength="400" style="background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:12.5px;font-family:inherit;resize:vertical;min-height:40px"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="ebRisk">Display Risk Level</label>
+            <select id="ebRisk">
+              <option value="0">0 — Fixed / N/A</option>
+              <option value="1">1 — Low</option>
+              <option value="2" selected>2 — Moderate</option>
+              <option value="3">3 — Moderate-High</option>
+              <option value="4">4 — High</option>
+              <option value="5">5 — Very High</option>
+            </select>
+            <div class="help-text">Controls the overlay color in the layout view.</div>
+          </div>
+          <div class="form-field">
+            <label for="ebOpRisk">Operation Risk (1-4)</label>
+            <select id="ebOpRisk">
+              <option value="1">1 — Minimal supervision</option>
+              <option value="2" selected>2 — Standard supervision</option>
+              <option value="3">3 — Trained users only</option>
+              <option value="4">4 — Certified / restricted</option>
+            </select>
+            <div class="help-text">Used by future tool-risk overlays and adjacency rules.</div>
+          </div>
+          <div class="form-field full" id="ebSizeReadout" style="background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:11.5px;color:var(--text-dim)">
+            Footprint dimensions are derived from the shapes you add on the
+            <b>Footprint &amp; Axis</b> tab. Current size:
+            <b id="ebSizeReadoutValue" style="color:var(--text);font-family:ui-monospace,monospace">—</b>
+          </div>
+          <div class="form-field full">
+            <label>Tool Group / Category</label>
+            <div id="ebCategoryPicker" class="eb-cat-picker"></div>
+            <div class="help-text">Pick an existing group or add a new one with its own color. Used for sidebar grouping and stage swatches.</div>
+            <!-- legacy hidden field so any older code that still reads ebCat
+                 by id receives the chosen categoryId without crashing -->
+            <input type="hidden" id="ebCat" value="" />
+          </div>
+          <div class="form-field">
+            <label for="ebBeginner">Beginner-Friendly?</label>
+            <select id="ebBeginner">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="ebDocs">Documentation links</label>
+            <textarea id="ebDocs" rows="2" placeholder="Datasheet | https://…&#10;Manual | https://…"></textarea>
+            <div class="help-text">One per line: a name, a bar, then the link (the manual, install guide, maker's page). Shown with the item in Edit plan and in the library.</div>
+          </div>
+          <div class="form-field">
+            <label for="ebWalkable">Walkable?</label>
+            <select id="ebWalkable">
+              <option value="false">No: it's an obstacle</option>
+              <option value="true">Yes: a mat, floor tape, a bare area</option>
+            </select>
+            <div class="help-text">Walkable items never block aisles, ADA routes or egress, and machines can stand on them.</div>
+          </div>
+          <div class="form-field full">
+            <label>Risk Color Preview</label>
+            <div class="risk-preview" id="ebPreview">
+              <span class="sw" id="ebPreviewSw"></span>
+              <span id="ebPreviewTxt">Choose a risk level</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: FOOTPRINT & AXIS -->
+      <div class="tab-panel" data-tab="footprint">
+        <p class="help-text" style="margin-top:0">
+          Compose the tool's actual 2D footprint from one or more shapes. Coordinates are <b>local</b>
+          to the bounding box (0–100% of the element's width/height). The principal axis defines the
+          <b>front face</b> — operators stand in front of it, kickback travels along it, etc.
+        </p>
+        <div class="shape-editor">
+          <div class="shape-canvas-wrap">
+            <div class="sc-hdr">Live Preview</div>
+            <svg class="shape-canvas" id="ebShapeCanvas" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="axisArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#f5d76e"/>
+                </marker>
+                <marker id="kbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#ff5e6e"/>
+                </marker>
+                <marker id="matArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#e8a83b"/>
+                </marker>
+              </defs>
+              <g id="ebCanvasGrid"></g>
+              <g id="ebCanvasContent"></g>
+            </svg>
+            <div class="eb-legend" data-eb-legend role="group" aria-label="Layers shown in the preview"></div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+              <div style="font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-mute);font-weight:600;flex:1">Shapes</div>
+            </div>
+            <div class="shape-row-headers">
+              <div>Type</div><div>Cx · centered</div><div>Cy · centered</div><div>W / R</div><div>H</div><div></div>
+            </div>
+            <div class="help-text" style="margin:2px 0 6px">Cx/Cy place the shape's center relative to the element's center (0,0 = middle).</div>
+            <div class="shape-list" id="ebShapeList"></div>
+            <button class="add-shape-btn" id="ebAddShape">+ Add shape</button>
+
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line)">
+              <div style="font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-mute);font-weight:600;margin-bottom:8px">Principal Axis (front face)</div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="ebAxisAngle">Angle (deg)</label>
+                  <input type="number" id="ebAxisAngle" min="-180" max="180" step="5" value="0" />
+                  <div class="help-text">0° = right, 90° = down, -90° = up</div>
+                </div>
+                <div class="form-field">
+                  <label for="ebAxisLength">Length (% of bounding box)</label>
+                  <input type="number" id="ebAxisLength" min="0" max="100" step="5" value="40" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: OPERATOR / RISK ZONES -->
+      <div class="tab-panel" data-tab="zones">
+        <p class="help-text" style="margin-top:0">
+          Each zone can be defined as <b>none</b>, a <b>radius</b> around the element center, a
+          <b>rectangular shape</b> (offset in any direction), or a <b>vector</b> along the
+          principal axis. Units update based on the imported floor plan scale.
+        </p>
+        <div class="shape-editor">
+          <div class="shape-canvas-wrap">
+            <div class="sc-hdr">Live Preview</div>
+            <svg class="shape-canvas" id="ebShapeCanvasZ" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="axisArrowZ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f5d76e"/></marker>
+                <marker id="kbArrowZ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff5e6e"/></marker>
+                <marker id="matArrowZ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8a83b"/></marker>
+              </defs>
+              <g id="ebCanvasGridZ"></g>
+              <g id="ebCanvasContentZ"></g>
+            </svg>
+            <div class="eb-legend" data-eb-legend role="group" aria-label="Layers shown in the preview"></div>
+          </div>
+
+          <div>
+        <div class="rz-block" id="rzOperator">
+          <div class="rz-hdr">
+            <span class="rz-swatch" style="background:rgba(58,167,118,.85)"></span>
+            <span class="rz-title">Operator Footprints</span>
+            <button type="button" class="btn ghost rz-add" data-zone="operator">+ Add</button>
+          </div>
+          <div class="rz-help">Where the operator stands during normal use. Add one entry per stance/position.</div>
+          <div class="rz-params" data-zone-params="operator"></div>
+        </div>
+
+        <div class="rz-block" id="rzMaintenance">
+          <div class="rz-hdr">
+            <span class="rz-swatch" style="background:rgba(122,160,255,.85)"></span>
+            <span class="rz-title">Maintenance Footprints</span>
+            <button type="button" class="btn ghost rz-add" data-zone="maintenance">+ Add</button>
+          </div>
+          <div class="rz-help">Clearance to access filters, panels, replace consumables. Add one per access side.</div>
+          <div class="rz-params" data-zone-params="maintenance"></div>
+        </div>
+
+        <div class="rz-block" id="rzKickback">
+          <div class="rz-hdr">
+            <span class="rz-swatch" style="background:#ff5e6e"></span>
+            <span class="rz-title">Kickback / Risk-of-Injury Vectors</span>
+            <button type="button" class="btn ghost rz-add" data-zone="kickback">+ Add</button>
+          </div>
+          <div class="rz-help">Paths injury hazards could travel — wood kickback, hot sparks. Add one cone per direction.</div>
+          <div class="rz-params" data-zone-params="kickback"></div>
+        </div>
+
+        <div class="rz-block" id="rzMaterial">
+          <div class="rz-hdr">
+            <span class="rz-swatch" style="background:#e8a83b"></span>
+            <span class="rz-title">Material Loading / Queuing Footprints</span>
+            <button type="button" class="btn ghost rz-add" data-zone="material">+ Add</button>
+          </div>
+          <div class="rz-help">Bounded clearance area to feed stock in or stage materials — offset it toward the loading side. Rotates with the tool like the operator/maintenance footprints.</div>
+          <div class="rz-params" data-zone-params="material"></div>
+        </div>
+
+        <div class="rz-block" id="rzActivity">
+          <div class="rz-hdr">
+            <span class="rz-swatch" style="background:rgba(130,90,220,.85)"></span>
+            <span class="rz-title">Activity Zone (safety cell)</span>
+            <button type="button" class="btn ghost rz-add" data-zone="activity">+ Add</button>
+          </div>
+          <div class="rz-help">An area people use that is closed to others while in use: a VR / AR space, a robot or drone cell, a class area. Nothing may stand in it; walking routes go around it while it is in use. <b>Around the item</b> keeps its distance in feet when the item is resized. <b>Fenced</b> blocks walking, ADA routes and egress at all times.</div>
+          <div class="rz-params" data-zone-params="activity"></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: VARIABLE ATTRIBUTES -->
+      <div class="tab-panel" data-tab="attrs">
+        <p class="help-text" style="margin-top:0">
+          These attributes don't affect the visual layout directly — they'll feed future custom maps
+          (a flammability heatmap, a noise contour, etc.) and adjacency rules.
+        </p>
+        <div class="var-attrs">
+          <div class="va-field">
+            <label for="ebFlam">Risk of Flammability</label>
+            <select id="ebFlam">
+              <option value="0">0 — None</option>
+              <option value="1">1 — Low</option>
+              <option value="2" selected>2 — Moderate</option>
+              <option value="3">3 — High</option>
+              <option value="4">4 — Very High (open flame / sparks)</option>
+            </select>
+            <div class="va-help">Sparks, hot work, solvents, etc.</div>
+          </div>
+          <div class="va-field">
+            <label for="ebCollat">Collateral Damage if Accident</label>
+            <select id="ebCollat">
+              <option value="0">0 — Minimal</option>
+              <option value="1">1 — Local (operator only)</option>
+              <option value="2" selected>2 — Adjacent stations affected</option>
+              <option value="3">3 — Whole shop affected</option>
+              <option value="4">4 — Facility-wide</option>
+            </select>
+            <div class="va-help">Worst-case extent if something goes wrong.</div>
+          </div>
+          <div class="va-field">
+            <label for="ebMaintFreq">Cleaning / Maintenance Frequency</label>
+            <select id="ebMaintFreq">
+              <option value="daily">Daily</option>
+              <option value="weekly" selected>Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+            <div class="va-help">How often the tool needs cleaning, calibration, or filter changes.</div>
+          </div>
+          <div class="va-field">
+            <label for="ebNoise">Operating Noise (dBA at 1 m)</label>
+            <input type="number" id="ebNoise" min="0" max="140" step="1" value="60" />
+            <div class="va-help">Sound pressure at 1 m while running. Also drives the Noise simulation (≤ ambient = silent / not a source). 85+ dB needs hearing protection.</div>
+          </div>
+          <div class="va-field">
+            <label for="ebSchedProb">Schedule probability (0–1)</label>
+            <input type="number" id="ebSchedProb" min="0" max="1" step="0.05" placeholder="e.g. 0.5" />
+            <div class="va-help">Fraction of time the tool is actually running. Weights the tool's contribution in the noise simulation.</div>
+          </div>
+          <div class="va-field">
+            <label for="ebLeak">Water: leak / splash risk</label>
+            <select id="ebLeak">
+              <option value="0" selected>0 — No water</option>
+              <option value="1">1 — Coolant / mist (small)</option>
+              <option value="2">2 — Water-cooled, small tank</option>
+              <option value="3">3 — Open water tank (e.g. waterjet)</option>
+              <option value="4">4 — Large tank / high-pressure water</option>
+            </select>
+            <label class="va-chk"><input type="checkbox" id="ebDrain"> Needs a floor drain nearby</label>
+            <div class="va-help">Leak reach: 3 ft + 3 ft per level, checked against electronics and screens. A machine that needs a drain should have one within 15 ft.</div>
+          </div>
+          <div class="va-field">
+            <label for="ebSmell">Smell / Fumes</label>
+            <select id="ebSmell">
+              <option value="0">0 — None</option>
+              <option value="1" selected>1 — Mild (dust)</option>
+              <option value="2">2 — Noticeable (solvent / resin)</option>
+              <option value="3">3 — Strong (requires ventilation)</option>
+              <option value="4">4 — Requires fume hood / external exhaust</option>
+            </select>
+            <div class="va-help">Drives ventilation and isolation requirements.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line)">
+          <div style="font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-mute);font-weight:600;margin-bottom:8px">Required PPE / Safety Practices</div>
+          <p class="help-text" style="margin-top:0">Personal protective equipment and mandatory practices for using this element. Feeds the safety scoring — higher-risk elements with nothing specified are flagged.</p>
+          <div class="ppe-grid" id="ebPpeGrid">
+            <label class="ppe-chip ppe-chip-none"><input type="checkbox" class="eb-ppe-cb" data-ppe="none"><span>✅ No PPE required</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="eye"><span>👓 Eye protection</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="hearing"><span>🎧 Hearing protection</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="gloves"><span>🧤 Gloves</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="respirator"><span>😷 Respirator / dust mask</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="faceshield"><span>🛡 Face shield</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="closedtoe"><span>🥾 Closed-toe shoes</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="apron"><span>🦺 Apron / lab coat</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="noLoose"><span>🚫 No loose clothing/hair</span></label>
+            <label class="ppe-chip"><input type="checkbox" class="eb-ppe-cb" data-ppe="training"><span>🎓 Training / certification</span></label>
+          </div>
+          <div class="form-field full" style="margin-top:8px">
+            <label for="ebSafetyPractices">Other required safety practices (optional)</label>
+            <textarea id="ebSafetyPractices" rows="2" maxlength="400" placeholder="e.g. buddy system required, machine guard must be in place, no work without staff present" style="background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:12.5px;font-family:inherit;resize:vertical;min-height:38px"></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 5: EXPORT — download just this element as a tiny
+           elements-bundle JSON that can be re-imported elsewhere. -->
+      <div class="tab-panel" data-tab="export">
+        <div class="help-text" style="margin-bottom:10px">
+          Save the current element to a standalone JSON file. Re-import it from any other project via
+          <b>Element Builder &rarr; Import elements file</b>.
+        </div>
+        <div class="form-field full">
+          <label for="ebExportFilename">Filename</label>
+          <input type="text" id="ebExportFilename" placeholder="my-element.json" maxlength="80" />
+        </div>
+        <div class="form-field full" style="margin-top:8px">
+          <label>Preview</label>
+          <pre id="ebExportPreview" style="background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:8px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:var(--text-dim);margin:0">—</pre>
+        </div>
+        <div class="tp-btn-row" style="margin-top:10px;gap:6px">
+          <button type="button" class="btn primary" id="ebExportDownload">⬇ Download element JSON</button>
+          <button type="button" class="btn ghost"   id="ebExportCopy">Copy to clipboard</button>
+        </div>
+      </div>
+    </div>
+    </div><!-- /screenTool -->
+
+    <!-- ===== SCREEN: STRUCTURAL BUILDER (walls / floor / doors) ===== -->
+    <div class="builder-screen" id="screenStructural" style="display:none">
+      <div class="modal-body">
+        <div class="form-grid" style="margin-bottom:10px">
+          <div class="form-field">
+            <label for="sbType">Structural Type</label>
+            <select id="sbType">
+              <option value="wall">Wall</option>
+              <option value="floor">Floor Space</option>
+              <option value="door">Door</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sbLabel">Name</label>
+            <input type="text" id="sbLabel" placeholder="e.g. North Wall" maxlength="60" />
+          </div>
+          <div class="form-field" id="sbFloorWallToggleField" style="display:none">
+            <label for="sbCountWalls">Floor Space — count walls?</label>
+            <select id="sbCountWalls">
+              <option value="false" selected>No — walls excluded from area</option>
+              <option value="true">Yes — walls included in area</option>
+            </select>
+          </div>
+          <div class="form-field" id="sbDoorSwingField" style="display:none">
+            <label for="sbDoorSwing">Door swing direction (deg)</label>
+            <input type="number" id="sbDoorSwing" min="-180" max="180" step="15" value="90" />
+          </div>
+          <div class="form-field">
+            <label for="sbStcOverride">Sound transmission (STC, optional)</label>
+            <input type="number" id="sbStcOverride" min="0" max="80" step="1" placeholder="default 35" />
+            <div class="help-text">Insertion loss the noise simulator applies per crossing of this wall/door. Leave blank to use the global default (35).</div>
+          </div>
+        </div>
+
+        <div class="struct-section">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div style="font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-mute);font-weight:600;flex:1">Shapes (overlapping = single uniform area)</div>
+          </div>
+          <div class="shape-row-headers">
+            <div>Type</div><div>X / Cx</div><div>Y / Cy</div><div>W / R</div><div>H</div><div></div>
+          </div>
+          <div class="struct-shapes-list" id="sbShapesList"></div>
+          <button class="add-shape-btn" id="sbAddShape">+ Add shape</button>
+        </div>
+
+        <div class="struct-canvas-wrap">
+          <div style="font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--text-mute);margin-bottom:6px;font-weight:600">Live preview — dashed outline shows merged extent</div>
+          <svg class="struct-canvas" id="sbCanvas" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">
+            <g id="sbCanvasGrid"></g>
+            <g id="sbCanvasContent"></g>
+          </svg>
+          <div class="dim-summary" id="sbDimSummary">
+            <span>Footprint extent: <b id="sbDimExt">—</b></span>
+            <span>Merged area: <b id="sbDimArea">—</b></span>
+            <span>Shapes: <b id="sbDimCount">0</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: AMENITY BUILDER (eyewash / fire ext / etc.) ===== -->
+    <div class="builder-screen" id="screenAmenity" style="display:none">
+      <div class="modal-body">
+        <div style="font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--text-mute);font-weight:600;margin-bottom:6px">Pick a safety / amenity type</div>
+        <div class="amenity-subtypes" id="amSubtypeGrid"></div>
+
+        <div class="form-grid" style="margin-top:14px">
+          <div class="form-field full">
+            <label for="amLabel">Name (override default)</label>
+            <input type="text" id="amLabel" placeholder="e.g. Eye-Wash by Welding Bay" maxlength="60" />
+          </div>
+          <div class="form-field">
+            <label for="amWidth">Width (<span class="eb-unit" id="amWidthUnit">% of stage</span>)</label>
+            <input type="number" id="amWidth" min="0.1" step="0.5" value="2" />
+          </div>
+          <div class="form-field">
+            <label for="amHeight">Height (<span class="eb-unit" id="amHeightUnit">% of stage</span>)</label>
+            <input type="number" id="amHeight" min="0.1" step="0.5" value="2" />
+          </div>
+          <div class="form-field">
+            <label for="amCoverage">Coverage radius (<span class="eb-unit" id="amCoverageUnit">% of stage</span>)</label>
+            <input type="number" id="amCoverage" min="0" step="0.5" value="15" />
+            <div class="help-text" id="amCoverageHelp">Distance this amenity is effective within.</div>
+          </div>
+          <div class="form-field full" id="amBagField" style="display:none">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input type="checkbox" id="amHasBag" />
+              <span>Includes liner / bag</span>
+            </label>
+            <div class="help-text">Whether this trash can has a removable liner. Affects waste-flow / janitorial analyses.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-ftr">
+      <button class="btn ghost" id="ebBack" style="display:none">← Back to chooser</button>
+      <button class="btn ghost" id="ebCancel">Close</button>
+      <button class="btn primary" id="ebSave" style="display:none">Add Element</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     IMPORT PROJECT WIZARD
+     Two-step chooser: floor plan + calibration, then the project file.
+     ============================================================ -->
+<div class="modal-backdrop" id="projectImportBackdrop">
+  <div class="modal wide" role="dialog" aria-labelledby="piTitle">
+    <div class="modal-hdr">
+      <h2 id="piTitle">Import Project</h2>
+      <span class="mh-sub">Set up a project in two steps</span>
+      <button class="mh-close" id="piClose" title="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="chooser-section-hdr">Steps</div>
+      <div class="chooser-grid">
+        <div class="chooser-card" data-pi-step="floor-plan">
+          <div class="cc-icon">🗺️</div>
+          <div class="cc-title">1. Floor Plan & Scale</div>
+          <div class="cc-desc">Pick a floor plan image (PNG, JPG, SVG, etc.) and calibrate the real-world scale by clicking two reference points.</div>
+          <div class="cc-status" id="piStatusFloorPlan">Not started</div>
+        </div>
+        <div class="chooser-card" data-pi-step="project-file">
+          <div class="cc-icon">📦</div>
+          <div class="cc-title">2. Project File</div>
+          <div class="cc-desc">Pick a project JSON containing element definitions and their positions. Elements come in as editable.</div>
+          <div class="cc-status" id="piStatusProject">Not started</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn primary" id="piDone">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCALE CALIBRATION MODAL
+     ============================================================ -->
+<div class="modal-backdrop" id="calibrationBackdrop">
+  <div class="modal cal" role="dialog" aria-labelledby="calTitle">
+    <div class="modal-hdr">
+      <h2 id="calTitle">Set Scale</h2>
+      <span class="mh-sub">Draw a line and tell me how long it is in the real world</span>
+      <button class="mh-close" id="calClose" title="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="cal-instructions">
+        <b>1.</b> Click two points on the image (e.g. a known door width, a printed scale bar, or wall length).
+        &nbsp; <b>2.</b> Enter the real-world distance and unit. &nbsp; <b>3.</b> Click <b>Confirm</b>.
+      </div>
+      <div class="cal-canvas-wrap" id="calCanvasWrap">
+        <img id="calImage" class="cal-canvas" alt="Floor plan preview" />
+        <svg id="calOverlay" class="cal-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="cal-controls">
+        <div class="cal-status" id="calStatus">Click point 1 on the image.</div>
+        <div class="cal-field">
+          <label for="calDistance">Real distance</label>
+          <input type="number" id="calDistance" min="0" step="0.1" value="1" />
+        </div>
+        <div class="cal-field">
+          <label for="calUnit">Unit</label>
+          <select id="calUnit">
+            <option value="ft">feet (ft)</option>
+            <option value="m">meters (m)</option>
+          </select>
+        </div>
+        <button class="btn ghost" id="calClear" title="Clear the line and start over">Clear</button>
+        <button class="btn ghost" id="calSkip" title="Import without setting a scale">Skip — no scale</button>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn primary" id="calConfirm" disabled>Confirm Scale</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ============================================================
+     WALL / FLOOR PLAN DRAWING EDITOR
+     Draw walls (polylines) over the floor plan; a closed contour
+     becomes a floor space. Wired by wireWallDraw() in walldraw.js.
+     ============================================================ -->
+<!-- ============================================================
+     FLOOR PLAN BUILDER (embedded) — the standalone builder in an
+     iframe; "Apply to project" converts the drawing into structural
+     walls/floors/doors via fpbApplyPlan() in fpb_bridge.js.
+     ============================================================ -->
+<div class="modal-backdrop" id="fpbBackdrop">
+  <div class="modal" role="dialog" aria-labelledby="fpbTitle" style="width:min(96vw,1500px);height:92vh;max-width:none;display:flex;flex-direction:column;">
+    <div class="modal-hdr">
+      <h2 id="fpbTitle">Floor Plan Builder</h2>
+      <span class="mh-sub">Draw walls, rooms &amp; doors in feet, then Apply to drive the simulations</span>
+      <button class="mh-close" id="fpbCloseX" title="Close">×</button>
+    </div>
+    <div class="modal-body" style="flex:1;padding:0;min-height:0;overflow:hidden;">
+      <!-- src is set on first open (openFpbModal) so the editor isn't loaded on every page load -->
+      <iframe id="fpbFrame" title="Floor Plan Builder"
+              style="border:0;width:100%;height:100%;display:block;background:#0f1117;"></iframe>
+    </div>
+    <div class="modal-ftr" style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid var(--border,#2a2f3a);">
+      <span style="margin-right:auto;font-size:12px;color:var(--text-dim,#8a90a0)">Applying replaces the current drawn floor plan and refits the stage scale to the plan.</span>
+      <button class="btn ghost" id="fpbCancelBtn" type="button">Cancel</button>
+      <button class="btn" id="fpbApplyBtn" type="button">Apply to project</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="wallDrawBackdrop">
+  <div class="modal wd-modal" role="dialog" aria-labelledby="wdTitle">
+    <div class="modal-hdr">
+      <h2 id="wdTitle">Draw Walls &amp; Floor Plan</h2>
+      <span class="mh-sub">Click to place wall points · click the first point (or “Close room”) to enclose a floor space</span>
+      <button class="mh-close" id="wdClose" title="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="wd-toolbar">
+        <div class="wd-modes" id="wdModes">
+          <button type="button" data-wmode="draw" class="active" title="Draw walls / lines by clicking points">✏ Draw</button>
+          <button type="button" data-wmode="select" title="Select &amp; move existing walls, doors, and rooms">⤢ Select</button>
+          <button type="button" data-wmode="connect" title="Click two walls to join their nearest ends (also: Ctrl/⌘-click two walls in Select mode)">🔗 Connect</button>
+        </div>
+        <div class="wd-types" id="wdTypes" title="Line type for drawing">
+          <button type="button" data-wtype="wall" class="active">Wall</button>
+          <button type="button" data-wtype="sound">Sound wall</button>
+          <button type="button" data-wtype="false">False wall</button>
+          <button type="button" data-wtype="construction">Construction line</button>
+        </div>
+        <div class="wd-doors" id="wdDoors" title="Place a door swing symbol, then click on the plan">
+          <button type="button" class="wd-door-btn" data-door="quarter" title="Single door — 90° swing">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,100 L0,0 A100,100 0 0 1 100,100 Z"/></svg>
+          </button>
+          <button type="button" class="wd-door-btn" data-door="semicircle" title="Door — 180° semicircle swing">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,100 A50,50 0 0 1 100,100 Z"/></svg>
+          </button>
+          <button type="button" class="wd-door-btn" data-door="double" title="Double door — two leaves">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,100 L0,50 A50,50 0 0 1 50,100 Z"/><path d="M100,100 L100,50 A50,50 0 0 0 50,100 Z"/></svg>
+          </button>
+          <button type="button" class="wd-door-btn" data-door="sliding" title="Sliding door">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="40" width="88" height="20"/></svg>
+          </button>
+          <label class="wd-doorsize" title="Size for new doors">
+            <span>Size</span>
+            <input type="number" id="wdDoorSize" min="0.5" step="0.5" />
+            <span class="wd-doorsize-unit" id="wdDoorSizeUnit">%</span>
+          </label>
+        </div>
+        <div class="wd-actions">
+          <button type="button" class="btn ghost" id="wdGenerate" title="Detect walls &amp; floor space from the loaded floor-plan image.">✨ Generate from image</button>
+          <span class="wd-gen-opts" title="Tell the generator which colors are the walls vs background. Uncheck Auto to use these exactly.">
+            <label class="wd-gen-opt">Walls <input type="color" id="wdGenWallColor" value="#000000"></label>
+            <label class="wd-gen-opt">Bg <input type="color" id="wdGenBgColor" value="#ffffff"></label>
+            <label class="wd-gen-opt"><input type="checkbox" id="wdGenAuto" checked> Auto</label>
+            <label class="wd-gen-opt" title="Walls shorter than this are ignored. Lower it to capture small walls.">Min wall <input type="number" id="wdGenMinLen" min="0.1" step="0.5"><span class="wd-gen-unit" id="wdGenMinUnit">%</span></label>
+          </span>
+          <button type="button" class="btn ghost" id="wdCloseRoom" title="Close the current chain into a floor space">⬡ Close room</button>
+          <button type="button" class="btn ghost" id="wdNewChain" title="Start a new, disconnected wall chain">↳ New chain</button>
+          <button type="button" class="btn ghost" id="wdUndo" title="Undo the last point">↶ Undo</button>
+          <button type="button" class="btn ghost" id="wdDeleteSel" title="Delete the selected item (Select mode)" style="display:none">🗑 Delete</button>
+          <button type="button" class="btn ghost" id="wdClear" title="Clear everything">Clear all</button>
+          <label class="wd-snap" title="Snap points to a grid"><input type="checkbox" id="wdSnap" checked> Snap</label>
+        </div>
+      </div>
+      <div class="wd-main">
+        <div class="cal-canvas-wrap wd-canvas-wrap" id="wdCanvasWrap">
+          <img id="wdImage" class="cal-canvas" alt="Floor plan" />
+          <svg id="wdOverlay" class="cal-svg wd-overlay" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="wd-side">
+          <div class="wd-status" id="wdStatus">Click on the plan to place the first wall point.</div>
+          <div class="wd-list" id="wdList"></div>
+          <div class="wd-legend-hdr">Key — click a swatch to recolor (applies to new lines)</div>
+          <div class="wd-legend" id="wdLegend"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn ghost" id="wdCancel">Cancel</button>
+      <button class="btn primary" id="wdSave">Save Floor Plan</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Footer (fixed): author, version, the short disclaimer. The version is SPACE_VERSION in js/data.js. -->
+<footer class="app-foot" id="appFoot">
+  <span>© <span id="footYear">2026</span> Rahul Gupta</span>
+  <span aria-hidden="true">·</span>
+  <span id="appVersion">SPACE</span>
+  <span aria-hidden="true">·</span>
+  <span>Recommendations only, not a code review</span>
+  <button type="button" class="link-btn" id="footAbout">About &amp; disclaimer</button>
+</footer>
+
+<!-- v3 re-platform: full-screen host for the feet-native Layout Engine. -->
+<div id="engineHost" style="position:fixed;inset:0;z-index:900;display:none;background:#0c0f16">
+  <div id="engineRoot" style="position:absolute;inset:0"></div>
+  <button id="engineCloseBtn" title="Close Edit plan and see the score on Layout &amp; analysis" style="position:absolute;top:7px;right:14px;z-index:20;background:#2563d8;color:#fff;border:1px solid #2563d8;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Done · see the score →</button>
+</div>
+
+<script src="js/brand.js?v=63"></script>
+<script src="js/data.js?v=63"></script>
+<script src="js/state.js?v=63"></script>
+<script src="js/safety_rules.js?v=63"></script>
+<script src="js/scoring.js?v=63"></script>
+<script src="js/render.js?v=63"></script>
+<script src="js/modals.js?v=63"></script>
+<script src="js/controls.js?v=63"></script>
+<!-- Simulation modules (ADA, Egress, Noise) and their shared UI bridge.
+     Modules load before init.js so wireSimulations() can run at boot. -->
+<script src="js/sim_ada.js?v=63"></script>
+<script src="js/sim_egress.js?v=63"></script>
+<script src="js/sim_fire.js?v=63"></script>
+<script src="js/sim_noise.js?v=63"></script>
+<script src="js/sim_fumes.js?v=63"></script>
+<script src="js/sim_workzones.js?v=63"></script>
+<script src="js/sim_checks.js?v=63"></script>
+<!-- Headless evaluation and MOSA optimizer loaded here so evaluateLayout,
+     evalDominates, and mosaOptimize are available to sim_ui.js at wire time.
+     Load order: sim_ada/egress/noise must precede sim_eval; sim_eval must
+     precede sim_mosa. sim_optimizer.js is NOT loaded (unwired, Phase 5). -->
+<script src="js/sim_eval.js?v=63"></script>
+<script src="js/sim_mosa.js?v=63"></script>
+<script src="js/sim_ui.js?v=63"></script>
+<script src="js/sim_traffic.js?v=63"></script>
+<!-- Wall / floor-plan drawing editor (replaces the shape-based structural builder). -->
+<script src="js/walldraw.js?v=63"></script>
+<script src="js/fpb_bridge.js?v=63"></script>
+<!-- v3 re-platform: feet-native Layout Engine + native simulations, mounted on demand. -->
+<!-- Shared plan renderer + engine→main-app structure sync (load before engine.js). -->
+<script src="js/plan_render.js?v=63"></script>
+<script src="js/plan_sync.js?v=63"></script>
+<script src="js/workstations.js?v=63"></script>
+<script src="js/asset_library.js?v=63"></script>
+<script src="js/boe.js?v=63"></script>
+<script src="js/plans.js?v=63"></script>
+<script src="js/projects.js?v=63"></script>
+<script src="js/project_views.js?v=63"></script>
+<script src="js/library_manager.js?v=63"></script>
+<script src="js/contribute.js?v=63"></script>
+<script src="js/import_list.js?v=63"></script>
+<script src="js/engine.js?v=63"></script>
+<script src="js/engine_rules.js?v=63"></script>
+<script src="js/report.js?v=63"></script>
+<!-- Optimize Layout (constrained simulated annealing). -->
+<script src="js/optimize.js?v=63"></script>
+<!-- Measurement tool for the Layout Builder. -->
+<script src="js/measure.js?v=63"></script>
+<script src="js/shell.js?v=63"></script>
+<script src="js/init.js?v=63"></script>
+</body>
+</html>

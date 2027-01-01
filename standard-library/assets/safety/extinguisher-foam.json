@@ -1,0 +1,61 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "extinguisher-foam",
+  "category": "safety",
+  "label": "Fire Extinguisher (Foam, AFFF)",
+  "short": "Foam ext.",
+  "elementClass": "amenity",
+  "subtype": "fire_extinguisher",
+  "widthFt": 1,
+  "depthFt": 1,
+  "coverageFt": 50,
+  "generic": true,
+  "valueNotes": "AFFF foam, rated A:B: ordinary combustibles and flammable liquids (solvent and finishing areas). Not for energized electrical equipment. Reach = the NFPA 10 travel distance for its classes (A 75 ft, B 50 ft, K 30 ft).",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 200,
+        "w": 100,
+        "h": 300
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "extinguisherClasses": [
+    "A",
+    "B"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

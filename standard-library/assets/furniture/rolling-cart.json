@@ -1,0 +1,29 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "rolling-cart",
+  "category": "furniture",
+  "label": "Utility cart (rolling, 36 × 18 in)",
+  "short": "Cart",
+  "elementClass": "furniture",
+  "subtype": "cart",
+  "widthFt": 3,
+  "depthFt": 1.5,
+  "flammability": 0,
+  "safetyPractices": "Lock the casters before using a machine on the cart; keep it out of aisles and doorways when parked.",
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks.",
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

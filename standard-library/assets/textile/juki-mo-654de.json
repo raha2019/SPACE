@@ -1,0 +1,81 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "juki-mo-654de",
+  "category": "textile",
+  "label": "Juki MO-654DE serger (overlock)",
+  "short": "MO-654DE",
+  "make": "Juki",
+  "model": "MO-654DE / MO-654DEN",
+  "elementClass": "tool",
+  "widthFt": 0.9,
+  "depthFt": 1.1,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 75,
+  "usageShare": 0.15,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "The upper knife trims as it sews: keep fingers clear of the knife and needles; power off before threading the loopers.",
+  "specs": {
+    "widthIn": 10.6,
+    "depthIn": 13.6,
+    "heightIn": 11.6,
+    "weightLb": 15.4,
+    "other": "2-needle, 2/3/4-thread overlock with differential feed and rolled hem; max 1,500 spm. Benchtop."
+  },
+  "sources": [
+    "https://www.juki.co.jp/household_en/vc-files/pdf/CATALOG/MO/MO-600N_series.pdf"
+  ],
+  "valueNotes": "Dimensions 270 (w) x 345 (d) x 295 (h) mm and 7.0 kg from Juki's MO-600N series catalog, which lists the current MO-654DEN revision (same body as the MO-654DE). Power rating is not published there. noiseDba is estimated (no published figure; sergers run faster and louder than lockstitch machines). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 140.909,
+        "w": 100,
+        "h": 181.818
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

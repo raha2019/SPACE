@@ -1,0 +1,96 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "jet-bpb-1650",
+  "category": "metal",
+  "label": "JET BPB-1650 50 in bench box and pan brake",
+  "short": "BPB-1650",
+  "make": "JET (JPW Industries)",
+  "model": "BPB-1650 16 ga x 50 in bench box and pan brake (stock 754105)",
+  "elementClass": "tool",
+  "widthFt": 6.4,
+  "depthFt": 1.57,
+  "risk": 3,
+  "noiseDba": 60,
+  "usageShare": 0.1,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Keep hands clear of the bending area and the clamping fingers; never exceed 16 ga mild steel / 20 ga stainless; one operator at a time; the apron swings up: stand clear; brake bolted to its bench or stand.",
+  "specs": {
+    "widthIn": 76.75,
+    "depthIn": 18.875,
+    "heightIn": 35,
+    "weightLb": 450,
+    "power": "None (manual, counterweighted apron)",
+    "workArea": "50 in bending length; 16 ga (1.5 mm) mild steel; 4 in maximum box depth; 1-1/2 in beam lift; 1 in minimum flange at capacity",
+    "other": "Fingers 4 @ 2 in, 6 @ 3 in, 6 @ 4 in; 45° finger nose, 1/32 in radius. Overall assembled 76-3/4 x 18-7/8 x 35 in (L x W x H), including the counterweight rod. Net 450 lb, shipping 550 lb (66 x 23-1/2 x 32-1/4 in). Must be bolted to a bench or the optional JET stand 754200. Manual: Edition 3, 08/2018."
+  },
+  "sources": [
+    "https://www.trick-tools.com/common/documentation/bpb1650_manual.pdf",
+    "https://www.trick-tools.com/JET_BP_1648H_48_inch_Bench_Model_Box_Pan_Brake_16_gauge_752116_1089"
+  ],
+  "docs": [
+    {
+      "label": "Operating instructions and parts manual (PDF)",
+      "url": "https://www.trick-tools.com/common/documentation/bpb1650_manual.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the list says only \"JET Sheet Metal Bending Station\". The BPB-1650 is JET's 16 ga bench box and pan brake (JET's older 48 in BP-1648H, 441 lb, 61 x 21 x 30 in per a retailer, is discontinued); a \"bending station\" could also be the same brake on JET stand 754200, a floor model such as the BPF-1248, or a 3-in-1 shear/brake/roll. Check the nameplate. All dimensions, capacities, fingers and weights are from JET's BPB-1650 manual (M-754105, Edition 3 08/2018). The footprint is the brake alone (76-3/4 x 18-7/8 in, counterweight rod included); the manual asks for room to load and unload stock and access on all sides for maintenance. noiseDba is estimated: hand-operated, no published figure; kept at the generic brake's 60 dBA. Ratings and usageShare are kept from the generic. Work zones (operator 3 ft in front, 3 ft stock zone behind, sizes in feet kept from the generic) are PLACEHOLDER estimates.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 145.541,
+        "w": 100,
+        "h": 191.083
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -145.541,
+        "w": 100,
+        "h": 191.083
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

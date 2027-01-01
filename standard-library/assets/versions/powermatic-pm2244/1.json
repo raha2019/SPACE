@@ -1,0 +1,110 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "powermatic-pm2244",
+  "rev": 1,
+  "category": "wood",
+  "label": "Powermatic PM2244 22-44 drum sander",
+  "short": "PM2244",
+  "make": "Powermatic",
+  "model": "PM2244 22\" Drum Sander, 1-3/4 HP 115V (1792244)",
+  "elementClass": "tool",
+  "widthFt": 3.52,
+  "depthFt": 3.14,
+  "risk": 2,
+  "noiseDba": 90,
+  "usageShare": 0.15,
+  "flammability": 3,
+  "fumes": 1,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "respirator",
+    "noLoose"
+  ],
+  "safetyPractices": "Dust collection (800 CFM) on; feed one board at a time against the drum rotation; keep hands clear where the conveyor pinches the stock; never reach under the drum; no gloves; caster locks tight before running.",
+  "specs": {
+    "widthIn": 42.25,
+    "depthIn": 37.6875,
+    "heightIn": 49.5,
+    "weightLb": 328,
+    "power": "1-3/4 HP, 115 V single-phase only, 14 A FLA (54 A starting); 20 A circuit; 125 V 15 A plug installed. Conveyor 1/30 HP DC",
+    "workArea": "22 in single pass, 44 in in two passes; 4 in max / 1/32 in min thickness; 2-3/8 in min length; conveyor bed 23-1/4 x 15-5/32 in, 30-11/16 in from floor",
+    "other": "Drum 5 in dia x 22 in, 1720 RPM, 80 grit installed. Conveyor 0-10 FPM variable. Infeed and outfeed tables included. 4 in dust port, 800 CFM minimum. Shipping 418 lb; crate 45-5/8 x 23 x 50-1/4 in."
+  },
+  "sources": [
+    "https://www.powermatic.com/pm2244-drum-sander-1-3-4hp-115",
+    "https://assets.jpwindustries.com/m/22cc2166167b6bb0/original/PM2244-Manual.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.powermatic.com/pm2244-drum-sander-1-3-4hp-115"
+    },
+    {
+      "label": "Manual",
+      "url": "https://assets.jpwindustries.com/m/22cc2166167b6bb0/original/PM2244-Manual.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the shop list names only \"Powermatic drum sander\"; the PM2244 is Powermatic's open-end drum sander and by far the most common in school shops (the DDS-237 dual drum is the much larger alternative). Overall 42-1/4 x 37-11/16 x 49-1/2 in fully assembled with infeed/outfeed tables (L x W x H; the 42-1/4 in length runs along the feed and is used as width, matching the generic drum sander's side-to-side feed), weights, electrical, capacities, drum, conveyor, dust port and 800 CFM from Powermatic manual M-1792244 Edition 5 12/2025. noiseDba is published as an emission level: 72 dB at 100 cm (74 dB at 50 cm); the manual does not say it is under load, and sanding is likely louder (the generic uses 90), so measure yours. Ratings and usageShare are kept equal to the generic drum sander. No exhaust CFM figure for a built-in extractor (the 800 CFM is what the shop collector must supply), so exhaustCfm is omitted. Work zones (operator 3 ft in front, 5 ft infeed / outfeed material zones each side) keep the generic's sizes in feet and are PLACEHOLDER estimates; check them against the manual and your space. noiseDba 90: the published 72 dB is measured without a cut, so SPACE uses the louder of that and the typical working level for this kind of machine.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 97.771,
+        "w": 100,
+        "h": 95.541
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": -121.023,
+        "offsetY": 0,
+        "w": 142.045,
+        "h": 79.618
+      },
+      {
+        "type": "shape",
+        "offsetX": 121.023,
+        "offsetY": 0,
+        "w": 142.045,
+        "h": 79.618
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

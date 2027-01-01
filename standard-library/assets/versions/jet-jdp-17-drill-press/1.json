@@ -1,0 +1,82 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "jet-jdp-17-drill-press",
+  "rev": 1,
+  "category": "wood",
+  "label": "JET JDP-17 17\" floor drill press",
+  "short": "Drill press",
+  "make": "JET",
+  "model": "JDP-17 (716300)",
+  "elementClass": "tool",
+  "widthFt": 1.6,
+  "depthFt": 2.4,
+  "risk": 2,
+  "noiseDba": 75,
+  "usageShare": 0.2,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Clamp the work or use a vise, never hand-hold small parts; remove the chuck key before starting; tie back hair and no gloves near the spindle.",
+  "specs": {
+    "widthIn": 19,
+    "depthIn": 28.5,
+    "heightIn": 65,
+    "weightLb": 187,
+    "power": "3/4 HP, 115 V single-phase, TEFC; 15 A circuit recommended",
+    "workArea": "16-7/8 in swing; 5 in spindle travel",
+    "other": "16 spindle speeds. Overall 28-1/2 x 19 x 65 in (L x W x H)."
+  },
+  "sources": [
+    "https://www.penntoolco.com/716300/"
+  ],
+  "valueNotes": "Overall 28-1/2 x 19 x 65 in, 187 lb, motor and swing from a JET dealer listing of JET's spec (jettools.com did not serve the product page). noiseDba is estimated (no published figure; drill presses are among the quieter shop machines). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 102.083,
+        "w": 100,
+        "h": 104.167
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

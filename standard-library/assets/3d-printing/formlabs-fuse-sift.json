@@ -1,0 +1,118 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "formlabs-fuse-sift",
+  "category": "3d-printing",
+  "label": "Formlabs Fuse Sift, SLS depowdering and powder recovery station",
+  "short": "Fuse Sift",
+  "make": "Formlabs",
+  "model": "Fuse Sift",
+  "elementClass": "tool",
+  "widthFt": 3.33,
+  "depthFt": 2,
+  "risk": 2,
+  "noiseDba": 84,
+  "usageShare": 0.2,
+  "flammability": 2,
+  "fumes": 1,
+  "chemical": 2,
+  "ppe": [
+    "gloves",
+    "eye",
+    "respirator",
+    "training"
+  ],
+  "safetyPractices": "Wear nitrile gloves, safety glasses and an N95-or-better particulate respirator while unpacking and sifting. Use the silicone thermal gloves on a build chamber until it is at 45 C (113 F) or below. Work with the hood's extraction running. Clean up only with the grounded and bonded Class II Div 2 auxiliary vacuum. Never use brooms or compressed air. Empty and check the vacuum's collection bag regularly. Use non-sparking tools, keep powder containers closed and keep ignition sources away. Ventilate the room. At least two people are needed to move the unit.",
+  "specs": {
+    "widthIn": 39.9,
+    "depthIn": 24,
+    "heightIn": 60.8,
+    "weightLb": 205,
+    "power": "US: 120 VAC, 15 A dedicated circuit (20 A if the auxiliary vacuum draws more than 12 A). EU: 230 VAC, 7.5 A dedicated circuit (10 A if the vacuum draws more than 6 A). The circuit must be separate from the Fuse 1+.",
+    "workArea": "Semi-enclosed unpacking hood that takes one Fuse build chamber (27.9 x 34.2 x 48.9 cm, up to 17.6 kg full). Fresh-powder hopper 17 L, used-powder hopper 18 L. Automated sifting, mixing and cartridge filling.",
+    "clearanceIn": "Minimum access envelope 87.1 W x 48.0 D x 85.8 H in (221.1 x 122.0 x 218.0 cm): 24 in free to the left, front and right. 75 in tall with the hood open. Keep at least 8 in from walls. Do not overlap the Fuse 1+ access envelope by more than 12 in. (manufacturer)",
+    "other": "Dust extraction: a negatively pressurized hood with a replaceable HEPA filter and an independent venting system. Needs an auxiliary vacuum with static-dissipative components that is grounded and bonded (Class II Div 2 / NFPA 652-compliant). The vacuum plugs into the Sift's vacuum port and power outlet. The vacuum's own footprint is not included; its shipping box is about 50 x 50 x 80 cm. No compressed air is needed. Operating range 18-26 C per the product page (18-28 C per the manual), RH at or below 30%. The 2023 manual gives a 39.0 x 24.0 x 61.8 in body."
+  },
+  "sources": [
+    "https://formlabs.com/products/fuse-sift/",
+    "https://media.formlabs.com/m/24172f7e0d9e28e3/original/-ENUS-Fuse-Sift-Manual.pdf",
+    "https://media.formlabs.com/m/50be9826f972fb0c/original/-ENUS-Fuse-1-30W-Manual.pdf",
+    "https://formlabs.com/support/Safety-with-Formlabs-SLS-products/"
+  ],
+  "docs": [
+    {
+      "label": "Product page (with tech specs)",
+      "url": "https://formlabs.com/products/fuse-sift/"
+    },
+    {
+      "label": "Fuse Sift manual (PDF)",
+      "url": "https://media.formlabs.com/m/24172f7e0d9e28e3/original/-ENUS-Fuse-Sift-Manual.pdf"
+    },
+    {
+      "label": "Safety with Formlabs SLS products",
+      "url": "https://formlabs.com/support/Safety-with-Formlabs-SLS-products/"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the makerspace lists only the Fuse 1+. A Fuse 1+ can't be used without a Fuse Sift (or similar), because finished parts come out of the printer buried in a build chamber of loose powder. They have to be unpacked and depowdered, and the unsintered powder has to be recovered, sifted and mixed back in. Formlabs' station for this is the Fuse Sift, so it is added as the assumed companion. A makerspace could instead use a manual depowdering cabinet. SOURCES: The size (101.5 x 61.0 x 154.5 cm W x D x H), 205 lb (93 kg) weight, open height, power, vacuum requirement, hood filtration, hoppers, access envelope and operating range come from the Fuse Sift product page and its tech specs. The access, wall gap and overlap rules also appear in the Fuse Sift manual and in the Fuse 1+ manual (section 4.1). The 2023 manual lists a slightly smaller 99.1 x 61.0 x 157.0 cm body; the current product-page figures are used. NOISE: Formlabs publishes two 'does not exceed' ceilings: 84 dB(A) in the manual and 76.5 dB(A) on the product page. The higher one is used to be conservative, since the sifter and the auxiliary vacuum run together while unpacking. Measure your unit. RATINGS (SPACE estimates; the Form Wash was used as the style model): risk 2 because of heavy hot build chambers, a moving sifter and combustible dust, but no laser or blades. flammability 2 because this is where nylon powder is handled in the open, which is a combustible-dust hazard. The manual requires a grounded and bonded Class II Div 2 vacuum, non-sparking tools and no compressed air. It stays at 2, not 3, because the hood extracts to a HEPA filter, Formlabs rates the fire and explosion risk 'very low', and the volumes are small next to a wood shop's dust collector. fumes 1 because this is mostly particulate rather than smoke or odor; the hood captures it, but the manual still requires room ventilation. chemical 2 because there is direct skin and inhalation contact with fine powder during unpacking, and the manual specifies an N95-or-better respirator and nitrile gloves. ppe follows the manual's supply list (nitrile gloves, safety glasses, N95-or-better respirator) plus the included silicone thermal gloves and training. hearing protection is not listed because use is intermittent; add it if your readings are high. usageShare 0.2 because it is used for about 30-60 min per build, like the Form Wash. No exhaustCfm is published. WORK ZONES: the operator zone is 24 in in front and the maintenance zones are 24 in to the left and right (for build-chamber and cartridge handling), from the manual. They are PLACEHOLDER shapes; check them against your space. Plan floor space for the auxiliary vacuum next to it.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 100,
+        "w": 100,
+        "h": 100
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": -80.03,
+        "offsetY": 0,
+        "w": 60.06,
+        "h": 100
+      },
+      {
+        "type": "shape",
+        "offsetX": 80.03,
+        "offsetY": 0,
+        "w": 60.06,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

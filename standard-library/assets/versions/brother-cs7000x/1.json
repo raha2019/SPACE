@@ -1,0 +1,81 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "brother-cs7000x",
+  "rev": 1,
+  "category": "textile",
+  "label": "Brother CS7000X sewing machine",
+  "short": "CS7000X",
+  "make": "Brother",
+  "model": "CS7000X",
+  "elementClass": "tool",
+  "widthFt": 1.4,
+  "depthFt": 0.6,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 70,
+  "usageShare": 0.25,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Keep fingers clear of the needle; power off before changing needles or the presser foot; route the foot-pedal cord out of walkways.",
+  "specs": {
+    "widthIn": 16.26,
+    "depthIn": 6.65,
+    "heightIn": 12.2,
+    "weightLb": 10.5,
+    "power": "110-120 V, 60 Hz",
+    "other": "Computerized, 70 built-in stitches, up to 750 stitches per minute. Benchtop; table needs room for fabric to the left and in front."
+  },
+  "sources": [
+    "https://www.brother-usa.com/products/cs7000x"
+  ],
+  "valueNotes": "Unit dimensions 12.2 x 6.65 x 16.26 in (H x D x W), 10.5 lb and power from Brother USA. Brother publishes no noise figure; 70 dBA is an estimate (domestic sewing machines are commonly rated below about 70 dB(A)). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 216.667,
+        "w": 100,
+        "h": 333.333
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "formlabs-fuse-1-plus-30w",
+  "rev": 1,
+  "category": "3d-printing",
+  "label": "Formlabs Fuse 1+ 30W, SLS nylon powder printer",
+  "short": "Fuse 1+",
+  "make": "Formlabs",
+  "model": "Fuse 1+ 30W",
+  "elementClass": "tool",
+  "widthFt": 2.25,
+  "depthFt": 2.12,
+  "risk": 2,
+  "noiseDba": 79.5,
+  "usageShare": 0.6,
+  "flammability": 2,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "gloves",
+    "eye",
+    "respirator",
+    "training"
+  ],
+  "safetyPractices": "Wear nitrile gloves, safety glasses, an N95-class particulate respirator and long sleeves when handling powder. Use the thermal-insulating silicone gloves for a hot build chamber, and let it cool to 45 C (113 F) or below before unpacking. Clean up powder only with a grounded, dust-rated (Class II Div 2) vacuum. Never use brooms or compressed air. Keep powder containers closed and away from ignition sources. Keep the printer away from dust- or spark-making machines. Ventilate the room. In Nitrogen Mode, an oxygen monitor with an alarm must be in the room. Leave the room if O2 falls below 19.5%.",
+  "specs": {
+    "widthIn": 27,
+    "depthIn": 25.4,
+    "heightIn": 65,
+    "weightLb": 265,
+    "power": "US: 120 VAC, 15 A dedicated circuit. EU: 230 VAC, 7.5 A dedicated circuit. The circuit must be separate from the Fuse Sift, vacuums, fans and the nitrogen-generator compressor. Formlabs publishes no wattage.",
+    "workArea": "Build volume 165 x 165 x 300 mm (6.5 x 6.5 x 11.8 in). 14.5 L powder hopper. Up to 70% recycled powder.",
+    "clearanceIn": "Minimum access envelope 59.0 W x 49.4 D x 73.6 H in (149.5 x 125.5 x 187 cm): 8 in free to the left, 24 in to the front and right. Keep at least 8 in from walls. Recommended operating footprint 149.5 W x 145.5 D x 167.5 H cm. Leave extra room for a nitrogen source if one is used. (manufacturer)",
+    "other": "Printer 27.0 x 25.4 x 42.0 in; 65.0 in tall on its stand (stand 23.5 x 23.6 x 23 in). SLS with a 1070 nm ytterbium fiber laser (30 W class, 28.5 W max output per the manual). Class 1 laser product. Enclosure reaches up to 200 C (392 F). Two-stage pressure-controlled filtration with replaceable HEPA and carbon media. Operating range 18-28 C (64-82 F), RH below 30%. Optional Nitrogen Mode: needs an external N2 supply of at least 99.5% purity at 36-125 psi (248-862 kPa), at least 14 L/min (0.5 SCFM) continuous, gas at least 18 C at the inlet. Fittings: 1/4 in ISO 6150/B quick-disconnect or 1/8 in NPT. The printer has no built-in N2 generation. A nitrogen generator needs its own compressed-air supply on a separate circuit. Air Mode needs no gas. Materials: Nylon 12, Nylon 12 GF, Nylon 11, Nylon 11 CF, TPU and others."
+  },
+  "sources": [
+    "https://formlabs.com/3d-printers/fuse-1/tech-specs/",
+    "https://media.formlabs.com/m/50be9826f972fb0c/original/-ENUS-Fuse-1-30W-Manual.pdf",
+    "https://formlabs.com/support/Safety-with-Formlabs-SLS-products/",
+    "https://formlabs.com/support/Using-inert-atmospheric-control-Fuse-1/"
+  ],
+  "docs": [
+    {
+      "label": "Tech specs",
+      "url": "https://formlabs.com/3d-printers/fuse-1/tech-specs/"
+    },
+    {
+      "label": "Fuse 1+ 30W manual (PDF)",
+      "url": "https://media.formlabs.com/m/50be9826f972fb0c/original/-ENUS-Fuse-1-30W-Manual.pdf"
+    },
+    {
+      "label": "Safety with Formlabs SLS products",
+      "url": "https://formlabs.com/support/Safety-with-Formlabs-SLS-products/"
+    },
+    {
+      "label": "Inert atmosphere (nitrogen) setup",
+      "url": "https://formlabs.com/support/Using-inert-atmospheric-control-Fuse-1/"
+    }
+  ],
+  "valueNotes": "Model confirmed: Fuse 1+ 30W. SOURCES: The size, 265 lb weight (120 kg, from the tech-specs page; the 2023 manual says 114 kg / 251 lb), build volume, hopper, power, laser, filtration, operating range and the nitrogen supply spec come from Formlabs' tech-specs page and the Fuse 1+ 30W manual (sections 2.2 and 4.1). The nitrogen spec matches the 'Using inert atmospheric control' support page. ORIENTATION: Width is taken as 68.5 cm (27.0 in) and depth as 64.5 cm (25.4 in). The manual's location section lists the footprint as 68.5 x 64.5 cm. The access envelope also only adds up this way: 20 + 68.5 + 61 cm = 149.5 cm wide, and 64.5 + 61 cm = 125.5 cm deep. The spec table's 'W x D' labels list the two numbers the other way round. CLEARANCE comes from manual section 4.1. NOISE: 79.5 dB(A) is the manual's published 'does not exceed' sound-emission ceiling (the web spec page lists none). Normal running is likely quieter, so measure your unit. RATINGS (SPACE estimates, no generic SLS item exists; Form 4 used as the style model): risk 2 because the laser is enclosed (Class 1) but there is a 200 C chamber, heavy hot build chambers and an optional nitrogen asphyxiation hazard. flammability 2 because nylon powder is a combustible dust (the manual warns of static and dust deposits and requires grounded, dust-rated vacuums and non-sparking tools), but powder is held in a closed hopper and chamber, and Formlabs rates fire and explosion risk 'very low'. fumes 2 because sintering gives off laurolactam and the manual says proper ventilation is required while printing; built-in HEPA and carbon filtration keep it from being higher. chemical 1 because Formlabs' air study found airborne powder below 2% of the OSHA limit and most open powder handling happens at the Fuse Sift. ppe follows the manual's supply list: nitrile and impermeable gloves (plus the included silicone thermal gloves), safety glasses, NA95-or-better particulate respirator and covering clothing, plus training. usageShare 0.6 because SLS jobs run many hours plus the cooling time and usually overnight; it matches the FDM printers. No exhaustCfm is published. WORK ZONES: the operator zone is 24 in (2 ft) in front and the maintenance zones are 24 in on the right and 8 in on the left (right and left as you face the front), all from the manual's access envelope. They are PLACEHOLDER shapes; check them against your space. The Fuse Sift (separate item formlabs-fuse-sift) must not overlap this access envelope by more than 12 in.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 97.17,
+        "w": 100,
+        "h": 94.34
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 94.444,
+        "offsetY": 0,
+        "w": 88.889,
+        "h": 100
+      },
+      {
+        "type": "shape",
+        "offsetX": -64.815,
+        "offsetY": 0,
+        "w": 29.63,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

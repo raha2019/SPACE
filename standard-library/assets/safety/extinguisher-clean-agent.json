@@ -1,0 +1,61 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "extinguisher-clean-agent",
+  "category": "safety",
+  "label": "Fire Extinguisher (Clean Agent)",
+  "short": "Clean agent",
+  "elementClass": "amenity",
+  "subtype": "fire_extinguisher",
+  "widthFt": 1,
+  "depthFt": 1,
+  "coverageFt": 50,
+  "generic": true,
+  "valueNotes": "Halotron I / FE-36 clean agent, rated B:C (larger units are also rated A): no residue, so it suits electronics, lasers and 3D printers. Reach = the NFPA 10 travel distance for its classes (A 75 ft, B 50 ft, K 30 ft).",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 200,
+        "w": 100,
+        "h": 300
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "extinguisherClasses": [
+    "B",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

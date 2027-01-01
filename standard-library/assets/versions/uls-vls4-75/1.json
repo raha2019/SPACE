@@ -1,0 +1,92 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "uls-vls4-75",
+  "rev": 1,
+  "category": "laser",
+  "label": "Universal Laser Systems VLS4.75 laser",
+  "short": "VLS4.75",
+  "make": "Universal Laser Systems",
+  "model": "VLS4.75",
+  "elementClass": "tool",
+  "widthFt": 3,
+  "depthFt": 3,
+  "risk": 3,
+  "noiseDba": 65,
+  "usageShare": 0.4,
+  "flammability": 3,
+  "fumes": 4,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Never leave a running job unattended; exhaust on before cutting; keep a CO2 extinguisher nearby; no PVC/vinyl.",
+  "specs": {
+    "widthIn": 36,
+    "depthIn": 36,
+    "heightIn": 39,
+    "weightLb": 270,
+    "power": "110 V / 10 A; 220-240 V / 5 A",
+    "workArea": "24 x 18 in (610 x 457 mm); max part 29 x 23 x 8 in",
+    "exhaustCfm": 250,
+    "laserPowerW": 75,
+    "other": "One 4 in (102 mm) exhaust port, 250 CFM at 6 in static pressure (425 m3/h at 1.5 kPa). 10.6 um CO2 10-75 W or 9.3 um 30/50/75 W. Free-standing cabinet on casters. Needs a dedicated Windows PC with USB."
+  },
+  "sources": [
+    "https://cdn.ulsinc.com/assets/pdf/platforms/65ea1f12a483936d0e4acc4b/vls_platform_series_laser_system_specifications_rev2024.03.pdf"
+  ],
+  "valueNotes": "SUBSTITUTED: ULS lists the VLS4.60 as discontinued; the VLS4.75 is the current model with the same 24 x 18 in field. External dimensions 36 x 39 x 36 in (W x H x D), weight, power and exhaust from the ULS VLS Platform spec sheet (rev 2024.03). noiseDba is estimated (not published). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 100,
+        "w": 100,
+        "h": 100
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -91.667,
+        "w": 100,
+        "h": 83.333
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

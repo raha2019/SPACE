@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where an item's information lives — mockups</title>
+<style>
+:root{--bg:#0e1116;--panel:#1a2030;--panel-2:#222a3c;--panel-3:#2a3346;--line:#2e394f;--text:#e6ecf5;--dim:#9aa6bd;--mute:#6c7892;--accent:#5aa9ff;--good:#34c98a;--warn:#f0b441;--bad:#ef5d6f;--sunk:#151b2a;--ws:#c7a6ff;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--sans)}
+header.page{padding:22px 28px 4px;max-width:1500px}
+h1{font-size:20px;margin:0 0 6px}
+.lede{color:var(--dim);max-width:1040px;margin:0 0 6px}.lede b{color:var(--text)}
+.wrap{padding:6px 28px 48px;max-width:1700px}
+h2.sec{font-size:16px;margin:30px 0 4px}
+h2.sec .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.tag.rec{background:rgba(52,201,138,.14);color:var(--good);border:1px solid #2b5c4a}
+.tag.small{background:rgba(90,169,255,.12);color:var(--accent);border:1px solid #2d4f78}
+.tag.min{background:rgba(154,166,189,.12);color:var(--dim);border:1px solid var(--line)}
+p.note{color:var(--dim);margin:0 0 12px;max-width:1060px}p.note b{color:var(--text)}
+.row{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:6px}
+.cap{color:var(--dim);font-size:12px;max-width:300px}.cap b{color:var(--text)}
+ul.pc{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:12px;max-width:300px}ul.pc li{margin:2px 0}ul.pc b{color:var(--text)}
+
+/* sorting diagram */
+.sort{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));gap:12px;max-width:1240px;margin:10px 0 6px}
+.kind{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.kind h4{margin:0 0 2px;font-size:13px}.kind .q{color:var(--dim);font-size:12px;margin-bottom:8px}
+.kind ul{margin:0;padding-left:16px;color:var(--dim);font-size:12px}.kind li{margin:2px 0}
+.kind .use{margin-top:8px;font-size:11.5px;color:var(--mute)}
+.k1{border-top:3px solid var(--good)}.k2{border-top:3px solid var(--accent)}.k3{border-top:3px solid var(--warn)}
+
+/* panes */
+.pane{width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:12.5px}
+.hd{padding:12px 12px 10px;border-bottom:1px solid var(--line)}
+.crumb{display:inline-block;font-size:11px;font-weight:600;color:var(--ws);border:1px solid rgba(199,166,255,.45);background:rgba(169,139,255,.1);border-radius:99px;padding:1px 8px;margin-bottom:6px}
+.name{font-weight:650;font-size:14.5px;line-height:1.25}
+.sub{color:var(--dim);font-size:11.5px;margin-top:1px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--dim);background:var(--sunk);white-space:nowrap}
+.chip.tg{font-family:var(--mono);color:var(--text)}.chip.ok{color:var(--good);border-color:#2b5c4a}.chip.warn{color:var(--warn);border-color:#6a5524}.chip.fire{color:#ff9f6b;border-color:#6a3b24}
+.tools{display:flex;gap:4px;margin-top:10px}
+.tb{flex:1;height:28px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:6px;font-size:12px;display:grid;place-items:center}
+.tb.more{flex:0 0 32px}.tb.pri{background:var(--accent);color:#08111f;border-color:var(--accent);font-weight:600}
+.body{padding:10px 12px 12px}
+.box{border:1px solid var(--line);border-radius:8px;background:var(--panel-2);padding:8px 10px;margin:0 0 10px}
+.sw{display:flex;align-items:center;gap:7px;font-weight:600}.sw i{width:13px;height:13px;border:1.5px solid var(--dim);border-radius:3px;display:inline-block}.sw i.on{background:var(--accent);border-color:var(--accent)}
+.desc{color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.4}.desc b{color:var(--text)}
+.sh{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:12px 0 6px}
+.sh::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--good)}
+.sh.t::before{background:var(--accent)}.sh.l::before{background:var(--warn)}.sh.w::before{background:#a98bff}
+.sh .s{margin-left:auto;font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute)}
+.lbl{color:var(--mute);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 3px}
+.in{background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:12px var(--mono);color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.geo{display:flex;align-items:center;gap:8px;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:11.5px var(--mono);color:var(--dim)}
+.geo b{color:var(--text);font-weight:500}.geo .ed{margin-left:auto;color:var(--accent);font-family:var(--sans)}
+.sel{background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--text);display:flex}.sel::after{content:"▾";margin-left:auto;color:var(--dim)}
+.link{color:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:5px}.pill{font-size:11.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--sunk)}.pill.on{border-color:#7a5524;color:#ffcf8a;background:rgba(240,180,65,.1)}
+.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.fc span{text-align:center;padding:4px 0;border:1px solid var(--line);border-radius:5px;background:var(--sunk);color:var(--dim)}.fc span.on{background:var(--accent);border-color:var(--accent);color:#08111f;font-weight:700}
+.warnbar{font-size:11.5px;color:#ffd28a;background:rgba(240,180,65,.09);border:1px solid #5e4a20;border-radius:6px;padding:5px 8px;margin:0 0 8px}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 8px}.tabs span{padding:8px 10px;color:var(--dim);font-size:12px;border-bottom:2px solid transparent}.tabs span.on{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+.tabs span small{color:var(--mute);margin-left:3px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.fact{background:var(--sunk);border:1px solid var(--line);border-radius:7px;padding:5px 7px}.fact b{display:block;font-size:13px}.fact span{color:var(--mute);font-size:10.5px}
+.fact.bad b{color:var(--bad)}.fact.warn b{color:var(--warn)}
+.kcard{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:9px 10px}
+.kcard .h{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;margin-bottom:7px}.kcard .h small{color:var(--mute);font-weight:500}.kcard .h .go{margin-left:auto;color:var(--accent);font-weight:600}
+.issue{font-size:11.5px;color:#ffd28a;margin-top:7px}
+.dim{color:var(--dim)}.mute{color:var(--mute)}
+/* the item sheet */
+.sheet{width:620px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.sheet .top{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.thumb{width:64px;height:48px;border-radius:7px;background:repeating-linear-gradient(45deg,#26314a 0 6px,#222a3c 6px 12px);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:10px;flex:none}
+.sheet .top .x{margin-left:auto;color:var(--dim);font-size:16px}
+.sheet .tabs{padding:0 12px}
+.sheet .sb{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 16px}
+.sheet .card{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:9px 11px}
+.sheet .card h5{margin:0 0 6px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.copies{width:100%;border-collapse:collapse;font-size:11.5px}.copies td{padding:4px 4px;border-top:1px solid var(--line)}.copies td:first-child{font-family:var(--mono);color:var(--dim)}
+.copies tr:first-child td{border-top:none}
+.ft{display:flex;gap:6px;padding:10px 16px;border-top:1px solid var(--line);background:var(--sunk);font-size:11.5px;color:var(--dim);align-items:center}
+.ft .tb{flex:0 0 auto;padding:0 12px}
+.ann{position:relative}
+.callout{font-size:11.5px;color:var(--text);background:#2b2350;border:1px solid #5d4aa8;border-radius:7px;padding:6px 9px;max-width:260px}
+.arrow{color:#a98bff;font-weight:700}
+.verdict{border:1px solid #2b5c4a;background:rgba(52,201,138,.07);border-radius:10px;padding:12px 16px;max-width:1060px;margin-top:10px}
+.verdict h3{margin:0 0 6px;font-size:14px;color:var(--good)}.verdict p{margin:4px 0;color:var(--dim)}.verdict b{color:var(--text)}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Where an item's information should live</h1>
+  <p class="lede">Today the Edit plan panel holds <b>everything</b> about the selected item, one long column. That column mixes three different kinds of information, each used at a different moment, and one of them quietly edits <b>every copy</b> of the item. Below: the three kinds, then three ways to organize them. All mockups use the SawStop table saw and the task chair from your screenshots, in the dark theme.</p>
+</header>
+<div class="wrap">
+
+<h2 class="sec">What's in the panel today, sorted</h2>
+<p class="note">Every field in today's item panel falls into one of these. The trouble is that they're interleaved: you scroll past typed coordinates to reach fire classes, and the fire classes change all 6 task chairs while sitting just below this chair's own position.</p>
+<div class="sort">
+  <div class="kind k1"><h4>This one, here</h4><div class="q">Where is this copy and what is it doing right now?</div>
+    <ul><li>In active use / In use now / Running</li><li>Seat: which table, tucks</li><li>Position, turn, size</li><li>Level (shelf above / under), sits on</li><li>Inside a workstation</li><li>Status: room, ⚠ in the wrong room</li></ul>
+    <div class="use">Used constantly while arranging. Changes one item.</div></div>
+  <div class="kind k2"><h4>What this kind of item is</h4><div class="q">How does every SawStop behave?</div>
+    <ul><li>Work zones (operator, kickback…)</li><li>Placement (floor / table)</li><li>Fire classes, hazards</li><li>Floor &amp; access (activity zone, approach, visible)</li><li>Values: noise, risk, fumes, PPE, sources</li></ul>
+    <div class="use">Set once, checked often. Changes <b>every copy</b> (6 task chairs).</div></div>
+  <div class="kind k3"><h4>The record</h4><div class="q">What is it on paper?</div>
+    <ul><li>Asset tag</li><li>List room (Equipment page)</li><li>Library: source, version, updates</li><li>Save to My library / standard library</li><li>Make and model</li></ul>
+    <div class="use">Inventory work. Also lives on the Equipment page.</div></div>
+</div>
+
+<!-- ============ OPTION B (recommended) ============ -->
+<h2 class="sec">B. A slim plan panel + one Item sheet <span class="tag rec">my recommendation</span></h2>
+<p class="note">The Edit plan panel keeps only <b>this one, here</b>, plus a short <b>"About every …"</b> card that shows the facts that matter for the layout (noise, risk, fire classes, zones, PPE) and flags problems. Everything about the kind of item, and the record, moves to one <b>Item sheet</b> that slides over the plan. The <b>same sheet</b> opens from a row on the Equipment page, so there's one home for an item's information instead of three (panel, Equipment page, Element Builder).</p>
+<div class="row">
+  <div class="col">
+    <div class="pane">
+      <div class="hd"><div class="name">SawStop PCS 3 HP table saw, 52" fence</div><div class="sub">Machine · Standard library v1</div>
+        <div class="chips"><span class="chip tg">CB-05</span><span class="chip ok">✓ CNC Bay</span><span class="chip fire">🔥 A C</span></div>
+        <div class="tools"><span class="tb">⟳ Turn 90°</span><span class="tb">Item sheet</span><span class="tb more">⋯</span></div></div>
+      <div class="body">
+        <div class="box"><div class="sw"><i></i>In active use</div><div class="desc">Its 4 work zones (operator, kickback…) count while it runs.</div></div>
+        <div class="sh">This one<span class="s">changes only CB-05</span></div>
+        <div class="geo"><b>x 30</b> · <b>y 14</b> · <b>0°</b> · <b>7.1 × 2.8 ft</b><span class="ed">Edit</span></div>
+        <div class="desc">Drag it on the plan; Edit types exact numbers.</div>
+        <div class="sh t">About every SawStop PCS<span class="s">1 in project</span></div>
+        <div class="kcard">
+          <div class="facts"><div class="fact bad"><b>97 dBA</b><span>working</span></div><div class="fact bad"><b>Risk 5</b><span>of 5</span></div><div class="fact"><b>A · C</b><span>fire classes</span></div>
+            <div class="fact"><b>4</b><span>work zones</span></div><div class="fact"><b>35%</b><span>in use</span></div><div class="fact"><b>👓 👂 👞</b><span>PPE</span></div></div>
+          <div class="issue">⚠ Its work zones are a first guess from the library.</div>
+          <div class="desc" style="margin-top:7px"><span class="link">Open the item sheet →</span> to change zones, fire classes, hazards and values.</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap"><b>Machine.</b> One line for position (edit on demand), the switch you use while arranging, and a facts card. Nothing in this panel changes other copies.</div>
+  </div>
+
+  <div class="col">
+    <div class="pane">
+      <div class="hd"><span class="crumb">⬡ Desk station › one item</span><div class="name">Task chair</div><div class="sub">Chair · Standard library v1</div>
+        <div class="chips"><span class="chip tg">R2-23</span><span class="chip ok">✓ XR Room</span></div>
+        <div class="tools"><span class="tb">⟳ Turn 90°</span><span class="tb">Item sheet</span><span class="tb more">⋯</span></div></div>
+      <div class="body">
+        <div class="sh">Seat<span class="s">changes only R2-23</span></div>
+        <div class="sel">At Table (Desktop Workstation) 1 · front</div>
+        <div class="sw" style="margin-top:8px;font-weight:500"><i class="on"></i>Tucks under the table when not in use</div>
+        <div class="desc">Now: <b>tucked</b>, takes no floor. In use: a 2 × 2 ft seat at the table edge. <span class="link">Select the table →</span></div>
+        <div class="sh">This one</div>
+        <div class="geo"><b>x 20.4</b> · <b>y 23.7</b> · <b>0°</b> · <b>2 × 2 ft</b><span class="ed">Edit</span></div>
+        <div class="sh t">About every task chair<span class="s">6 in project</span></div>
+        <div class="kcard"><div class="desc" style="margin:0">A chair: where a person sits. Not walkable; no zones of its own.</div>
+          <div class="desc" style="margin-top:6px"><span class="link">Open the item sheet →</span></div></div>
+      </div>
+    </div>
+    <div class="cap"><b>Chair</b> (your screenshot). The seat comes first because it's what you set for a chair; position shrinks to one line.</div>
+  </div>
+
+  <div class="col">
+    <div class="sheet">
+      <div class="top"><div class="thumb">7.1×2.8</div>
+        <div><div class="name">SawStop PCS 3 HP table saw, 52" fence</div><div class="sub">SawStop PCS31230-TGP252 · Standard library v1 · 1 in project</div>
+          <div class="chips"><span class="chip">Machine</span><span class="chip fire">🔥 A C</span><span class="chip warn">⚠ zones are a first guess</span></div></div>
+        <span class="x">✕</span></div>
+      <div class="tabs"><span class="on">Safety</span><span>Simulation values</span><span>Copies <small>1</small></span><span>Record</span></div>
+      <div class="warnbar" style="margin:10px 16px 0">Changes here apply to <b>every SawStop PCS</b> in the project (1). <span class="link">Make CB-05 its own type</span> to change only that one.</div>
+      <div class="sb">
+        <div class="card"><h5>Work zones</h5><div class="desc" style="margin:0">operator · maintenance · kickback · material</div><div class="tb" style="margin-top:8px;height:26px">Edit zones in the Element Builder</div></div>
+        <div class="card"><h5>Fire classes it can start</h5><div class="fc"><span class="on">A</span><span>B</span><span class="on">C</span><span>D</span><span>K</span></div><div class="desc">Needs ABC dry chemical within 75 ft walk.</div></div>
+        <div class="card"><h5>Hazards</h5><div class="pills"><span class="pill on">🔥 Hot work</span><span class="pill on">⚡ Arc flash</span><span class="pill">☣ Dust</span></div><div class="desc">Guessed from its name: click to set.</div></div>
+        <div class="card"><h5>Placement &amp; access</h5><div class="desc" style="margin:0">Stands on the floor · not an activity zone · no accessible approach needed</div></div>
+        <div class="card"><h5>PPE</h5><div class="pills"><span class="pill">👓 Eye</span><span class="pill">👂 Hearing</span><span class="pill">👞 Closed toe</span><span class="pill">No loose clothing</span><span class="pill">Training</span></div></div>
+        <div class="card"><h5>Sources</h5><div class="desc" style="margin:0"><span class="link">Manufacturer spec</span> · <span class="link">Noise data</span></div></div>
+      </div>
+      <div class="ft">Also opens from the Equipment page (row ···)<span style="margin-left:auto"></span><span class="tb">Library info…</span><span class="tb pri">Done</span></div>
+    </div>
+    <div class="cap" style="max-width:620px"><b>Item sheet</b> (slides over the plan, about 620 px wide). <b>Safety</b> and <b>Simulation values</b> are the kind of item; <b>Copies</b> lists every copy with its tag, room and floor plan (click to jump); <b>Record</b> holds the tag, list room, library version and save buttons.</div>
+    <ul class="pc"><li><b>Good:</b> one home for item data across pages; editing all copies becomes a deliberate step with a clear banner; the plan panel gets short.</li>
+      <li><b>Cost:</b> the biggest change of the three (a new sheet, shared by Edit plan and Equipment); one extra click to reach fire classes or hazards.</li></ul>
+  </div>
+</div>
+
+<!-- ============ OPTION A ============ -->
+<h2 class="sec">A. Tabs in today's panel <span class="tag small">smaller step</span></h2>
+<p class="note">Same panel, same place, but split into three tabs that match the three kinds: <b>Here</b>, <b>Every …</b> and <b>Record</b>. The header and the "now" switch stay above the tabs.</p>
+<div class="row">
+  <div class="col"><div class="pane">
+      <div class="hd"><div class="name">SawStop PCS 3 HP table saw, 52" fence</div><div class="sub">Machine · Standard library v1</div>
+        <div class="chips"><span class="chip tg">CB-05</span><span class="chip ok">✓ CNC Bay</span><span class="chip fire">🔥 A C</span></div>
+        <div class="tools"><span class="tb">⟳ Turn 90°</span><span class="tb">✎ Builder</span><span class="tb more">⋯</span></div></div>
+      <div class="tabs"><span class="on">Here</span><span>Every SawStop <small>1</small></span><span>Record</span></div>
+      <div class="body">
+        <div class="box"><div class="sw"><i></i>In active use</div><div class="desc">Its 4 work zones count while it runs.</div></div>
+        <div class="lbl">Position (ft)</div><div class="two"><span class="in">30</span><span class="in">14</span></div>
+        <div class="lbl">Turn (°)</div><div class="two"><span class="in">0</span><span class="in">⟲ 15° ⟳</span></div>
+        <div class="lbl">Size (ft)</div><div class="two"><span class="in">7.1</span><span class="in">2.8</span></div>
+      </div></div><div class="cap"><b>Here</b> (open by default).</div></div>
+  <div class="col"><div class="pane">
+      <div class="hd"><div class="name">SawStop PCS 3 HP table saw, 52" fence</div><div class="sub">Machine · Standard library v1</div></div>
+      <div class="tabs"><span>Here</span><span class="on">Every SawStop <small>1</small></span><span>Record</span></div>
+      <div class="body">
+        <div class="warnbar">Changes here apply to every SawStop PCS (1 in project).</div>
+        <div class="lbl">Work zones</div><div class="desc" style="margin:0">operator · maintenance · kickback · material <span class="link">Edit…</span></div>
+        <div class="lbl">Fire classes it can start</div><div class="fc"><span class="on">A</span><span>B</span><span class="on">C</span><span>D</span><span>K</span></div>
+        <div class="lbl">Hazards</div><div class="pills"><span class="pill on">🔥 Hot work</span><span class="pill on">⚡ Arc flash</span></div>
+        <div class="lbl">Values</div><div class="facts"><div class="fact bad"><b>97</b><span>dBA</span></div><div class="fact bad"><b>5</b><span>risk</span></div><div class="fact"><b>35%</b><span>in use</span></div></div>
+      </div></div><div class="cap"><b>Every SawStop</b>: the kind of item, with the all-copies warning at the top of the tab.</div></div>
+  <div class="col"><div class="pane">
+      <div class="hd"><div class="name">SawStop PCS 3 HP table saw, 52" fence</div><div class="sub">Machine · Standard library v1</div></div>
+      <div class="tabs"><span>Here</span><span>Every SawStop <small>1</small></span><span class="on">Record</span></div>
+      <div class="body">
+        <div class="lbl">Tag</div><span class="in" style="display:block">CB-05</span>
+        <div class="lbl">List room</div><div class="sel">CNC Bay</div>
+        <div class="lbl">Source</div><div class="desc" style="margin:0">Standard library · type <span style="font-family:var(--mono)">sawstop-pcs-3hp-52</span> · v1 <span class="link">Info…</span></div>
+        <div class="tb" style="margin-top:10px;height:28px">Save to standard library</div>
+      </div></div><div class="cap"><b>Record</b>: inventory and library.</div>
+    <ul class="pc"><li><b>Good:</b> small change, nothing moves page; the all-copies warning gets its own tab.</li><li><b>Cost:</b> fire classes and hazards hide behind a tab; the Equipment page and Element Builder still show the same data their own way.</li></ul></div>
+</div>
+
+<!-- ============ OPTION C ============ -->
+<h2 class="sec">C. One column, summary first <span class="tag min">smallest change</span></h2>
+<p class="note">Keep one scrolling column but reorder it: header → the "now" switch → a <b>facts strip</b> (click a fact to edit it) → position as one line → every section collapsed by default.</p>
+<div class="row">
+  <div class="col"><div class="pane">
+      <div class="hd"><div class="name">SawStop PCS 3 HP table saw, 52" fence</div><div class="sub">Machine · Standard library v1</div>
+        <div class="chips"><span class="chip tg">CB-05</span><span class="chip ok">✓ CNC Bay</span><span class="chip warn">⚠ zones are a first guess</span></div>
+        <div class="tools"><span class="tb">⟳ Turn 90°</span><span class="tb">✎ Builder</span><span class="tb more">⋯</span></div></div>
+      <div class="body">
+        <div class="box"><div class="sw"><i></i>In active use</div></div>
+        <div class="facts"><div class="fact bad"><b>97 dBA</b><span>noise</span></div><div class="fact bad"><b>Risk 5</b><span>risk</span></div><div class="fact"><b>A · C</b><span>fire</span></div><div class="fact"><b>4</b><span>zones</span></div><div class="fact"><b>Floor</b><span>placement</span></div><div class="fact"><b>👓 👂 👞</b><span>PPE</span></div></div>
+        <div class="geo" style="margin-top:10px"><b>x 30</b> · <b>y 14</b> · <b>0°</b> · <b>7.1 × 2.8 ft</b><span class="ed">Edit</span></div>
+        <div class="sh t">▸ Every SawStop PCS<span class="s">zones, fire, hazards</span></div>
+        <div class="sh l">▸ List &amp; library<span class="s">CB-05 · CNC Bay · v1</span></div>
+      </div></div>
+    <div class="cap"><b>Summary first.</b> Everything you need at a glance fits on one screen; details stay one click away.</div>
+    <ul class="pc"><li><b>Good:</b> quickest to build; no new places to learn.</li><li><b>Cost:</b> per-copy and all-copies settings still share one column; the data still lives in three places.</li></ul></div>
+</div>
+
+<div class="verdict">
+  <h3>My take</h3>
+  <p><b>No, the panel isn't the best place for all of it.</b> Arranging a room needs "this one, here" and a glance at the facts; it rarely needs typed coordinates or the fire classes of every copy. Putting the kind-of-item settings in the plan panel is also how you accidentally change all 6 task chairs while adjusting one.</p>
+  <p><b>B</b> fixes both and gives the Equipment page and Edit plan one shared Item sheet, so it's my pick. <b>A</b> is a reasonable first step if you'd rather not add a sheet yet (it can grow into B later). <b>C</b> is mostly a tidy-up.</p>
+</div>
+</div>
+</body>
+</html>

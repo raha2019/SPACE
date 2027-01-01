@@ -1,0 +1,1118 @@
+{
+  "kind": "project",
+  "name": "Traffic demo — Wood Shop + Fab Lab",
+  "description": "Two-room shop (Wood Shop + Fab Lab) built from the SPACE starter asset library, with three traffic datasets: a weekday (signins-demo.csv, normal traffic), a quiet Saturday (light) and a build night (heavy). Import via Import Project -> 2. Project File.",
+  "floorPlan": null,
+  "scale": {
+    "pixels": 24,
+    "realLength": 1,
+    "unit": "ft",
+    "stageWidthPx": 1396.5736659610102,
+    "stageHeightPx": 754.4769892392176
+  },
+  "activePreset": "current",
+  "projectInfo": {
+    "project": "Traffic demo — Wood Shop + Fab Lab",
+    "lab": "",
+    "build": ""
+  },
+  "elementDefs": [
+    {
+      "id": "miter-saw",
+      "label": "Miter Saw (sliding compound)",
+      "risk": 4,
+      "short": "Miter Saw",
+      "w": 6.8739660742450335,
+      "h": 7.952528818738585,
+      "wReal": 4,
+      "hReal": 2.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 2,
+        "smellFumes": 0,
+        "noiseDb": 98,
+        "ppe": [
+          "eye",
+          "hearing",
+          "closedtoe",
+          "noLoose",
+          "training"
+        ],
+        "safetyPractices": "Clamp short stock; let the blade stop before raising it."
+      },
+      "dba_active": 98,
+      "schedule_prob": 0.3
+    },
+    {
+      "id": "table-saw",
+      "label": "Table Saw (cabinet)",
+      "risk": 5,
+      "short": "Table Saw",
+      "w": 12.029440629928809,
+      "h": 11.133540346234021,
+      "wReal": 7,
+      "hReal": 3.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 2,
+        "smellFumes": 0,
+        "noiseDb": 95,
+        "ppe": [
+          "eye",
+          "hearing",
+          "closedtoe",
+          "noLoose",
+          "training"
+        ],
+        "safetyPractices": "Blade guard and riving knife fitted; push sticks for narrow rips; never reach over the blade."
+      },
+      "dba_active": 95,
+      "schedule_prob": 0.4
+    },
+    {
+      "id": "bandsaw",
+      "label": "Bandsaw (14 in)",
+      "risk": 3,
+      "short": "Bandsaw",
+      "w": 4.296228796403146,
+      "h": 7.952528818738585,
+      "wReal": 2.5,
+      "hReal": 2.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 2,
+        "smellFumes": 0,
+        "noiseDb": 88,
+        "ppe": [
+          "eye",
+          "hearing",
+          "noLoose",
+          "training"
+        ],
+        "safetyPractices": "Upper guide set just above the work."
+      },
+      "dba_active": 88,
+      "schedule_prob": 0.3
+    },
+    {
+      "id": "jointer",
+      "label": "Jointer (8 in)",
+      "risk": 4,
+      "short": "Jointer",
+      "w": 10.310949111367549,
+      "h": 6.3620230549908685,
+      "wReal": 6,
+      "hReal": 2,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 2,
+        "smellFumes": 0,
+        "noiseDb": 96,
+        "ppe": [
+          "eye",
+          "hearing",
+          "noLoose",
+          "training"
+        ],
+        "safetyPractices": "Push blocks for faces; no stock shorter than 12 in."
+      },
+      "dba_active": 96,
+      "schedule_prob": 0.2
+    },
+    {
+      "id": "drill-press",
+      "label": "Drill Press (floor)",
+      "risk": 3,
+      "short": "Drill Press",
+      "w": 3.4369830371225167,
+      "h": 6.3620230549908685,
+      "wReal": 2,
+      "hReal": 2,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 1,
+        "smellFumes": 0,
+        "noiseDb": 82,
+        "ppe": [
+          "eye",
+          "noLoose",
+          "training"
+        ],
+        "safetyPractices": "Clamp the work; remove the chuck key before starting."
+      },
+      "dba_active": 82,
+      "schedule_prob": 0.3
+    },
+    {
+      "id": "cnc-router-wood",
+      "label": "Wood CNC Router (4x8)",
+      "risk": 3,
+      "short": "Wood CNC",
+      "w": 17.184915185612585,
+      "h": 20.676574928720324,
+      "wReal": 10,
+      "hReal": 6.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 3,
+        "smellFumes": 1,
+        "noiseDb": 92,
+        "ppe": [
+          "eye",
+          "hearing",
+          "training"
+        ],
+        "safetyPractices": "Never leave a running job unattended; dust collection on."
+      },
+      "dba_active": 92,
+      "schedule_prob": 0.4
+    },
+    {
+      "id": "dust-collector",
+      "label": "Dust Collector (2 hp)",
+      "risk": 2,
+      "short": "Dust Collector",
+      "w": 5.155474555683774,
+      "h": 7.952528818738585,
+      "wReal": 3,
+      "hReal": 2.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 3,
+        "smellFumes": 0,
+        "noiseDb": 85,
+        "ppe": [
+          "hearing"
+        ],
+        "safetyPractices": "Empty bags before they are full; grounded ducting."
+      },
+      "dba_active": 85,
+      "schedule_prob": 0.5
+    },
+    {
+      "id": "laser-cutter-co2",
+      "label": "Laser Cutter (CO2, 48x24)",
+      "risk": 3,
+      "short": "Laser Cutter",
+      "w": 10.310949111367549,
+      "h": 11.133540346234021,
+      "wReal": 6,
+      "hReal": 3.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 4,
+        "smellFumes": 4,
+        "noiseDb": 65,
+        "ppe": [
+          "training"
+        ],
+        "safetyPractices": "Never leave unattended while cutting; exhaust and air assist on; extinguisher within reach."
+      },
+      "dba_active": 65,
+      "schedule_prob": 0.5
+    },
+    {
+      "id": "printer-fdm",
+      "label": "3D Printer (FDM, desktop)",
+      "risk": 1,
+      "short": "3D Printer",
+      "w": 2.577737277841887,
+      "h": 4.771517291243152,
+      "wReal": 1.5,
+      "hReal": 1.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 1,
+        "smellFumes": 1,
+        "noiseDb": 50,
+        "ppe": []
+      },
+      "dba_active": 50,
+      "schedule_prob": 0.6
+    },
+    {
+      "id": "printer-fdm_2",
+      "label": "3D Printer (FDM, desktop) 2",
+      "risk": 1,
+      "short": "3D Printer 2",
+      "w": 2.577737277841887,
+      "h": 4.771517291243152,
+      "wReal": 1.5,
+      "hReal": 1.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 1,
+        "smellFumes": 1,
+        "noiseDb": 50,
+        "ppe": []
+      },
+      "dba_active": 50,
+      "schedule_prob": 0.6
+    },
+    {
+      "id": "soldering-station",
+      "label": "Soldering Station",
+      "risk": 2,
+      "short": "Soldering",
+      "w": 3.4369830371225167,
+      "h": 4.771517291243152,
+      "wReal": 2,
+      "hReal": 1.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 2,
+        "smellFumes": 3,
+        "chemical": 1,
+        "noiseDb": 45,
+        "ppe": [
+          "eye"
+        ],
+        "safetyPractices": "Fume extraction at the joint; wash hands after handling solder."
+      },
+      "dba_active": 45,
+      "schedule_prob": 0.5
+    },
+    {
+      "id": "assembly-table",
+      "label": "Assembly Table (8x4)",
+      "risk": 1,
+      "short": "Assembly Table",
+      "w": 13.747932148490067,
+      "h": 12.724046109981737,
+      "wReal": 8,
+      "hReal": 4,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 0,
+        "smellFumes": 0,
+        "noiseDb": 65,
+        "ppe": []
+      },
+      "dba_active": 65,
+      "schedule_prob": 0.6
+    },
+    {
+      "id": "extinguisher-abc",
+      "label": "Fire Extinguisher (ABC)",
+      "risk": 0,
+      "short": "Extinguisher",
+      "w": 1.7184915185612584,
+      "h": 3.1810115274954343,
+      "wReal": 1,
+      "hReal": 1,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "fire_extinguisher",
+      "coverage": 50
+    },
+    {
+      "id": "eyewash",
+      "label": "Eyewash Station",
+      "risk": 0,
+      "short": "Eyewash",
+      "w": 2.577737277841887,
+      "h": 4.771517291243152,
+      "wReal": 1.5,
+      "hReal": 1.5,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "eyewash",
+      "coverage": 55
+    },
+    {
+      "id": "fume-extractor-arm",
+      "label": "Fume Extractor Arm",
+      "risk": 0,
+      "short": "Extractor",
+      "w": 2.577737277841887,
+      "h": 4.771517291243152,
+      "wReal": 1.5,
+      "hReal": 1.5,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "fume_hood",
+      "coverage": 4
+    },
+    {
+      "id": "extinguisher-abc_2",
+      "label": "Fire Extinguisher (ABC) 2",
+      "risk": 0,
+      "short": "Extinguisher 2",
+      "w": 1.7184915185612584,
+      "h": 3.1810115274954343,
+      "wReal": 1,
+      "hReal": 1,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "fire_extinguisher",
+      "coverage": 50
+    },
+    {
+      "id": "first-aid",
+      "label": "First Aid Kit (wall)",
+      "risk": 0,
+      "short": "First Aid",
+      "w": 2.577737277841887,
+      "h": 1.5905057637477171,
+      "wReal": 1.5,
+      "hReal": 0.5,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "first_aid",
+      "coverage": 75
+    }
+  ],
+  "categories": [
+    {
+      "id": "general",
+      "label": "General",
+      "color": "#5aa9ff"
+    },
+    {
+      "id": "hand",
+      "label": "Hand Tools",
+      "color": "#7cc4ff"
+    },
+    {
+      "id": "power",
+      "label": "Power Tools",
+      "color": "#f0b441"
+    },
+    {
+      "id": "cutting",
+      "label": "Cutting",
+      "color": "#ef5d6f"
+    },
+    {
+      "id": "finishing",
+      "label": "Finishing",
+      "color": "#34c98a"
+    },
+    {
+      "id": "assembly",
+      "label": "Assembly",
+      "color": "#a3cf4a"
+    }
+  ],
+  "zones": {
+    "miter-saw": {
+      "x": 10.311,
+      "y": 16.615,
+      "w": 6.874,
+      "h": 7.953
+    },
+    "table-saw": {
+      "x": 28.355,
+      "y": 46.834,
+      "w": 12.029,
+      "h": 11.134
+    },
+    "bandsaw": {
+      "x": 47.688,
+      "y": 18.205,
+      "w": 4.296,
+      "h": 7.953
+    },
+    "jointer": {
+      "x": 32.651,
+      "y": 20.591,
+      "w": 10.311,
+      "h": 6.362
+    },
+    "drill-press": {
+      "x": 50.695,
+      "y": 36.496,
+      "w": 3.437,
+      "h": 6.362
+    },
+    "cnc-router-wood": {
+      "x": 10.311,
+      "y": 61.149,
+      "w": 17.185,
+      "h": 20.677
+    },
+    "dust-collector": {
+      "x": 49.836,
+      "y": 75.463,
+      "w": 5.155,
+      "h": 7.953
+    },
+    "laser-cutter-co2": {
+      "x": 61.866,
+      "y": 15.024,
+      "w": 10.311,
+      "h": 11.134
+    },
+    "printer-fdm": {
+      "x": 79.48,
+      "y": 14.388,
+      "w": 2.578,
+      "h": 4.772
+    },
+    "printer-fdm_2": {
+      "x": 83.776,
+      "y": 14.388,
+      "w": 2.578,
+      "h": 4.772
+    },
+    "soldering-station": {
+      "x": 85.925,
+      "y": 72.282,
+      "w": 3.437,
+      "h": 4.772
+    },
+    "assembly-table": {
+      "x": 67.021,
+      "y": 46.039,
+      "w": 13.748,
+      "h": 12.724
+    },
+    "extinguisher-abc": {
+      "x": 6.358,
+      "y": 58.763,
+      "w": 1.718,
+      "h": 3.181
+    },
+    "eyewash": {
+      "x": 41.673,
+      "y": 81.189,
+      "w": 2.578,
+      "h": 4.772
+    },
+    "fume-extractor-arm": {
+      "x": 90.307,
+      "y": 72.282,
+      "w": 2.578,
+      "h": 4.772
+    },
+    "extinguisher-abc_2": {
+      "x": 61.006,
+      "y": 81.03,
+      "w": 1.718,
+      "h": 3.181
+    },
+    "first-aid": {
+      "x": 92.197,
+      "y": 38.882,
+      "w": 2.578,
+      "h": 1.591
+    }
+  },
+  "presets": {
+    "current": {
+      "name": "Current Configuration",
+      "zones": {
+        "miter-saw": {
+          "x": 10.311,
+          "y": 16.615,
+          "w": 6.874,
+          "h": 7.953
+        },
+        "table-saw": {
+          "x": 28.355,
+          "y": 46.834,
+          "w": 12.029,
+          "h": 11.134
+        },
+        "bandsaw": {
+          "x": 47.688,
+          "y": 18.205,
+          "w": 4.296,
+          "h": 7.953
+        },
+        "jointer": {
+          "x": 32.651,
+          "y": 20.591,
+          "w": 10.311,
+          "h": 6.362
+        },
+        "drill-press": {
+          "x": 50.695,
+          "y": 36.496,
+          "w": 3.437,
+          "h": 6.362
+        },
+        "cnc-router-wood": {
+          "x": 10.311,
+          "y": 61.149,
+          "w": 17.185,
+          "h": 20.677
+        },
+        "dust-collector": {
+          "x": 49.836,
+          "y": 75.463,
+          "w": 5.155,
+          "h": 7.953
+        },
+        "extinguisher-abc": {
+          "x": 6.358,
+          "y": 58.763,
+          "w": 1.718,
+          "h": 3.181
+        },
+        "eyewash": {
+          "x": 41.673,
+          "y": 81.189,
+          "w": 2.578,
+          "h": 4.772
+        },
+        "laser-cutter-co2": {
+          "x": 61.866,
+          "y": 15.024,
+          "w": 10.311,
+          "h": 11.134
+        },
+        "printer-fdm": {
+          "x": 79.48,
+          "y": 14.388,
+          "w": 2.578,
+          "h": 4.772
+        },
+        "printer-fdm_2": {
+          "x": 83.776,
+          "y": 14.388,
+          "w": 2.578,
+          "h": 4.772
+        },
+        "soldering-station": {
+          "x": 85.925,
+          "y": 72.282,
+          "w": 3.437,
+          "h": 4.772
+        },
+        "fume-extractor-arm": {
+          "x": 90.307,
+          "y": 72.282,
+          "w": 2.578,
+          "h": 4.772
+        },
+        "assembly-table": {
+          "x": 67.021,
+          "y": 46.039,
+          "w": 13.748,
+          "h": 12.724
+        },
+        "extinguisher-abc_2": {
+          "x": 61.006,
+          "y": 81.03,
+          "w": 1.718,
+          "h": 3.181
+        },
+        "first-aid": {
+          "x": 92.197,
+          "y": 38.882,
+          "w": 2.578,
+          "h": 1.591
+        }
+      }
+    },
+    "altA": {
+      "name": "Alternative A",
+      "zones": {}
+    },
+    "altB": {
+      "name": "Alternative B",
+      "zones": {}
+    }
+  },
+  "plan": {
+    "engineModel": {
+      "nodes": {
+        "A": {
+          "x": 0,
+          "y": 0
+        },
+        "B": {
+          "x": 30,
+          "y": 0
+        },
+        "C": {
+          "x": 52,
+          "y": 0
+        },
+        "D": {
+          "x": 52,
+          "y": 24
+        },
+        "E": {
+          "x": 30,
+          "y": 24
+        },
+        "F": {
+          "x": 0,
+          "y": 24
+        },
+        "P1": {
+          "x": 12,
+          "y": 0
+        },
+        "P2": {
+          "x": 12,
+          "y": 9
+        }
+      },
+      "walls": [
+        {
+          "id": "wAB",
+          "a": "A",
+          "b": "B",
+          "thick": 0.5
+        },
+        {
+          "id": "wBE",
+          "a": "B",
+          "b": "E",
+          "thick": 0.5
+        },
+        {
+          "id": "wEF",
+          "a": "E",
+          "b": "F",
+          "thick": 0.5
+        },
+        {
+          "id": "wFA",
+          "a": "F",
+          "b": "A",
+          "thick": 0.5
+        },
+        {
+          "id": "wBC",
+          "a": "B",
+          "b": "C",
+          "thick": 0.5
+        },
+        {
+          "id": "wCD",
+          "a": "C",
+          "b": "D",
+          "thick": 0.5
+        },
+        {
+          "id": "wDE",
+          "a": "D",
+          "b": "E",
+          "thick": 0.5
+        },
+        {
+          "id": "wP",
+          "a": "P1",
+          "b": "P2",
+          "thick": 0.5
+        }
+      ],
+      "openings": [
+        {
+          "id": "dW",
+          "wall": "wFA",
+          "t": 0.5,
+          "w": 3,
+          "kind": "door",
+          "style": "single",
+          "side": 1,
+          "hinge": 0,
+          "exit": true
+        },
+        {
+          "id": "dE",
+          "wall": "wCD",
+          "t": 0.6,
+          "w": 3.5,
+          "kind": "door",
+          "style": "double",
+          "side": -1,
+          "hinge": 0,
+          "exit": true
+        },
+        {
+          "id": "dS",
+          "wall": "wBE",
+          "t": 0.5,
+          "w": 3,
+          "kind": "door",
+          "style": "double",
+          "side": 1,
+          "hinge": 0
+        },
+        {
+          "id": "win1",
+          "wall": "wAB",
+          "t": 0.7,
+          "w": 5,
+          "kind": "window"
+        },
+        {
+          "id": "win2",
+          "wall": "wBC",
+          "t": 0.5,
+          "w": 4,
+          "kind": "window"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "r1",
+          "nodes": [
+            "A",
+            "B",
+            "E",
+            "F"
+          ],
+          "name": "Wood Shop"
+        },
+        {
+          "id": "r2",
+          "nodes": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "name": "Fab Lab"
+        }
+      ],
+      "gridFt": 1,
+      "unit": "ft",
+      "uid": 1
+    },
+    "frame": {
+      "ox": -3,
+      "oy": -3.4731109973624514,
+      "wFt": 58.19056941504209,
+      "hFt": 31.436541218300732
+    }
+  },
+  "trafficDatasets": [
+    {
+      "id": "ds_weekday",
+      "name": "Weekday (Mon 14 Sep)",
+      "rows": [
+        {
+          "person": "Bob",
+          "tool": "Miter Saw",
+          "signIn": "2026-09-14T07:00",
+          "signOut": "2026-09-14T08:00"
+        },
+        {
+          "person": "Jimmy",
+          "tool": "Wood CNC",
+          "signIn": "2026-09-14T07:30",
+          "signOut": "2026-09-14T12:00"
+        },
+        {
+          "person": "Priya",
+          "tool": "Laser Cutter",
+          "signIn": "2026-09-14T08:15",
+          "signOut": "2026-09-14T09:45"
+        },
+        {
+          "person": "Marcus",
+          "tool": "Table Saw",
+          "signIn": "2026-09-14T08:30",
+          "signOut": "2026-09-14T09:30"
+        },
+        {
+          "person": "Elena",
+          "tool": "3D Printer",
+          "signIn": "2026-09-14T09:00",
+          "signOut": "2026-09-14T09:20"
+        },
+        {
+          "person": "Marcus",
+          "tool": "Jointer",
+          "signIn": "2026-09-14T09:30",
+          "signOut": "2026-09-14T10:00"
+        },
+        {
+          "person": "Sam",
+          "tool": "Soldering",
+          "signIn": "2026-09-14T10:00",
+          "signOut": "2026-09-14T12:30"
+        },
+        {
+          "person": "Aisha",
+          "tool": "Bandsaw",
+          "signIn": "2026-09-14T10:30",
+          "signOut": "2026-09-14T11:15"
+        },
+        {
+          "person": "Bob",
+          "tool": "Table Saw",
+          "signIn": "2026-09-14T11:00",
+          "signOut": "2026-09-14T12:00"
+        },
+        {
+          "person": "Aisha",
+          "tool": "Drill Press",
+          "signIn": "2026-09-14T11:15",
+          "signOut": "2026-09-14T11:45"
+        },
+        {
+          "person": "Diego",
+          "tool": "Assembly Table",
+          "signIn": "2026-09-14T12:00",
+          "signOut": "2026-09-14T14:30"
+        },
+        {
+          "person": "Hannah",
+          "tool": "Laser Cutter",
+          "signIn": "2026-09-14T12:30",
+          "signOut": "2026-09-14T14:00"
+        },
+        {
+          "person": "Kenji",
+          "tool": "Wood CNC",
+          "signIn": "2026-09-14T13:00",
+          "signOut": "2026-09-14T16:30"
+        },
+        {
+          "person": "Elena",
+          "tool": "3D Printer",
+          "signIn": "2026-09-14T13:00",
+          "signOut": "2026-09-14T13:15"
+        },
+        {
+          "person": "Laura",
+          "tool": "Miter Saw",
+          "signIn": "2026-09-14T14:00",
+          "signOut": "2026-09-14T14:45"
+        },
+        {
+          "person": "Laura",
+          "tool": "Table Saw",
+          "signIn": "2026-09-14T14:45",
+          "signOut": "2026-09-14T15:30"
+        },
+        {
+          "person": "Omar",
+          "tool": "3D Printer 2",
+          "signIn": "2026-09-14T15:00",
+          "signOut": "2026-09-14T15:15"
+        },
+        {
+          "person": "Omar",
+          "tool": "Soldering",
+          "signIn": "2026-09-14T15:15",
+          "signOut": "2026-09-14T17:00"
+        },
+        {
+          "person": "Priya",
+          "tool": "Assembly Table",
+          "signIn": "2026-09-14T15:30",
+          "signOut": "2026-09-14T17:30"
+        },
+        {
+          "person": "Jimmy",
+          "tool": "Table Saw",
+          "signIn": "2026-09-14T17:00",
+          "signOut": "2026-09-14T18:00"
+        },
+        {
+          "person": "Sam",
+          "tool": "Miter Saw",
+          "signIn": "2026-09-14T17:15",
+          "signOut": "2026-09-14T18:00"
+        },
+        {
+          "person": "Elena",
+          "tool": "Laser Cutter",
+          "signIn": "2026-09-14T17:30",
+          "signOut": "2026-09-14T19:00"
+        },
+        {
+          "person": "Marcus",
+          "tool": "Bandsaw",
+          "signIn": "2026-09-14T17:45",
+          "signOut": "2026-09-14T18:30"
+        },
+        {
+          "person": "Hannah",
+          "tool": "Drill Press",
+          "signIn": "2026-09-14T18:00",
+          "signOut": "2026-09-14T18:30"
+        },
+        {
+          "person": "Kenji",
+          "tool": "Assembly Table",
+          "signIn": "2026-09-14T18:00",
+          "signOut": "2026-09-14T20:00"
+        },
+        {
+          "person": "Aisha",
+          "tool": "Soldering",
+          "signIn": "2026-09-14T18:30",
+          "signOut": "2026-09-14T20:30"
+        },
+        {
+          "person": "Diego",
+          "tool": "Wood CNC",
+          "signIn": "2026-09-14T18:30",
+          "signOut": ""
+        },
+        {
+          "person": "Bob",
+          "tool": "Jointer",
+          "signIn": "2026-09-14T19:00",
+          "signOut": "2026-09-14T19:30"
+        },
+        {
+          "person": "Laura",
+          "tool": "3D Printer",
+          "signIn": "2026-09-14T19:45",
+          "signOut": "2026-09-14T20:00"
+        }
+      ]
+    },
+    {
+      "id": "ds_saturday",
+      "name": "Saturday open hours (19 Sep)",
+      "rows": [
+        {
+          "person": "Priya",
+          "tool": "Laser Cutter",
+          "signIn": "2026-09-19T10:00",
+          "signOut": "2026-09-19T11:30"
+        },
+        {
+          "person": "Bob",
+          "tool": "Miter Saw",
+          "signIn": "2026-09-19T10:30",
+          "signOut": "2026-09-19T11:00"
+        },
+        {
+          "person": "Bob",
+          "tool": "Table Saw",
+          "signIn": "2026-09-19T11:00",
+          "signOut": "2026-09-19T12:00"
+        },
+        {
+          "person": "Elena",
+          "tool": "3D Printer",
+          "signIn": "2026-09-19T12:30",
+          "signOut": "2026-09-19T12:45"
+        },
+        {
+          "person": "Sam",
+          "tool": "Soldering",
+          "signIn": "2026-09-19T13:00",
+          "signOut": "2026-09-19T15:00"
+        },
+        {
+          "person": "Kenji",
+          "tool": "Wood CNC",
+          "signIn": "2026-09-19T14:00",
+          "signOut": "2026-09-19T16:00"
+        },
+        {
+          "person": "Aisha",
+          "tool": "Assembly Table",
+          "signIn": "2026-09-19T15:30",
+          "signOut": "2026-09-19T16:30"
+        }
+      ]
+    },
+    {
+      "id": "ds_buildnight",
+      "name": "Build night (Thu 17 Sep)",
+      "rows": [
+        {
+          "person": "Bob",
+          "tool": "Miter Saw",
+          "signIn": "2026-09-17T18:00",
+          "signOut": "2026-09-17T19:30"
+        },
+        {
+          "person": "Jimmy",
+          "tool": "Table Saw",
+          "signIn": "2026-09-17T18:00",
+          "signOut": "2026-09-17T20:00"
+        },
+        {
+          "person": "Priya",
+          "tool": "Laser Cutter",
+          "signIn": "2026-09-17T18:00",
+          "signOut": "2026-09-17T20:30"
+        },
+        {
+          "person": "Marcus",
+          "tool": "Bandsaw",
+          "signIn": "2026-09-17T18:15",
+          "signOut": "2026-09-17T19:45"
+        },
+        {
+          "person": "Elena",
+          "tool": "3D Printer",
+          "signIn": "2026-09-17T18:15",
+          "signOut": "2026-09-17T18:40"
+        },
+        {
+          "person": "Laura",
+          "tool": "3D Printer 2",
+          "signIn": "2026-09-17T18:20",
+          "signOut": "2026-09-17T18:45"
+        },
+        {
+          "person": "Sam",
+          "tool": "Soldering",
+          "signIn": "2026-09-17T18:30",
+          "signOut": "2026-09-17T21:00"
+        },
+        {
+          "person": "Kenji",
+          "tool": "Wood CNC",
+          "signIn": "2026-09-17T18:30",
+          "signOut": "2026-09-17T21:00"
+        },
+        {
+          "person": "Aisha",
+          "tool": "Assembly Table",
+          "signIn": "2026-09-17T18:30",
+          "signOut": "2026-09-17T21:00"
+        },
+        {
+          "person": "Diego",
+          "tool": "Assembly Table",
+          "signIn": "2026-09-17T18:30",
+          "signOut": "2026-09-17T21:00"
+        },
+        {
+          "person": "Hannah",
+          "tool": "Drill Press",
+          "signIn": "2026-09-17T18:45",
+          "signOut": "2026-09-17T19:30"
+        },
+        {
+          "person": "Omar",
+          "tool": "Jointer",
+          "signIn": "2026-09-17T19:00",
+          "signOut": "2026-09-17T19:45"
+        },
+        {
+          "person": "Elena",
+          "tool": "Assembly Table",
+          "signIn": "2026-09-17T19:00",
+          "signOut": "2026-09-17T21:00"
+        },
+        {
+          "person": "Laura",
+          "tool": "Miter Saw",
+          "signIn": "2026-09-17T19:30",
+          "signOut": "2026-09-17T20:30"
+        }
+      ]
+    }
+  ],
+  "trafficActiveId": "ds_weekday"
+}

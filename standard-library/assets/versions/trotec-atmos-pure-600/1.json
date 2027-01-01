@@ -1,0 +1,86 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "trotec-atmos-pure-600",
+  "rev": 1,
+  "category": "safety",
+  "label": "Trotec Atmos Pure 600 laser exhaust and filter unit",
+  "short": "Atmos 600",
+  "make": "Trotec",
+  "model": "Atmos Pure 600",
+  "elementClass": "amenity",
+  "subtype": "fume_extractor",
+  "coverageFt": 4,
+  "widthFt": 2.13,
+  "depthFt": 2,
+  "risk": 1,
+  "noiseDba": 68,
+  "usageShare": 0.4,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [],
+  "safetyPractices": "Run it whenever the connected laser runs; change the F9 filter and activated carbon when the filter-status LED calls for it; bag used filters as contaminated waste; keep it away from heaters and leave room to pull the filter insert.",
+  "specs": {
+    "widthIn": 25.6,
+    "depthIn": 24,
+    "heightIn": 40.2,
+    "weightLb": 193.8,
+    "power": "230 V, 50/60 Hz; nominal current 12 A; 2.6 kW (no 115 V version listed)",
+    "other": "Two 1-stage brushless blowers, 2 x 378 m3/h (2 x 222.5 cfm); max airflow 600 m3/h (353.2 cfm); negative pressure 8,000 Pa; FlowControl keeps airflow constant. Compact filter ISO ePM1 80 % (F9), synthetic fibre, 14.2 m2 filter area; 24 kg activated carbon. 3 x Spiro NW 80 mm hose connections. Start-stop knob, LED machine and filter status; Trotec laser interface. Indoor, +5 to +35 C, max 65 % RH non-condensing, dust-free, vibration-free. On casters. Trotec pairs it with the Atmos Pre-Filter VA5 on the Speedy 400 / 360."
+  },
+  "sources": [
+    "https://www.troteclaser.com/static/pdf/atmos-pure/8404-atmos-pure-600-datasheet-EN.pdf",
+    "https://www.troteclaser.com/static/pdf/atmos-pure/atmos-pure-operating-manual-EN.pdf",
+    "https://www.troteclaser.com/en-us/helpcenter/machines/exhaust-systems/compatible-exhaust-systems",
+    "https://www.troteclaser.com/en/laser-machines/exhaust-systems",
+    "https://www.troteclaser.com/static/pdf/speedy-series/2026-01-Brochure-Speedy-EN.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Technical datasheet (8404)",
+      "url": "https://www.troteclaser.com/static/pdf/atmos-pure/8404-atmos-pure-600-datasheet-EN.pdf"
+    },
+    {
+      "label": "Operating manual (Atmos Pure 300 / 600)",
+      "url": "https://www.troteclaser.com/static/pdf/atmos-pure/atmos-pure-operating-manual-EN.pdf"
+    },
+    {
+      "label": "Compatible exhaust systems (Trotec help center)",
+      "url": "https://www.troteclaser.com/en-us/helpcenter/machines/exhaust-systems/compatible-exhaust-systems"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the shop's extractor model is not known. Trotec's compatible-exhaust table and Speedy brochure list only the Atmos Pure 600 (with the Atmos Pre-Filter VA5) for the Speedy 400 and Speedy 400 flexx; the Atmos Cube (200-250 m3/h) and Atmos Nano (200 m3/h) are below the Speedy 400's minimum of 400 m3/h at 4,200 Pa, and the Atmos Duo named on the older Speedy 400 data sheet is no longer in Trotec's range. One unit per laser. Housing 610 D x 650 W x 1020 H mm, airflow, pressure, filters, hoses and electrical from Trotec's 8404 datasheet. Weight: the stand-alone datasheet gives 88 kg (193.8 lb), but the datasheet bound into the operating manual gives 52 kg (114.6 lb); the stand-alone figure is used here, check it. Airflow is in specs.other, not exhaustCfm, because this is the extractor itself, not a machine with its own exhaust port. Filter area 14.2 m2 from Trotec's exhaust-systems page. noiseDba is published: below 68 dB(A) at the operator workstation in normal operation (operating manual). coverageFt 4 and the ratings are copied from the generic laser fume extractor (SPACE estimates for a hose-connected unit beside the laser). No work zones; leave room in front to change the filter.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

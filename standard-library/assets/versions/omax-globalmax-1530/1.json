@@ -1,0 +1,135 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "omax-globalmax-1530",
+  "rev": 1,
+  "category": "cnc",
+  "label": "OMAX GlobalMAX 1530 Waterjet",
+  "short": "GlobalMAX",
+  "make": "OMAX",
+  "model": "GlobalMAX 1530",
+  "elementClass": "tool",
+  "widthFt": 12.67,
+  "depthFt": 11.58,
+  "risk": 4,
+  "noiseDba": 80,
+  "usageShare": 0.25,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Never put hands in the cutting stream or the tank while the pump is on; cut submerged where possible; keep the abrasive hopper covered.",
+  "specs": {
+    "widthIn": 152,
+    "depthIn": 139,
+    "heightIn": 108,
+    "weightLb": 4824,
+    "power": "380–480 VAC 3-phase, 50/60 Hz; pump 10 / 20 / 30 HP (GM1030: 14 A FLA at 480 V, 25 A protection); pump power roughed in within 20 ft",
+    "workArea": "10 × 5 ft X-Y travel, 5 in Z; table 10 ft 2 in × 5 ft 5 in",
+    "other": "12,093 lb operating (water-filled; about 870 gal derived). Water 20 psi at 3.2 gpm; drain 5 gpm (none with water recycling); air 125–145 psi, 2 scfm. Slab ≥ 4 in, 3000 psi reinforced. Noise below 80 dBA at 1 m cutting submerged (louder above water)."
+  },
+  "sources": [
+    "https://www.omax.com/en/us/globalmax-waterjet/1530",
+    "https://www.omax.com/Download?fileID=HYP301720",
+    "https://www.omax.com/globalassets/omax/landing-pages/welcome/docs/401674b-omax-maxiem-globalmax-optimax-utility-requirements_0.pdf",
+    "https://www.omax.com/en/media-center/tips/preparing-your-waterjet/"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.omax.com/en/us/globalmax-waterjet/1530"
+    },
+    {
+      "label": "Spec sheet",
+      "url": "https://www.omax.com/Download?fileID=HYP301720"
+    },
+    {
+      "label": "Utility requirements (water, drain, air, power, floor)",
+      "url": "https://www.omax.com/globalassets/omax/landing-pages/welcome/docs/401674b-omax-maxiem-globalmax-optimax-utility-requirements_0.pdf"
+    },
+    {
+      "label": "Site preparation",
+      "url": "https://www.omax.com/en/media-center/tips/preparing-your-waterjet/"
+    },
+    {
+      "label": "Operator manuals (owner login)",
+      "url": "https://support.omax.com"
+    }
+  ],
+  "water": {
+    "drain": true,
+    "leak": 3
+  },
+  "valueNotes": "Size, weight, power, water and noise from OMAX's spec sheet and utility requirements (sources). noiseDba is the submerged-cutting figure; cutting above water is louder (not published). Work zones are ESTIMATES from the maker's published clearances where given (marked placeholder): check them against the manual and your space. Operator at the controller on the front long side (3 ft); 4 ft throughway behind it (OMAX site prep); 3 ft at the pump end for service; 3 ft at the loading end.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 62.953,
+        "w": 100,
+        "h": 25.907
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -67.271,
+        "w": 100,
+        "h": 34.542
+      },
+      {
+        "type": "shape",
+        "offsetX": -61.839,
+        "offsetY": 0,
+        "w": 23.678,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 61.839,
+        "offsetY": 0,
+        "w": 23.678,
+        "h": 100
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

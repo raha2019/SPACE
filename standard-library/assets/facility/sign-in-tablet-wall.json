@@ -1,0 +1,53 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "sign-in-tablet-wall",
+  "category": "facility",
+  "label": "Sign-in Tablet (wall mount)",
+  "short": "Sign-in",
+  "elementClass": "amenity",
+  "subtype": "kiosk",
+  "widthFt": 1,
+  "depthFt": 0.3,
+  "generic": true,
+  "description": "A tablet on the wall by the entrance where members sign in.",
+  "valueNotes": "PLACEHOLDER: typical size. Its approach space (2.5 x 4 ft in front: ADA 305 clear floor space) must stay clear and be on a 36-in route from an exit. Mount it so the screen is 15-48 in above the floor (ADA 308; not checked here).",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 90,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "approachZone": {
+      "w": 2.5,
+      "d": 4
+    },
+    "placeholder": true
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

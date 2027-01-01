@@ -1,0 +1,84 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "xtool-p2-55w",
+  "category": "laser",
+  "label": "xTool P2 55W desktop CO2 laser",
+  "short": "xTool P2",
+  "make": "xTool",
+  "model": "P2 55W",
+  "elementClass": "tool",
+  "widthFt": 3.3,
+  "depthFt": 2.1,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 65,
+  "usageShare": 0.35,
+  "flammability": 3,
+  "fumes": 4,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Stay with the machine while it runs; duct the exhaust outside or through the smoke purifier; no PVC/vinyl; two people to lift (99 lb).",
+  "specs": {
+    "widthIn": 39.4,
+    "depthIn": 25.1,
+    "heightIn": 10.6,
+    "weightLb": 99,
+    "workArea": "600 x 305 mm (23.6 x 12 in)",
+    "laserPowerW": 55,
+    "other": "55 W CO2 glass tube, 600 mm/s max. Class I (enclosed) and Class IV versions. Optional riser base and conveyor feeder (up to 118 x 19.6 in material), smoke purifier and fire-safety set."
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0264/8791/4555/files/xTool_P2_leaflet_EN_D1.1.1_View.pdf"
+  ],
+  "valueNotes": "Product size 1000 x 639 x 268 mm and 45 kg from xTool's P2 leaflet. The P2S successor has the same body, so the footprint also fits a P2S. The leaflet gives no electrical rating or exhaust CFM, so those fields are omitted. noiseDba is estimated (not published). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 97.619,
+        "w": 100,
+        "h": 95.238
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "sign-in-kiosk",
+  "category": "facility",
+  "label": "Sign-in Kiosk (floor stand)",
+  "short": "Kiosk",
+  "elementClass": "amenity",
+  "subtype": "kiosk",
+  "widthFt": 2,
+  "depthFt": 1.5,
+  "generic": true,
+  "description": "A floor-standing tablet or touchscreen where members sign in.",
+  "valueNotes": "PLACEHOLDER: typical size, not one product. Its approach space (2.5 x 4 ft in front, the ADA 305 clear floor space of 30 x 48 in for a forward approach) must stay clear, chairs included, and be reachable from an exit on a 36-in accessible route (ADA 402); otherwise the layout fails. Not checked here: the screen height (ADA 308: operable parts 15-48 in above the floor).",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 90,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "approachZone": {
+      "w": 2.5,
+      "d": 4
+    },
+    "placeholder": true
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

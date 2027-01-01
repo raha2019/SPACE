@@ -1,0 +1,83 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "ultimaker-s5",
+  "category": "3d-printing",
+  "label": "UltiMaker S5 3D printer",
+  "short": "S5",
+  "make": "UltiMaker",
+  "model": "S5",
+  "elementClass": "tool",
+  "widthFt": 1.6,
+  "depthFt": 1.9,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 51,
+  "usageShare": 0.5,
+  "flammability": 2,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "training"
+  ],
+  "safetyPractices": "Let the nozzles and bed cool before reaching in; add the Air Manager or room ventilation for ABS/PC; keep the front clear for spool and plate changes.",
+  "specs": {
+    "widthIn": 19.5,
+    "depthIn": 23,
+    "heightIn": 30.7,
+    "weightLb": 64.2,
+    "power": "Max 500 W (peak while bed and hot ends heat)",
+    "workArea": "330 x 240 x 300 mm",
+    "other": "Dual extrusion. Outer dimensions include the rear spool holder and Bowden tubes. Ambient operating temperature 15-32 C (59-90 F)."
+  },
+  "sources": [
+    "https://ultimaker.com/3d-printers/ultimaker-s5"
+  ],
+  "valueNotes": "Dimensions 495 x 585 x 780 mm (with spool holder), weight 29.1 kg, max power and ambient range from UltiMaker's S5 page; older UltiMaker spec sheets list 20.6 kg net. noiseDba is published: operating sound < 51 dBA. The S5 is still sold alongside the newer S6/S8. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 102.632,
+        "w": 100,
+        "h": 105.263
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

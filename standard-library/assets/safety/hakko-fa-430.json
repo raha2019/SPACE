@@ -1,0 +1,49 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "hakko-fa-430",
+  "category": "safety",
+  "label": "Hakko FA-430 bench fume extractor",
+  "short": "FA-430",
+  "make": "Hakko",
+  "model": "FA-430",
+  "elementClass": "amenity",
+  "subtype": "fume_extractor",
+  "benchtop": true,
+  "widthFt": 1.1,
+  "depthFt": 1.1,
+  "coverageFt": 1.5,
+  "risk": 1,
+  "noiseDba": 50,
+  "usageShare": 0.3,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [],
+  "safetyPractices": "Place the nozzle within a few inches of the joint; replace HEPA and carbon filters on schedule.",
+  "specs": {
+    "widthIn": 13.0,
+    "depthIn": 13.5,
+    "heightIn": 14.4,
+    "weightLb": 16.5,
+    "power": "110 W",
+    "other": "Max suction 4.1 m3/min (145 cfm) with one duct, 4.7 m3/min (167 cfm) with two; static pressure 1,500 Pa. HEPA filter, 99.97 % at 0.3 um (LOW/MEDIUM)."
+  },
+  "sources": [
+    "https://www.hakko.com/english/products/hakko_fa430_spec.html"
+  ],
+  "valueNotes": "Dimensions 330 (W) x 366 (H) x 343 (D) mm, 7.5 kg, power, airflow and filter from Hakko's FA-430 spec page. noiseDba is published: 50 dB in MEDIUM mode at 1 m (anechoic). coverageFt 1.5 is a SPACE estimate of the effective capture reach of its arm nozzles.",
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

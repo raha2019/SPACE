@@ -1,0 +1,71 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "midi-wood-lathe",
+  "rev": 2,
+  "updated": "2026-12-30",
+  "category": "wood",
+  "label": "Midi Wood Lathe (on a stand)",
+  "short": "Midi Lathe",
+  "elementClass": "tool",
+  "widthFt": 3.5,
+  "depthFt": 1.5,
+  "risk": 3,
+  "noiseDba": 80,
+  "usageShare": 0.15,
+  "flammability": 2,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "faceshield",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Check the blank for cracks; start at low speed; stand out of the line of the blank when switching on.",
+  "generic": true,
+  "valueNotes": "Typical values for this kind of machine, not one model: noiseDba = typical A-weighted level at the operator while working (midpoint of published ranges for the machine type); usageShare = share of open hours it typically runs; flammability / fumes / chemical are SPACE 0-4 ratings. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 149.99999999999997,
+        "w": 100,
+        "h": 200
+      }
+    ],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 25
+      }
+    ]
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 2,
+    "date": "2026-12-30",
+    "note": "Changed: notes"
+  }
+}

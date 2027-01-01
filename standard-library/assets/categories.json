@@ -1,0 +1,71 @@
+{
+  "name": "SPACE standard library",
+  "description": "Makerspace tools, safety items and amenities with their values filled in. Branded items use the maker's published specs (see each file's sources); generic items use typical values for that kind of machine. One file per asset: add, edit or delete files, then run npm run assets:index.",
+  "maintainer": {
+    "github": "raha2019"
+  },
+  "repository": {
+    "github": "raha2019/SPACE",
+    "branch": "main",
+    "path": "standard-library/assets"
+  },
+  "license": "CC-BY-4.0",
+  "categories": [
+    {
+      "id": "laser",
+      "label": "Laser cutters & engravers"
+    },
+    {
+      "id": "3d-printing",
+      "label": "3D printers & post-processing"
+    },
+    {
+      "id": "cnc",
+      "label": "CNC routers, mills & lathes"
+    },
+    {
+      "id": "wood",
+      "label": "Woodworking"
+    },
+    {
+      "id": "metal",
+      "label": "Metalworking & welding"
+    },
+    {
+      "id": "textile",
+      "label": "Sewing, embroidery & textiles"
+    },
+    {
+      "id": "electronics",
+      "label": "Electronics"
+    },
+    {
+      "id": "digital",
+      "label": "Vinyl, vacuum forming & craft"
+    },
+    {
+      "id": "furniture",
+      "label": "Tables, shelving & seating"
+    },
+    {
+      "id": "bench",
+      "label": "Repair stands"
+    },
+    {
+      "id": "safety",
+      "label": "Safety equipment: extinguishers, eyewash, ventilation"
+    },
+    {
+      "id": "facility",
+      "label": "Amenities: sign-in, displays & sinks"
+    },
+    {
+      "id": "building",
+      "label": "Building services: shop air & drains"
+    },
+    {
+      "id": "workstations",
+      "label": "Workstations"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "cleaning-cart",
+  "category": "furniture",
+  "label": "Cleaning Cart (mop bucket and supplies)",
+  "short": "Cleaning",
+  "elementClass": "furniture",
+  "subtype": "cart",
+  "widthFt": 3,
+  "depthFt": 2,
+  "flammability": 0,
+  "chemical": 1,
+  "safetyPractices": "Park it out of aisles and exits; put up a wet-floor sign while mopping.",
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks. Work zones are PLACEHOLDER guesses; check them against your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

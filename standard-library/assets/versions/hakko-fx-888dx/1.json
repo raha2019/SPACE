@@ -1,0 +1,82 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "hakko-fx-888dx",
+  "rev": 1,
+  "category": "electronics",
+  "label": "Hakko FX-888DX soldering station",
+  "short": "FX-888DX",
+  "make": "Hakko",
+  "model": "FX-888DX",
+  "elementClass": "tool",
+  "widthFt": 0.3,
+  "depthFt": 0.4,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 40,
+  "usageShare": 0.3,
+  "flammability": 1,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Iron always back in its holder; fume extractor on at the joint; wash hands after handling leaded solder; no food at the bench.",
+  "specs": {
+    "widthIn": 3.9,
+    "depthIn": 4.9,
+    "heightIn": 4.7,
+    "weightLb": 2.6,
+    "power": "Station 100 W; iron 65 W at 26 V AC",
+    "other": "50-480 C. Iron cord 1.2 m. Benchtop: the footprint is the station only; plan a full electronics bench around it."
+  },
+  "sources": [
+    "https://www.hakko.com/english/products/hakko_fx888dx_spec.html"
+  ],
+  "valueNotes": "SUBSTITUTED: the FX-888D is discontinued and replaced by the FX-888DX (same tips; FX-888D was 100 x 120 x 120 mm, 70 W). Station 100 x 120 x 125 mm (W x H x D), 1.2 kg and power from Hakko's spec page. noiseDba is estimated (the station is effectively silent; value stands for bench background). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 300,
+        "w": 100,
+        "h": 500
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

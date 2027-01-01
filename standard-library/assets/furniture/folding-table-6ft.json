@@ -1,0 +1,72 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "folding-table-6ft",
+  "category": "furniture",
+  "label": "Folding table (6 ft × 30 in)",
+  "short": "Table 6ft",
+  "elementClass": "furniture",
+  "subtype": "table",
+  "widthFt": 6,
+  "depthFt": 2.5,
+  "flammability": 0,
+  "safetyPractices": "Not for machines that vibrate or weigh over its rating; lock the legs.",
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 100,
+        "w": 100,
+        "h": 100
+      },
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -100,
+        "w": 100,
+        "h": 100
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true,
+    "zoneSpec": {
+      "sides": [
+        "front",
+        "back"
+      ],
+      "depth": 2.5
+    }
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "workbench-5x3",
+  "rev": 1,
+  "category": "furniture",
+  "label": "Workbench (5 × 3 ft)",
+  "short": "Workbench",
+  "elementClass": "furniture",
+  "subtype": "table",
+  "widthFt": 5,
+  "depthFt": 3,
+  "flammability": 1,
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks. Work zones are PLACEHOLDER guesses; check them against your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 100,
+        "w": 100,
+        "h": 100
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "assembly-table",
+  "category": "furniture",
+  "label": "Assembly Table (8x4)",
+  "short": "Assembly Table",
+  "elementClass": "furniture",
+  "subtype": "table",
+  "widthFt": 8,
+  "depthFt": 4,
+  "flammability": 1,
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 81.25,
+        "w": 100,
+        "h": 62.5
+      },
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -81.25,
+        "w": 100,
+        "h": 62.5
+      },
+      {
+        "type": "shape",
+        "offsetX": -65.625,
+        "offsetY": 0,
+        "w": 31.25,
+        "h": 100
+      },
+      {
+        "type": "shape",
+        "offsetX": 65.625,
+        "offsetY": 0,
+        "w": 31.25,
+        "h": 100
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true,
+    "zoneSpec": {
+      "sides": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ],
+      "depth": 2.5
+    }
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

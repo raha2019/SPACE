@@ -1,0 +1,83 @@
+# Checks a pull request's changes to the standard library (standard-library/) and
+# comments with the problems to fix and a field-by-field summary of the changes.
+#
+# Contributions arrive from forks (SPACE's Contribute page → GitHub "Upload
+# files"), so this runs on pull_request_target: it can comment, and it runs the
+# checker from the base branch. The pull request is fetched as data only:
+# nothing from it is run (app/tools/library_pr_check.mjs reads its files with git).
+name: Library check
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+    paths: ['standard-library/**']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: library-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the base branch (the checker runs from here)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch the pull request as data
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "+refs/pull/${PR}/head:refs/remotes/pr/head"
+
+      - name: Check the library files
+        id: check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          BODY: ${{ github.event.pull_request.body }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          mode=""
+          if [ "$FROM_FORK" = "true" ]; then mode="--contribution"; fi
+          set +e
+          node app/tools/library_pr_check.mjs --base "$BASE" --head refs/remotes/pr/head $mode \
+            --body-file "$RUNNER_TEMP/body.md" --out "$RUNNER_TEMP/summary.md"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Whole library still builds (maintainer's own pull requests)
+        id: build
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git checkout refs/remotes/pr/head -- standard-library
+          set +e
+          node app/tools/build_asset_index.mjs --check > "$RUNNER_TEMP/build.txt" 2>&1
+          s=$?
+          echo "status=$s" >> "$GITHUB_OUTPUT"
+          if [ "$s" != "0" ]; then
+            { echo ""; echo "#### npm run assets:index -- --check"; echo '```'; cat "$RUNNER_TEMP/build.txt"; echo '```'; } >> "$RUNNER_TEMP/summary.md"
+          fi
+          git checkout HEAD -- standard-library
+
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file "$RUNNER_TEMP/summary.md"
+
+      - name: Result
+        if: steps.check.outputs.status != '0' || (steps.build.outputs.status != '' && steps.build.outputs.status != '0')
+        run: |
+          echo "The library check found problems: see the comment on the pull request."
+          exit 1

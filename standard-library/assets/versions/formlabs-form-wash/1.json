@@ -1,0 +1,86 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "formlabs-form-wash",
+  "rev": 1,
+  "category": "3d-printing",
+  "label": "Formlabs Form Wash (2nd gen) resin wash station",
+  "short": "Form Wash",
+  "make": "Formlabs",
+  "model": "Form Wash (2nd generation)",
+  "elementClass": "tool",
+  "widthFt": 1,
+  "depthFt": 1,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 45,
+  "usageShare": 0.2,
+  "flammability": 3,
+  "fumes": 2,
+  "chemical": 3,
+  "ppe": [
+    "gloves",
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "IPA is flammable: no ignition sources nearby, keep the lid closed, ventilate; gloves and eye protection; store spent solvent in a closed, labelled container.",
+  "specs": {
+    "widthIn": 12.4,
+    "depthIn": 11.5,
+    "heightIn": 15.9,
+    "weightLb": 18.9,
+    "power": "90-240 V, 2.0 A, 50/60 Hz, 50 W",
+    "workArea": "max part 20 x 14.5 x 19.5 cm",
+    "clearanceIn": "28.1 in height with the lid open (manufacturer)",
+    "other": "14.4 L bucket filled with 7-15 L of IPA, TPM or Formlabs Resin Washing Solution. Weight is without solvent. Magnetically coupled impeller. Suggested environment 18-28 C."
+  },
+  "sources": [
+    "https://formlabs.com/products/form-wash/"
+  ],
+  "valueNotes": "Dimensions 31.5 x 29.3 x 40.5 cm, open height, weight, power and solvent volume from Formlabs' Form Wash page. noiseDba is estimated (not published; only a small impeller motor). flammability 3 reflects up to 15 L of IPA. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 150,
+        "w": 100,
+        "h": 200
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "B",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

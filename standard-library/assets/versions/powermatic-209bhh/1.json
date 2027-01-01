@@ -1,0 +1,117 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "powermatic-209bhh",
+  "rev": 1,
+  "category": "wood",
+  "label": "Powermatic 209BHH 20 in helical-head planer",
+  "short": "209BHH",
+  "make": "Powermatic",
+  "model": "209BHH 20\" Helical Cutterhead Planer, 5 HP 1PH 230V (PM1-478)",
+  "elementClass": "tool",
+  "widthFt": 3.11,
+  "depthFt": 4.29,
+  "risk": 4,
+  "noiseDba": 100,
+  "usageShare": 0.2,
+  "flammability": 2,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Infeed and outfeed support for long stock; stand to the side of the infeed, out of line with the table; one board at a time, no stock under 8 in long; dust collection (900 CFM) on before planing.",
+  "specs": {
+    "widthIn": 37.375,
+    "depthIn": 51.5,
+    "heightIn": 43.375,
+    "weightLb": 606,
+    "power": "5 HP, 230 V single-phase; motor 20 A; 40 A recommended circuit",
+    "workArea": "20 in max width, 8 in max thickness, 1/8 in min thickness, 8 in min length; 3/32 in full-width depth of cut; table 51-1/2 x 20 in with extensions (main table 21-1/2 x 20 in)",
+    "other": "Helical cutterhead, 4 rows of 68 four-sided carbide inserts (0.59 x 0.59 x 0.10 in), 5200 RPM. Feed 16 / 28 FPM. Digital readout. 4 in bi-directional dust port, 900 CFM minimum. Casters with locks. Shipping 704 lb; crate 37-5/8 x 29-23/32 x 50-3/16 in. 3-phase versions: 209BHH-3 (230/460 V), 209BHH-4 (460 V)."
+  },
+  "sources": [
+    "https://www.powermatic.com/209bhh-20-inch-helical-cutterhead-planer-5hp",
+    "https://assets.jpwindustries.com/asset/680bf604-4036-46ff-b1f5-10c7bfcee917/Powermatic-209BHH-Planers-Selling-Guide.pdf",
+    "https://toolstoday.com/powermatic-pm1-478-209bhh-20-inch-planer-helical-cutterhead-5-hp-1ph-230v.html",
+    "https://www.purdue.edu/bidc/wp-content/uploads/2022/07/Planer.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.powermatic.com/209bhh-20-inch-helical-cutterhead-planer-5hp"
+    },
+    {
+      "label": "Selling guide (spec table)",
+      "url": "https://assets.jpwindustries.com/asset/680bf604-4036-46ff-b1f5-10c7bfcee917/Powermatic-209BHH-Planers-Selling-Guide.pdf"
+    },
+    {
+      "label": "Manual",
+      "url": "https://assets.jpwindustries.com/asset/011ee0d7-e480-4be5-983c-77d0e65a3d72/209BHH-Planer-Manual.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the shop list names only \"Powermatic planer\"; the 20 in helical planer is Powermatic's flagship for school shops (the 15 in 15BHH is the smaller alternative). The 209HH suggested in the brief has been replaced by the 209BHH (distributor listing: \"Replacing the popular 209HH\"; powermatic.com now sells the 209BHH), so this file is the 209BHH; a shop that bought before the change likely has a 209HH (26 x 36-5/8 x 41-3/8 in, 801 lb, per Powermatic manual M-0460283 Rev. H1). Overall 51-1/2 x 37-3/8 x 43-3/8 in (L x W x H; read here as 51-1/2 in deep along the feed, 37-3/8 in wide), weights, capacities, cutterhead, feed rates, 40 A circuit and 900 CFM from Powermatic's 209BHH selling-guide spec table and product page; motor 20 A from a distributor listing. The 209BHH manual was too large to fetch, so its sound figure and any clearance were not read. noiseDba is estimated: the predecessor 209HH manual gives 80-84 dB (no load), helical heads are quieter than the straight-knife generic (100), and planing under load runs higher; 90 is an estimate. Ratings and usageShare are kept equal to the generic planer. Work zones (operator 3 ft at the infeed, material 4 ft past the outfeed, kickback vector) keep the generic planer's sizes in feet; the extension tables are already inside this footprint. PLACEHOLDER estimates; check them against the manual and your space. noiseDba 100: the published 80-84 (209HH) dB is measured without a cut, so SPACE uses the louder of that and the typical working level for this kind of machine.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 84.965,
+        "w": 100,
+        "h": 69.93
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 8
+      }
+    ],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -96.62,
+        "w": 100,
+        "h": 93.24
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

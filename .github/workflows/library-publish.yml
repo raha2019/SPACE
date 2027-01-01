@@ -1,0 +1,62 @@
+# Publishes a merged pull request's library changes: each changed item becomes
+# its next version and each new item version 1, credited to the pull request's
+# author ("by") and to whoever merged it ("approvedBy"); the copy of every new
+# version is saved in standard-library/assets/versions/ and index.json is rebuilt
+# (app/tools/build_asset_index.mjs). The result is committed to the default branch.
+#
+# Needs: Settings → Actions → General → Workflow permissions → "Read and write".
+# If the default branch is protected, allow GitHub Actions to push to it.
+name: Library publish
+
+on:
+  pull_request_target:
+    types: [closed]
+    paths: ['standard-library/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stamp the new versions and save their copies
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          MERGER: ${{ github.event.pull_request.merged_by.login }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE:standard-library/assets/index.json" > "$RUNNER_TEMP/base-index.json" || echo '{}' > "$RUNNER_TEMP/base-index.json"
+          SPACE_NAME=$(printf '%s\n' "$BODY" | sed -n 's/^Library contribution from \(.*\)$/\1/p' | head -n 1 | tr -d '\r' | cut -c1-80)
+          node app/tools/build_asset_index.mjs --note "Pull request #$PR: $TITLE" --by "$AUTHOR" --approved-by "$MERGER" \
+            --space "$SPACE_NAME" --pr "$PR" --since "$RUNNER_TEMP/base-index.json"
+          node app/tools/build_asset_index.mjs --check
+
+      - name: Commit
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add standard-library/assets
+          if git diff --cached --quiet; then echo "Nothing to stamp."; exit 0; fi
+          git commit -m "Library: publish pull request #$PR (new versions credited and saved)"
+          git pull --rebase origin "${{ github.event.pull_request.base.ref }}"
+          git push origin "HEAD:${{ github.event.pull_request.base.ref }}"

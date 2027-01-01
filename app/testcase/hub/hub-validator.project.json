@@ -1,0 +1,610 @@
+{
+  "kind": "project",
+  "name": "MRDC 2323 hub — validator setup",
+  "description": "One-file MRDC 2323 hub: default-elements.json (measured machine dBA) at the default-configuration.json positions, on the canonical 96.6 x 88.6 ft stage (9 px/ft, from mrdc2323-scale.json) with the L-shaped floor and the SE-notch blocker. Same setup tools/mosa_validate.mjs pins. Import via Import Project -> 2. Project File only (no floor-plan image needed).",
+  "floorPlan": null,
+  "scale": {
+    "pixels": 9,
+    "realLength": 1,
+    "unit": "ft",
+    "stageWidthPx": 869.4,
+    "stageHeightPx": 797.4
+  },
+  "activePreset": "current",
+  "projectInfo": {
+    "project": "Invention Studio Layout Optimization for Safety and Accessibility",
+    "lab": "Georgia Tech MATRIX Lab",
+    "build": "v0.5 prototype"
+  },
+  "elementDefs": [
+    {
+      "id": "entrance",
+      "label": "Entrance",
+      "risk": 0,
+      "cat": "fixed",
+      "fixed": true,
+      "w": 7,
+      "h": 5.5
+    },
+    {
+      "id": "mainDesk",
+      "label": "Main Desk",
+      "risk": 1,
+      "cat": "fixed",
+      "beginner": true,
+      "fixed": true,
+      "w": 7.5,
+      "h": 5.5,
+      "dba_active": 55
+    },
+    {
+      "id": "exitN",
+      "label": "Emergency Exit North",
+      "risk": 0,
+      "short": "Exit N",
+      "cat": "exit",
+      "fixed": true,
+      "w": 6.5,
+      "h": 4.5
+    },
+    {
+      "id": "exitS",
+      "label": "Emergency Exit South",
+      "risk": 0,
+      "short": "Exit S",
+      "cat": "exit",
+      "fixed": true,
+      "w": 6.5,
+      "h": 4.5
+    },
+    {
+      "id": "craftland",
+      "label": "Craftland",
+      "risk": 1,
+      "beginner": true,
+      "w": 9,
+      "h": 7,
+      "dba_active": 60
+    },
+    {
+      "id": "xr",
+      "label": "XR",
+      "risk": 1,
+      "beginner": true,
+      "w": 7,
+      "h": 6,
+      "dba_active": 45
+    },
+    {
+      "id": "asm1",
+      "label": "Assembly Tables 1",
+      "risk": 2,
+      "short": "Assembly 1",
+      "beginner": true,
+      "w": 11,
+      "h": 6,
+      "dba_active": 70
+    },
+    {
+      "id": "asm2",
+      "label": "Assembly Tables 2",
+      "risk": 2,
+      "short": "Assembly 2",
+      "beginner": true,
+      "w": 11,
+      "h": 6,
+      "dba_active": 70
+    },
+    {
+      "id": "bike",
+      "label": "Bike / Mechanical",
+      "risk": 2,
+      "short": "Bike",
+      "w": 9,
+      "h": 6,
+      "dba_active": 70
+    },
+    {
+      "id": "storage",
+      "label": "Storage",
+      "risk": 2,
+      "w": 9,
+      "h": 7
+    },
+    {
+      "id": "electronics",
+      "label": "Electronics / Soldering",
+      "risk": 3,
+      "short": "Electronics",
+      "w": 9,
+      "h": 6,
+      "dba_active": 45
+    },
+    {
+      "id": "print3d",
+      "label": "3D Printing",
+      "risk": 3,
+      "short": "3D Print",
+      "w": 10,
+      "h": 6,
+      "dba_active": 50
+    },
+    {
+      "id": "laser",
+      "label": "Laser Cutting",
+      "risk": 4,
+      "short": "Laser",
+      "w": 9,
+      "h": 6,
+      "dba_active": 65
+    },
+    {
+      "id": "cnc",
+      "label": "CNC",
+      "risk": 4,
+      "w": 9,
+      "h": 7,
+      "dba_active": 103
+    },
+    {
+      "id": "metal",
+      "label": "Metal Room",
+      "risk": 4,
+      "short": "Metal",
+      "w": 10,
+      "h": 7,
+      "dba_active": 91
+    },
+    {
+      "id": "wood",
+      "label": "Wood Room",
+      "risk": 4,
+      "short": "Wood",
+      "w": 10,
+      "h": 7,
+      "dba_active": 105
+    },
+    {
+      "id": "welding",
+      "label": "Welding",
+      "risk": 5,
+      "w": 9,
+      "h": 6,
+      "dba_active": 90
+    },
+    {
+      "id": "waterjet",
+      "label": "Waterjet",
+      "risk": 5,
+      "w": 9,
+      "h": 6,
+      "dba_active": 92
+    },
+    {
+      "id": "corridor",
+      "label": "Main Corridor",
+      "risk": 0,
+      "cat": "corridor",
+      "w": 18,
+      "h": 5
+    },
+    {
+      "id": "connector",
+      "label": "Connector Corridor",
+      "risk": 0,
+      "short": "Connector",
+      "cat": "corridor",
+      "w": 8,
+      "h": 14
+    },
+    {
+      "id": "rightOpen",
+      "label": "Right-Side Open Area",
+      "risk": 0,
+      "short": "Open Area",
+      "cat": "open",
+      "w": 18,
+      "h": 14
+    },
+    {
+      "id": "floor_mrdc2323",
+      "label": "MRDC 2323 Floor Boundary (L-shaped)",
+      "w": 100,
+      "h": 100,
+      "elementClass": "structural",
+      "subtype": "floor",
+      "shapes": [
+        {
+          "type": "polygon",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 100,
+              "y": 0
+            },
+            {
+              "x": 100,
+              "y": 54.85327313769752
+            },
+            {
+              "x": 40.99378881987578,
+              "y": 54.85327313769752
+            },
+            {
+              "x": 40.99378881987578,
+              "y": 100
+            },
+            {
+              "x": 0,
+              "y": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notch_mrdc2323",
+      "label": "MRDC 2323 SE Notch (outside room)",
+      "cat": "wall",
+      "w": 59.00621118012422,
+      "h": 45.14672686230248,
+      "elementClass": "structural",
+      "subtype": "wall",
+      "blocksMovement": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "general",
+      "label": "General",
+      "color": "#5aa9ff"
+    },
+    {
+      "id": "hand",
+      "label": "Hand Tools",
+      "color": "#7cc4ff"
+    },
+    {
+      "id": "power",
+      "label": "Power Tools",
+      "color": "#f0b441"
+    },
+    {
+      "id": "cutting",
+      "label": "Cutting",
+      "color": "#ef5d6f"
+    },
+    {
+      "id": "finishing",
+      "label": "Finishing",
+      "color": "#34c98a"
+    },
+    {
+      "id": "assembly",
+      "label": "Assembly",
+      "color": "#a3cf4a"
+    }
+  ],
+  "zones": {
+    "entrance": {
+      "x": 1.5,
+      "y": 62,
+      "w": 7,
+      "h": 5.5
+    },
+    "mainDesk": {
+      "x": 9.5,
+      "y": 60,
+      "w": 7.5,
+      "h": 5.5
+    },
+    "exitN": {
+      "x": 91.5,
+      "y": 2,
+      "w": 6.5,
+      "h": 4.5
+    },
+    "exitS": {
+      "x": 91.5,
+      "y": 81,
+      "w": 6.5,
+      "h": 4.5
+    },
+    "craftland": {
+      "x": 34,
+      "y": 80,
+      "w": 9,
+      "h": 7
+    },
+    "xr": {
+      "x": 44,
+      "y": 80,
+      "w": 7,
+      "h": 6
+    },
+    "asm1": {
+      "x": 18,
+      "y": 48,
+      "w": 11,
+      "h": 6
+    },
+    "asm2": {
+      "x": 31,
+      "y": 48,
+      "w": 11,
+      "h": 6
+    },
+    "bike": {
+      "x": 7,
+      "y": 80,
+      "w": 9,
+      "h": 6
+    },
+    "storage": {
+      "x": 4,
+      "y": 4,
+      "w": 9,
+      "h": 7
+    },
+    "electronics": {
+      "x": 30,
+      "y": 64,
+      "w": 9,
+      "h": 6
+    },
+    "print3d": {
+      "x": 18,
+      "y": 30,
+      "w": 10,
+      "h": 6
+    },
+    "laser": {
+      "x": 32,
+      "y": 38,
+      "w": 9,
+      "h": 6
+    },
+    "cnc": {
+      "x": 42,
+      "y": 18,
+      "w": 9,
+      "h": 7
+    },
+    "metal": {
+      "x": 4,
+      "y": 14,
+      "w": 10,
+      "h": 7
+    },
+    "wood": {
+      "x": 14,
+      "y": 38,
+      "w": 9,
+      "h": 6
+    },
+    "welding": {
+      "x": 16,
+      "y": 4,
+      "w": 9,
+      "h": 6
+    },
+    "waterjet": {
+      "x": 28,
+      "y": 4,
+      "w": 9,
+      "h": 6
+    },
+    "corridor": {
+      "x": 14,
+      "y": 94,
+      "w": 36,
+      "h": 4
+    },
+    "connector": {
+      "x": 53,
+      "y": 18,
+      "w": 7,
+      "h": 62
+    },
+    "rightOpen": {
+      "x": 64,
+      "y": 8,
+      "w": 30,
+      "h": 48
+    },
+    "floor_mrdc2323": {
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 100
+    },
+    "notch_mrdc2323": {
+      "x": 40.994,
+      "y": 54.853,
+      "w": 59.006,
+      "h": 45.147
+    }
+  },
+  "presets": {
+    "current": {
+      "name": "Current Configuration",
+      "zones": {
+        "entrance": {
+          "x": 1.5,
+          "y": 62,
+          "w": 7,
+          "h": 5.5
+        },
+        "mainDesk": {
+          "x": 9.5,
+          "y": 60,
+          "w": 7.5,
+          "h": 5.5
+        },
+        "exitN": {
+          "x": 91.5,
+          "y": 2,
+          "w": 6.5,
+          "h": 4.5
+        },
+        "exitS": {
+          "x": 91.5,
+          "y": 81,
+          "w": 6.5,
+          "h": 4.5
+        },
+        "craftland": {
+          "x": 34,
+          "y": 80,
+          "w": 9,
+          "h": 7
+        },
+        "xr": {
+          "x": 44,
+          "y": 80,
+          "w": 7,
+          "h": 6
+        },
+        "asm1": {
+          "x": 18,
+          "y": 48,
+          "w": 11,
+          "h": 6
+        },
+        "asm2": {
+          "x": 31,
+          "y": 48,
+          "w": 11,
+          "h": 6
+        },
+        "bike": {
+          "x": 7,
+          "y": 80,
+          "w": 9,
+          "h": 6
+        },
+        "storage": {
+          "x": 4,
+          "y": 4,
+          "w": 9,
+          "h": 7
+        },
+        "electronics": {
+          "x": 30,
+          "y": 64,
+          "w": 9,
+          "h": 6
+        },
+        "print3d": {
+          "x": 18,
+          "y": 30,
+          "w": 10,
+          "h": 6
+        },
+        "laser": {
+          "x": 32,
+          "y": 38,
+          "w": 9,
+          "h": 6
+        },
+        "cnc": {
+          "x": 42,
+          "y": 18,
+          "w": 9,
+          "h": 7
+        },
+        "metal": {
+          "x": 4,
+          "y": 14,
+          "w": 10,
+          "h": 7
+        },
+        "wood": {
+          "x": 14,
+          "y": 38,
+          "w": 9,
+          "h": 6
+        },
+        "welding": {
+          "x": 16,
+          "y": 4,
+          "w": 9,
+          "h": 6
+        },
+        "waterjet": {
+          "x": 28,
+          "y": 4,
+          "w": 9,
+          "h": 6
+        },
+        "corridor": {
+          "x": 14,
+          "y": 94,
+          "w": 36,
+          "h": 4
+        },
+        "connector": {
+          "x": 53,
+          "y": 18,
+          "w": 7,
+          "h": 62
+        },
+        "rightOpen": {
+          "x": 64,
+          "y": 8,
+          "w": 30,
+          "h": 48
+        },
+        "floor_mrdc2323": {
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 100
+        },
+        "notch_mrdc2323": {
+          "x": 40.994,
+          "y": 54.853,
+          "w": 59.006,
+          "h": 45.147
+        }
+      }
+    },
+    "altA": {
+      "name": "Alternative A",
+      "zones": {}
+    },
+    "altB": {
+      "name": "Alternative B",
+      "zones": {}
+    }
+  },
+  "regions": [
+    {
+      "label": "Dense Main Shop",
+      "x": 1,
+      "y": 1,
+      "w": 51,
+      "h": 97,
+      "color": "rgba(90,169,255,.04)"
+    },
+    {
+      "label": "Connector Corridor",
+      "x": 52,
+      "y": 1,
+      "w": 11,
+      "h": 97,
+      "color": "rgba(240,180,65,.05)"
+    },
+    {
+      "label": "Right-Side Open Area",
+      "x": 63,
+      "y": 1,
+      "w": 35,
+      "h": 97,
+      "color": "rgba(58,167,118,.04)"
+    }
+  ]
+}

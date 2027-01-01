@@ -1,0 +1,82 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "brother-pe900",
+  "category": "textile",
+  "label": "Brother PE900 embroidery machine",
+  "short": "PE900",
+  "make": "Brother",
+  "model": "PE900",
+  "elementClass": "tool",
+  "widthFt": 1.5,
+  "depthFt": 0.8,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 70,
+  "usageShare": 0.2,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Keep fingers clear of the needle and moving hoop; power off before changing needles; leave space behind for the embroidery arm to travel.",
+  "specs": {
+    "widthIn": 17.48,
+    "depthIn": 9.49,
+    "heightIn": 11.81,
+    "weightLb": 17.64,
+    "workArea": "5 x 7 in embroidery field",
+    "other": "Single-needle embroidery, up to 650 stitches per minute. The hoop carriage moves beyond the body, so allow extra table space around it."
+  },
+  "sources": [
+    "https://www.brother-usa.com/products/pe900"
+  ],
+  "valueNotes": "Unit dimensions 17.48 x 9.49 x 11.81 in and weight 17.64 (lb, unit not printed on the page) from Brother USA. Brother publishes no noise figure; 70 dBA is an estimate (domestic sewing machines are commonly rated below about 70 dB(A) in EU manuals). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 175,
+        "w": 100,
+        "h": 250
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

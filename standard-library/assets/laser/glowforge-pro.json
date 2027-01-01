@@ -1,0 +1,85 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "glowforge-pro",
+  "category": "laser",
+  "label": "Glowforge Pro desktop laser",
+  "short": "Glowforge Pro",
+  "make": "Glowforge",
+  "model": "Pro (45 W CO2)",
+  "elementClass": "tool",
+  "widthFt": 3.2,
+  "depthFt": 1.7,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 65,
+  "usageShare": 0.35,
+  "flammability": 3,
+  "fumes": 4,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Stay with the machine while it runs; vent outside or use the Glowforge filter; use only Proofgrade or known-safe materials, no PVC/vinyl.",
+  "specs": {
+    "widthIn": 38,
+    "depthIn": 20.75,
+    "heightIn": 8.25,
+    "power": "110/220 VAC, 50 or 60 Hz; 800 W peak",
+    "workArea": "Material up to 20 in (515 mm) wide; Pro passthrough slot takes material up to 1/4 in thick of any length",
+    "laserPowerW": 45,
+    "other": "Needs a 4 in exhaust hookup to an open-able window within 8 ft or the Glowforge Compact Filter. Recommended operating temperature 60-81 F (16-27 C). Desktop unit; set it on a sturdy table."
+  },
+  "sources": [
+    "https://glowforge.com/tech-specs",
+    "https://ecomm-core-production.glowforge.com/tech-specs"
+  ],
+  "valueNotes": "Exterior 38 x 20.75 x 8.25 in, 45 W, 800 W peak, ventilation and temperature range from Glowforge's tech specs. Weight and exhaust CFM are not listed for the Pro itself (the 275 cfm / 60-70 dB figures on that page belong to the Air Filter), so weightLb and exhaustCfm are omitted. noiseDba 65 is the midpoint of Glowforge's published 60-70 dB, which is listed for the filter, so treat it as approximate. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 108.824,
+        "w": 100,
+        "h": 117.647
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

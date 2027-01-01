@@ -1,0 +1,83 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "hotronix-auto-open-clam-16x16",
+  "category": "digital",
+  "label": "Hotronix Auto Open Clam heat press 16x16",
+  "short": "Heat press",
+  "make": "Hotronix (Stahls')",
+  "model": "Auto Open Clam 16 x 16",
+  "elementClass": "tool",
+  "widthFt": 1.4,
+  "depthFt": 2.3,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 50,
+  "usageShare": 0.15,
+  "flammability": 1,
+  "fumes": 1,
+  "chemical": 0,
+  "ppe": [
+    "training"
+  ],
+  "safetyPractices": "Platen runs to 420 F: keep hands clear of the closing platen and never touch the upper plate; use a dedicated circuit; switch off when unattended.",
+  "specs": {
+    "widthIn": 17,
+    "depthIn": 28,
+    "heightIn": 17,
+    "weightLb": 77,
+    "power": "120 V, 15 A, 1800 W (240 V, 7.5 A on request); designated circuit required",
+    "workArea": "16 x 16 in platen",
+    "other": "205-420 F. Upper platen opens automatically at end of cycle, so leave clearance above."
+  },
+  "sources": [
+    "https://stahls.com/auto-open-clam-heat-press"
+  ],
+  "valueNotes": "SUBSTITUTED size: Hotronix makes no 15 x 15 in clam in the US line; the 16 x 16 in Auto Open Clam is the nearest. 28 x 17 x 17 in (depth taken as the 28 in dimension), 77 lb and power from Stahls'. noiseDba is estimated (not published). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 93.478,
+        "w": 100,
+        "h": 86.957
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

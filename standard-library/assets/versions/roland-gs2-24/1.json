@@ -1,0 +1,81 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "roland-gs2-24",
+  "rev": 1,
+  "category": "digital",
+  "label": "Roland VersaSTUDIO GS2-24 vinyl cutter",
+  "short": "GS2-24",
+  "make": "Roland DG",
+  "model": "VersaSTUDIO (CAMM-1) GS2-24",
+  "elementClass": "tool",
+  "widthFt": 2.8,
+  "depthFt": 1.1,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 70,
+  "usageShare": 0.2,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "training"
+  ],
+  "safetyPractices": "Keep fingers away from the cutting carriage and pinch rollers while running; replace blades with the holder removed.",
+  "specs": {
+    "widthIn": 33.9,
+    "depthIn": 12.6,
+    "heightIn": 9.3,
+    "weightLb": 29.8,
+    "power": "AC adapter 100-240 V, 50/60 Hz; 24 V DC 2.7 A; 24 W",
+    "workArea": "584 mm (22.99 in) cutting width; media 50-700 mm wide",
+    "other": "Operating temperature 5-40 C. Optional stand; leave room in front and behind for roll media to feed."
+  },
+  "sources": [
+    "https://downloadcenter.rolanddg.com/contents/manuals/GS2-24_USE-EN/ykh1671077994103.html"
+  ],
+  "valueNotes": "860 x 319 x 235 mm, 13.5 kg, power and cutting width from Roland's GS2-24 user manual specifications (Roland now brands it VersaSTUDIO). noiseDba is published: 70 dB(A) or less during operation, 40 dB(A) standby. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 140.909,
+        "w": 100,
+        "h": 181.818
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

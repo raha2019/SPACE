@@ -1,0 +1,59 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "cabinet-table-7x2",
+  "rev": 1,
+  "category": "furniture",
+  "label": "Cabinet workbench (7 × 2 ft, storage below)",
+  "short": "Cabinet bench",
+  "elementClass": "furniture",
+  "subtype": "table",
+  "widthFt": 7,
+  "depthFt": 2,
+  "flammability": 1,
+  "safetyPractices": "Keep doors and drawers shut when you're not getting something out; heavy items low; no flammable liquids inside (they go in a flammable-storage cabinet).",
+  "generic": true,
+  "description": "A base cabinet with a work surface on top: storage below, a table to work at above. Benchtop machines and monitors can sit on it.",
+  "specs": {
+    "widthIn": 84,
+    "depthIn": 24,
+    "heightIn": 36,
+    "other": "Typical counter-height base-cabinet bench; doors or drawers open on the front."
+  },
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. It's a table (it holds benchtop items) with storage below: flammability 1 = parts & tools stored inside. Its usable zone is the front, 3 ft deep: where you stand to work and where the doors and drawers open. PLACEHOLDER: check it against your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 125,
+        "w": 100,
+        "h": 150
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true,
+    "zoneSpec": {
+      "sides": [
+        "front"
+      ],
+      "depth": 3
+    }
+  }
+}

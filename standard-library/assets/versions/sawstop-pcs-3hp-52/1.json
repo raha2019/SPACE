@@ -1,0 +1,111 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "sawstop-pcs-3hp-52",
+  "rev": 1,
+  "category": "wood",
+  "label": "SawStop PCS 3 HP table saw, 52\" fence",
+  "short": "SawStop PCS",
+  "make": "SawStop",
+  "model": "PCS31230-TGP252 (3 HP, 52 in T-Glide)",
+  "elementClass": "tool",
+  "widthFt": 7.1,
+  "depthFt": 2.8,
+  "risk": 5,
+  "noiseDba": 97,
+  "usageShare": 0.35,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "closedtoe",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Blade guard and riving knife on for every through-cut; push sticks for narrow rips; never reach over or behind the blade; keep infeed and outfeed zones clear of traffic.",
+  "specs": {
+    "widthIn": 85.25,
+    "depthIn": 33,
+    "heightIn": 34,
+    "weightLb": 449,
+    "power": "3 HP, 230 V single-phase (208-240 V), 13 A, 60 Hz",
+    "workArea": "44 x 27 in cast-iron top with wings; 40-1/8 x 27 in extension table (52 in rails)",
+    "clearanceIn": "not published; plan about 8 ft of infeed and outfeed in front of and behind the blade for full sheets (SPACE estimate)",
+    "other": "4 in dust port; SawStop recommends at least 350 CFM at the port. Cabinet base 19-3/4 x 19-1/4 in. 10 in blade."
+  },
+  "sources": [
+    "https://me.berkeley.edu/wp-content/uploads/2020/09/SawStop-Table-Saw-Manual.pdf",
+    "https://www.hse.gov.uk/Noise/goodpractice/woodworking-control-risks.htm"
+  ],
+  "valueNotes": "Footprint 85-1/4 x 33 x 34 in and 449 lb (with T-Glide fence, 52 in rails and table), motor current and dust guidance from the SawStop Professional Cabinet Saw manual (university-hosted copy; sawstop.com blocked automated access). SawStop publishes no noise figure; 97 dBA is measured data for the machine type: UK HSE gives 97-102 dB LAeq for circular saws (low end used for a 10 in cabinet saw). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 103.571,
+        "w": 100,
+        "h": 107.143
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 64.085,
+        "offsetY": 0,
+        "w": 28.169,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 10
+      }
+    ],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -121.429,
+        "w": 100,
+        "h": 142.857
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

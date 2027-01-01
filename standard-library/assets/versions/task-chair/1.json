@@ -1,0 +1,38 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "task-chair",
+  "rev": 1,
+  "category": "furniture",
+  "label": "Task chair",
+  "short": "Chair",
+  "elementClass": "furniture",
+  "subtype": "chair",
+  "widthFt": 2,
+  "depthFt": 2,
+  "flammability": 0,
+  "footprint": {
+    "shapes": [
+      {
+        "type": "circle",
+        "x": 50,
+        "y": 50,
+        "radius": 50
+      }
+    ]
+  },
+  "safetyPractices": "Push chairs in when not in use; keep them out of aisles and away from machine operator zones.",
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks.",
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "camaster-cobra-elite-408",
+  "category": "cnc",
+  "label": "CAMaster Cobra Elite CR-408 4x8 ft CNC router",
+  "short": "Cobra 408",
+  "make": "CAMaster (now TruAxis)",
+  "model": "Cobra Elite CR-408 (ATC)",
+  "elementClass": "tool",
+  "widthFt": 11.83,
+  "depthFt": 7.08,
+  "risk": 3,
+  "noiseDba": 92,
+  "usageShare": 0.4,
+  "flammability": 3,
+  "fumes": 1,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "training"
+  ],
+  "safetyPractices": "Never leave a running job unattended; dust collection and vacuum hold-down on and checked before cutting; stay out of the gantry path; E-stop in reach; hearing protection while the spindle runs.",
+  "specs": {
+    "widthIn": 142,
+    "depthIn": 85,
+    "heightIn": 95,
+    "power": "208/230 V 3-phase (as set up on a 2019 CR-408 per a dealer listing). The current TruAxis Cobra (CR510) lists 230 V @ 60 A, or 480 V 3-phase @ 30 A. ATC needs compressed air at 100 psi minimum and at least 10 CFM.",
+    "workArea": "48 x 96 in vacuum table (5 zones); travels about 61 x 97 x 10 in (X/Y/Z)",
+    "clearanceIn": 36,
+    "other": "All-steel welded frame and gantry. 12 HP HSD automatic tool change spindle, 24,000 rpm, 8-10 position tool changer (varies by year). Cut speed 1,500 ipm, rapids 2,500 ipm. Dust boot with 6 in port on the current Cobra. CAMaster asks for 3 ft of access on three sides and a material staging area 8-9 ft long at the loading end. Weight not published (CAMaster's Panther PT-408 is 2,500 lb; the steel-frame Cobra is heavier)."
+  },
+  "sources": [
+    "https://www.truaxistec.com/pricing/cobra/",
+    "https://toolstoday.com/content/ProductFile/Attachments/CAMaster_Centroid_User_Manual_V1.1.pdf",
+    "https://www.surfaceandpanel.com/camaster-introduces-the-new-cobra-elite-cnc-router",
+    "https://aimequipmentcompany.com/catalog/camaster-cobra-elite-cr-408-cnc-router/",
+    "https://theequipmenthub.com/product/camaster-cobra-cr-408-x3-4-x-8-cnc-router/"
+  ],
+  "docs": [
+    {
+      "label": "Cobra product page (TruAxis, formerly CAMaster)",
+      "url": "https://www.truaxistec.com/pricing/cobra/"
+    },
+    {
+      "label": "CAMaster user manual (specs, positioning, electrical)",
+      "url": "https://toolstoday.com/content/ProductFile/Attachments/CAMaster_Centroid_User_Manual_V1.1.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: size not known; a 4 x 8 ft Cobra Elite CR-408 is assumed. CAMaster is now TruAxis, whose current Cobra (CR510) is 5 x 10 ft standard with no 4 x 8 listed; the CR-408 was the 4 x 8 Cobra Elite (launched 2018, used units 2018-2019). No Cobra spec sheet with footprint or weight was found, so widthIn / depthIn / heightIn are ESTIMATES: length 142 in and height 95 in from CAMaster's published Panther PT-408 (same 49 x 97 in cutting area, 10 in Z), depth 85 in from the 5 ft-class Panther PT-510 (84.5 in) because the CR-408 travels 61 in across; a CR-408 X3 shipped in a 143 x 90 x 78 in crate, which fits. weightLb omitted. Table, travels and power from dealer listings; spindle and speeds from CAMaster's 2018 launch release; air and the 3 ft access (clearanceIn) from CAMaster's user manual. noiseDba, ratings and usageShare are copied from the generic 4x8 wood router (noise estimated, no published figure). Work zones: operator 3 ft in front as the generic; maintenance raised from the generic's 2 ft to 3 ft behind per CAMaster's 3 ft access path; PLACEHOLDER, check against your space. Leave room for the 8-9 ft material staging area at the loading end.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 71.186,
+        "w": 100,
+        "h": 42.373
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -71.186,
+        "w": 100,
+        "h": 42.373
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "husky-mobile-workbench-46x18",
+  "rev": 1,
+  "category": "furniture",
+  "label": "Husky mobile workbench cabinet (46 × 18 in, 9 drawers)",
+  "short": "Husky bench",
+  "make": "Husky",
+  "model": "H46X18MWC9 (9-drawer, solid wood top)",
+  "elementClass": "furniture",
+  "subtype": "table",
+  "widthFt": 3.83,
+  "depthFt": 1.5,
+  "flammability": 1,
+  "safetyPractices": "Lock the casters before working on it; open one drawer at a time so it can't tip; heavy tools in the bottom drawers.",
+  "description": "A rolling tool cabinet with a solid wood top: nine drawers below, a work surface on top. Benchtop machines can sit on it.",
+  "specs": {
+    "widthIn": 46,
+    "depthIn": 18,
+    "heightIn": 37.1,
+    "other": "Solid wood top, about 833 sq in of work surface; 21-gauge steel frame; 9 ball-bearing drawers; on casters. Sold in black, tan, white and green (H46X18MWC9BLK / TAN / WHT…)."
+  },
+  "sources": [
+    "https://www.homedepot.com/p/Husky-Tool-Storage-46-in-W-x-18-in-D-9-Drawer-Mobile-Workbench-Cabinet-in-Gloss-Black-H46X18MWC9BLK/322631796",
+    "https://www.homedepot.com/p/Husky-Standard-Duty-46-in-W-x-18-in-D-9-Drawer-Gloss-Tan-Mobile-Workbench-Cabinet-with-Solid-Wood-Top-H46X18MWC9TAN/333850203"
+  ],
+  "valueNotes": "Size from Home Depot's listings for the 46 × 18 in model. It's a table (it holds benchtop items) with tool drawers below: flammability 1 = parts & tools. Its usable zone is the front, 3 ft deep: where you stand and where the drawers pull out. PLACEHOLDER: check it against your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 150,
+        "w": 100,
+        "h": 200
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true,
+    "zoneSpec": {
+      "sides": [
+        "front"
+      ],
+      "depth": 3
+    }
+  }
+}

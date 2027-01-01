@@ -1,0 +1,59 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "interlocking-floor-mat-6x6",
+  "category": "furniture",
+  "label": "Interlocking Foam Floor (6x6)",
+  "short": "Foam floor",
+  "elementClass": "furniture",
+  "subtype": "mat",
+  "widthFt": 6,
+  "depthFt": 6,
+  "walkable": true,
+  "flammability": 0,
+  "generic": true,
+  "description": "Foam tiles for a demo, robot test or class area.",
+  "valueNotes": "PLACEHOLDER: typical size, not one product. Mats are walkable: people walk over them and machines can stand on them, so they never block aisles, ADA routes or egress. The activity zone (the mat itself, 4 people) is a PLACEHOLDER: set how far it reaches, how many people use it, and whether it is fenced (a robot or drone test cage).",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "activityZones": [
+      {
+        "type": "margin",
+        "ft": 0,
+        "fenced": false,
+        "people": 4
+      }
+    ],
+    "placeholder": true
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

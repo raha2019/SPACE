@@ -1,0 +1,96 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "milwaukee-2729-20",
+  "rev": 1,
+  "category": "metal",
+  "label": "Milwaukee 2729-20 M18 FUEL Deep Cut portable band saw (on a bench stand)",
+  "short": "M18 Bandsaw",
+  "make": "Milwaukee Tool",
+  "model": "2729-20 M18 FUEL Deep Cut Band Saw",
+  "elementClass": "tool",
+  "widthFt": 2,
+  "depthFt": 1,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 80,
+  "usageShare": 0.1,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "gloves"
+  ],
+  "safetyPractices": "Use it in its stand or clamp the work; keep the second hand on the handle, away from the blade; remove the battery to change blades; the blade is hot right after a cut.",
+  "specs": {
+    "widthIn": 24,
+    "depthIn": 12,
+    "weightLb": 16.1,
+    "power": "18 V DC cordless, M18 REDLITHIUM battery (tool only; charge batteries on the tool wall)",
+    "workArea": "5 x 5 in rectangular stock, 5 in round",
+    "other": "Variable speed 0-380 SFPM; blade 44-7/8 x 1/2 x 0.020 in bi-metal; brushless motor; tool-free adjustable shoe; LED light; hang hook. Saw about 21 in long, 15 lb (dealer listing); 16.1 lb (7.3 kg) with a 5.0 Ah battery (EU twin M18 CBS125, EPTA). Footprint is a 24 x 12 in bench / stand area, not the saw itself."
+  },
+  "sources": [
+    "https://www.milwaukeetool.com/products/details/m18-fuel-deep-cut-band-saw-tool-only/2729-20",
+    "https://documents.milwaukeetool.com/58-14-1019d2.pdf",
+    "https://documents.milwaukeetool.com/58-14-0093d2.pdf",
+    "https://products.papertrail.io/milwaukee/74ed937a-m18-bandsaw-cbs125-0/"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.milwaukeetool.com/products/details/m18-fuel-deep-cut-band-saw-tool-only/2729-20"
+    },
+    {
+      "label": "Operator's manual",
+      "url": "https://documents.milwaukeetool.com/58-14-1019d2.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the site lists only Milwaukee handheld band saws on a Milwaukee tool wall, with no model. A tool wall points to cordless M18 tools with shared batteries, and the 2729-20 M18 FUEL Deep Cut is Milwaukee's main full-size cordless portable band saw, so it was chosen over the corded 6232-21 Deep Cut. If yours is corded, the footprint and ratings are about the same. Volts, 0-380 SFPM, blade size and 5 x 5 in capacity from Milwaukee's 2729-20 operator's manual (two editions); features from the product page (its spec table did not load). Weight with battery 7.3 kg (16.1 lb) and noise from Milwaukee's EU data for the M18 CBS125, which uses the same 1139.83 mm (44-7/8 in) blade and 125 mm (5 in) capacity: sound pressure 79.7 dB(A) (K = 3 dB), sound power 90.7 dB(A). noiseDba 80 is that declared figure rounded; cutting thick steel can be louder (the generic uses 90), so PPE keeps hearing protection. Saw length about 21 in and 15 lb tool-only are from a dealer listing seen in search results, not read directly. Footprint (24 x 12 in) is the same bench / stand area as the generic portable bandsaw, not a measured stand, and it is marked benchtop. Ratings, usageShare and PPE are kept from the generic. Work zone (operator 2.5 x 2 ft in front, as in the generic) is a PLACEHOLDER estimate; check it against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 175,
+        "w": 100,
+        "h": 250
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "formlabs-form-cure",
+  "rev": 1,
+  "category": "3d-printing",
+  "label": "Formlabs Form Cure (2nd gen) UV curing station",
+  "short": "Form Cure",
+  "make": "Formlabs",
+  "model": "Form Cure (2nd generation)",
+  "elementClass": "tool",
+  "widthFt": 1.1,
+  "depthFt": 1.3,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 45,
+  "usageShare": 0.2,
+  "flammability": 1,
+  "fumes": 1,
+  "chemical": 1,
+  "ppe": [
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Gloves when loading washed but uncured parts; let parts cool after heated cures; do not defeat the door interlock.",
+  "specs": {
+    "widthIn": 13.3,
+    "depthIn": 15.9,
+    "heightIn": 14.6,
+    "weightLb": 26.7,
+    "power": "NA 100-120 VAC, 50-60 Hz, 15 A; EU 220-240 VAC, 50-60 Hz, 8 A",
+    "workArea": "23.5 cm turntable; max part height 24.5 cm",
+    "other": "405 nm LEDs, 150 W LED power; heats up to 100 C (212 F)."
+  },
+  "sources": [
+    "https://formlabs.com/products/form-cure/"
+  ],
+  "valueNotes": "Dimensions 33.7 x 40.4 x 37.2 cm (W x D x H), weight, power and curing specs from Formlabs' Form Cure page; that page's inch conversion appears garbled, so inches here are converted from cm. noiseDba is estimated (not published). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 126.923,
+        "w": 100,
+        "h": 153.846
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

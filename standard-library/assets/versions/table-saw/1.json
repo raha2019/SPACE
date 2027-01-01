@@ -1,0 +1,95 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "table-saw",
+  "rev": 1,
+  "category": "wood",
+  "label": "Table Saw (cabinet)",
+  "short": "Table Saw",
+  "elementClass": "tool",
+  "widthFt": 7,
+  "depthFt": 3.5,
+  "risk": 5,
+  "noiseDba": 95,
+  "usageShare": 0.4,
+  "flammability": 2,
+  "fumes": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "closedtoe",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Blade guard and riving knife fitted; push sticks for narrow rips; never reach over the blade.",
+  "generic": true,
+  "valueNotes": "noiseDba = typical A-weighted level at the operator while working (midpoint of published ranges for the machine type). usageShare = share of open hours the machine typically runs. flammability / fumes / chemical are SPACE 0-4 ratings. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 92.857,
+        "w": 100,
+        "h": 85.714
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 64.286,
+        "offsetY": 0,
+        "w": 28.571,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 10
+      }
+    ],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -107.143,
+        "w": 100,
+        "h": 114.286
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "jet-jsg-96",
+  "rev": 1,
+  "category": "wood",
+  "label": "JET JSG-96 6 x 48 in belt / 9 in disc sander",
+  "short": "JSG-96",
+  "make": "JET",
+  "model": "JSG-96 (708595; 708597K with closed stand, 708596K with open stand)",
+  "elementClass": "tool",
+  "widthFt": 2.58,
+  "depthFt": 1.33,
+  "risk": 3,
+  "noiseDba": 92,
+  "usageShare": 0.3,
+  "flammability": 3,
+  "fumes": 1,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "respirator",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Dust collection on before sanding; sand on the downward side of the disc and with the belt direction arrows; keep the table close to the abrasive; no small parts that cannot be held safely; wood only, no metal (spark and dust-fire risk with a collector); no gloves or loose clothing.",
+  "specs": {
+    "widthIn": 31,
+    "depthIn": 16,
+    "heightIn": 28.75,
+    "weightLb": 91,
+    "power": "3/4 HP, 115 V single-phase, 60 Hz, 11 A; 6-1/2 ft cord with 3-prong grounding plug (NEMA 5-15)",
+    "workArea": "6 x 48 in belt, 7 x 15 in platen, belt table 5-1/2 x 11 in; 9 in disc, disc table 10 x 12 in tilting 0-45° down",
+    "other": "Belt 2,258 SFPM; disc 1,725 RPM. One 4 in dust chute. Overall 16 L x 31 W x 28-3/4 H in for the sander alone; the optional closed stand (708597) or open stand (708596) adds height and its dimensions are not published. Shipping weight 100 lb."
+  },
+  "sources": [
+    "https://jettools.com/jsg-96-benchtop-6-x-48-belt-9-disc-sander-3-4hp-1ph-115v",
+    "https://assets.jpwindustries.com/asset/8a4d7d17-8b4d-4615-a3a2-102930f68524/JSG-96OS-CS-Manual.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://jettools.com/jsg-96-benchtop-6-x-48-belt-9-disc-sander-3-4hp-1ph-115v"
+    },
+    {
+      "label": "Manual (JSG-96 / OS / CS, with specifications)",
+      "url": "https://assets.jpwindustries.com/asset/8a4d7d17-8b4d-4615-a3a2-102930f68524/JSG-96OS-CS-Manual.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: JET makes no sander called \"JCS9\", and a search for that name finds nothing. The JSG-96 is JET's combination sander with a 9 in disc (6 x 48 in belt), so \"9\" most likely means the disc size. \"CS\" may come from the JSG-96CS (closed-stand) version, so the shop's unit is probably on a stand. Overall 16 L x 31 W x 28-3/4 H in, weight, motor, belt, disc, tables, speeds and dust chute from the specification page of JET's JSG-96 manual (Rev I 04/2022). The product page gives the same size. The footprint is the sander itself (31 in side to side, 16 in front to back). JET does not publish the stand's size or the height on a stand. noiseDba is estimated: there is no published figure, so it is kept at the generic belt/disc sander value (92 dB(A), the midpoint of published ranges for the machine type). Ratings, usageShare and work zones (3 ft operator zone in front) are kept from the generic belt/disc sander. \"training\" is added to the PPE because the manual says the sander is for trained and experienced users only. Work zones are PLACEHOLDER estimates. The sander is worked from the belt end as well as the front, so check the zones against your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 162.782,
+        "w": 100,
+        "h": 225.564
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 20
+      }
+    ],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

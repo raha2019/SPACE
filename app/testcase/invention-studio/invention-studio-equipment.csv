@@ -1,0 +1,66 @@
+Room,Item,Qty,Make,Model,Library ID,Notes
+The Hub,Siser Vinyl Cutter,2,Siser,Romeo,siser-romeo,Model assumed: Romeo (24 in); Siser has discontinued the Juliet
+The Hub,Button Press,2,,,button-press,
+The Hub,Brother Embroidery Machine,2,Brother,PE900,brother-pe900,Model assumed: PE900 or PR1055X?
+The Hub,Chemical Closet,1,,,flammables-cabinet,
+The Hub,T-Shirt Heat Press,1,,,heat-press,
+The Hub,Iron Board,1,,,ironing-board,
+The Hub,Brother Sewing Machine,3,Brother,CS7000X,brother-cs7000x,"Model assumed: CS7000X; benchtop, place on a table"
+The Hub,Bike Jack,1,,,bike-repair-stand,
+The Hub,Chemical Closet,2,,,flammables-cabinet,Listed twice for The Hub (1x and 2x): 3 in all?
+The Hub,Trotec Ventilation System,1,Trotec,Atmos Pure 600,trotec-atmos-pure-600,Model assumed: Trotec lists the Atmos Pure 600 for the Speedy 400 / 400 flexx (one per laser)
+The Hub,Trotec Speedy 400,1,Trotec,Speedy 400,trotec-speedy-400,
+The Hub,Trotec Speedy 400 flexx,2,Trotec,Speedy 400 flexx,trotec-speedy-400-flexx,
+The Hub,Bambu X1E,32,Bambu Lab,X1E,bambu-lab-x1e,Count from the studio website
+The Hub,Formlabs Form 4,10,Formlabs,Form 4,formlabs-form-4,Count from the studio website
+The Hub,Formlabs Form 3,3,Formlabs,Form 3,formlabs-form-3,
+The Hub,Resin Curing Station,1,Formlabs,Form Cure,formlabs-form-cure,
+The Hub,Resin Wash Station,6,Formlabs,Form Wash,formlabs-form-wash,
+The Hub,Carvera PCB Mill,1,Makera,Carvera,makera-carvera,
+The Hub,Soldering Space,1,Weller,WE1010NA,weller-we1010na,Studio site says Weller stations; model assumed: WE1010NA. How many stations?
+The Hub,Trotec Speedy 50,2,Trotec,Speedy 50,trotec-speedy-50,"Confirmed on the studio website: 2 units, 18 x 12 in bed; benchtop"
+The Hub,Sink,1,,,sink,
+The Hub,Eyewash Station,1,,,eyewash,
+The Hub,Bambu Lab H2D,3,Bambu Lab,H2D,bambu-lab-h2d,"Studio website says ""several"": 3 assumed"
+The Hub,Formlabs Form 4L,1,Formlabs,Form 4L,formlabs-form-4l,From the studio website; benchtop
+The Hub,Ultimaker S5,1,Ultimaker,S5,ultimaker-s5,From the studio website
+The Hub,Markforged Mark Two,1,Markforged,Mark Two,markforged-mark-two,From the studio website
+The Hub,Formlabs Fuse 1+ 30W,1,Formlabs,Fuse 1+ 30W,formlabs-fuse-1-plus-30w,From the studio website
+The Hub,Formlabs Fuse Sift,1,Formlabs,Fuse Sift,formlabs-fuse-sift,Assumed: the Fuse 1+ needs a powder station
+The Hub,EOS Formiga P110,1,EOS,FORMIGA P 110,eos-formiga-p110,From the studio website (professional 3D printing); room assumed
+Metal Room,Emco CNC Mill,1,EMCO,EMCOMILL E350,emco-emcomill-e350,Confirmed on the studio website (EMCO E350)
+Metal Room,DoAll Vertical Bandsaw,1,DoAll,2013-V3,doall-2013-v3,Model assumed: 2013-V3 (20 in contour saw)
+Metal Room,DoAll Horizontal Bandsaw,1,DoAll,C-916,doall-c-916,Confirmed on the studio website (DoAll C-916)
+Metal Room,Metal Cold Cut Saw,1,,,cold-saw,
+Metal Room,Tormach CNC Mill,1,Tormach,PCNC 1100,tormach-pcnc-1100,Confirmed on the studio website (Tormach PCNC 1100)
+Metal Room,M300 Metal Lathe,1,Harrison,M300,harrison-m300,
+Metal Room,Manual Mill,1,Bridgeport,Series I,bridgeport-series-i,Brand assumed: Bridgeport. The studio site also names a TRAK K3 used mostly for manual milling (library: trak-k3kmx)
+Metal Room,JET 8in Bench Grinder,2,JET,JBG-8A,jet-jbg-8a,Model assumed: JBG-8A
+Metal Room,Milwaukee Portable Bandsaw,1,Milwaukee,2729-20,milwaukee-2729-20,Studio website: Milwaukee handheld bandsaws; model assumed: M18 FUEL Deep Cut 2729-20
+Metal Room,Sanding Station,1,,,belt-disc-sander,
+Metal Room,Baileigh Drill Press,1,Baileigh,DP-1000VS,baileigh-dp-1000vs,"Studio website: 2 HP Baileigh, 150-3000 RPM (matches the DP-1000VS); replaces the JET drill press"
+Metal Room,JET Sheet Metal Bending Station,1,JET,BPB-1650,jet-bpb-1650,Model assumed: BPB-1650 bench box and pan brake (bolts to a bench or stand)
+Metal Room,Econoline Sand Blaster,1,Econoline,36-1 Super,econoline-36-1-super,Model assumed: 36-1 Super; leave room beside it for its dust collector
+Metal Room,OMAX GlobalMAX Waterjet,1,OMAX,GlobalMAX 1530,omax-globalmax-1530,Model assumed: GlobalMAX 1530. The studio site lists only the MAXIEM 1515
+Metal Room,OMAX MAXIEM 1515 Waterjet,1,OMAX,MAXIEM 1515X,omax-maxiem-1515,Current OMAX model is the 1515X
+Metal Room,Mop Cleaning Supplies,2,,,cleaning-cart,
+Metal Room,Sink,1,,,sink,
+Metal Room,Eyewash and Emergency Shower Station,1,,,safety-shower,
+Metal Room,Angle Grinding Area,1,,,grinding-station,A booth: draw the tinted welding walls around it as walls on the plan
+Metal Room,Grizzly Hydraulic Press,1,Grizzly,T34347,grizzly-t34347,Model assumed: T34347 20-ton H-frame
+Metal Room,TRAK K3 Mill,1,TRAK,K3KMX,trak-k3kmx,From the studio website; control (KMX) assumed
+Metal Room,Miller Dynasty 200 DX TIG Welder,1,Miller,Dynasty 200 DX,miller-dynasty-200-dx,From the studio website (welding); room assumed: Metal Room
+Wood Room,Midi Wood Lathe,1,,,midi-wood-lathe,
+Wood Room,CAMaster CNC Router,1,CAMaster,Cobra Elite CR-408,camaster-cobra-elite-408,Studio site says CAMaster Cobra; 4 x 8 ft size assumed
+Wood Room,Powermatic Jointer,1,Powermatic,60HH,powermatic-60hh,Model assumed: 60HH 8 in
+Wood Room,Powermatic Planer,1,Powermatic,209BHH,powermatic-209bhh,Model assumed: 209BHH 20 in
+Wood Room,Powermatic Drum Sander,1,Powermatic,PM2244,powermatic-pm2244,Model assumed: PM2244
+Wood Room,JET JCS9 Sander,1,JET,JSG-96,jet-jsg-96,Model assumed: JSG-96 (6 x 48 in belt / 9 in disc); no JET model is named JCS9
+Wood Room,JET Disc Sander,1,JET,JDS-12,jet-jds-12,Model assumed: JDS-12 12 in
+Wood Room,Powermatic Wood Lathe,1,Powermatic,3520C,powermatic-3520c,Model assumed: 3520C
+Wood Room,Powermatic Drill Press,1,Powermatic,PM2800B,powermatic-pm2800b,Model assumed: PM2800B 18 in
+Wood Room,Grizzly G0701 Bandsaw,1,Grizzly,G0701,grizzly-g0701,
+Wood Room,SawStop Table Saw with Router Table,1,SawStop,PCS,sawstop-pcs-3hp-52,Router table in the saw's extension wing: one footprint
+Wood Room,Chemical Closet,1,,,flammables-cabinet,
+Wood Room,Workbench (5 x 3 ft),3,,,workbench-5x3,
+Wood Room,Sjobergs Elite Workbench 1500,2,Sjöbergs,Elite 1500,sjobergs-elite-1500,

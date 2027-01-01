@@ -1,0 +1,49 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "bofa-ad-oracle-iq",
+  "rev": 1,
+  "category": "safety",
+  "label": "BOFA AD Oracle iQ laser fume extractor",
+  "short": "AD Oracle",
+  "make": "BOFA",
+  "model": "AD Oracle iQ",
+  "elementClass": "amenity",
+  "subtype": "fume_extractor",
+  "coverageFt": 4,
+  "widthFt": 1.5,
+  "depthFt": 1.7,
+  "risk": 1,
+  "noiseDba": 65,
+  "usageShare": 0.4,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [],
+  "safetyPractices": "Run whenever the connected laser runs; change pre-filters and the combined HEPA/carbon filter when the iQ display calls for it; bag used filters as contaminated waste.",
+  "specs": {
+    "widthIn": 17.7,
+    "depthIn": 20.3,
+    "heightIn": 38.4,
+    "weightLb": 143,
+    "power": "115-230 V, 50/60 Hz; full load current 12.5 A",
+    "exhaustCfm": 241,
+    "other": "Unrestricted airflow 410 m3/h (241 cfm, +/-10 %), settable 100-380 m3/h (59-224 cfm). 75 mm hose inlet. DeepPleat DUO pre-filter (12 m2) + combined HEPA (99.995 % at 0.3 um) / activated-carbon filter. On castors."
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0554/8775/8400/files/AD-Oracle-iQ-BOFA-US-Version-1.0_ABI.pdf",
+    "https://apellaser.ro/wp-content/uploads/2024/01/Brochure-AD-Oracle-iQ-Fume-Extractor.pdf"
+  ],
+  "valueNotes": "975 H x 450 W x 515 D mm, 65 kg, airflow and electrical from BOFA's AD Oracle iQ datasheets (US and UK). BOFA publishes only a maximum, < 85 dBA; 65 dBA is a SPACE estimate of typical operation at mid flow. coverageFt 4.0 is a SPACE estimate for a hose-connected unit beside the laser it serves.",
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

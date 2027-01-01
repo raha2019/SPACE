@@ -1,0 +1,84 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "roland-mdx-50",
+  "category": "cnc",
+  "label": "Roland MDX-50 benchtop CNC mill",
+  "short": "MDX-50",
+  "make": "Roland DG",
+  "model": "MODELA MDX-50",
+  "elementClass": "tool",
+  "widthFt": 2.5,
+  "depthFt": 3,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 60,
+  "usageShare": 0.2,
+  "flammability": 1,
+  "fumes": 1,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Keep the cover closed while cutting (interlocked); vacuum chips; confirm workpiece clamping before starting.",
+  "specs": {
+    "widthIn": 29.92,
+    "depthIn": 35.43,
+    "heightIn": 28.82,
+    "weightLb": 269,
+    "power": "AC 100-240 V +/-10 %, 50/60 Hz, 1.2 A; approx. 95 W",
+    "workArea": "400 x 305 x 135 mm (X/Y/Z)",
+    "other": "Brushless spindle 4,500-15,000 rpm; automatic tool changer. Operating temperature 5-40 C. Heavy (122 kg): needs a sturdy bench or Roland's stand."
+  },
+  "sources": [
+    "https://www.rolanddg.com/products/milling-machines/mdx-50-benchtop-cnc-mill/specifications"
+  ],
+  "valueNotes": "Dimensions 760 x 900 x 732 mm, 122 kg, power and ranges from Roland DG's spec page. noiseDba is published: 60 dB(A) or less operating (no load), 45 dB(A) standby. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 83.333,
+        "w": 100,
+        "h": 66.667
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

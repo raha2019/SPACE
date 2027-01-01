@@ -1,0 +1,93 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "markforged-mark-two",
+  "category": "3d-printing",
+  "label": "Markforged Mark Two continuous-fiber composite 3D printer",
+  "short": "Mark Two",
+  "make": "Markforged",
+  "model": "Mark Two",
+  "elementClass": "tool",
+  "widthFt": 1.92,
+  "depthFt": 1.08,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 50,
+  "usageShare": 0.6,
+  "flammability": 1,
+  "fumes": 1,
+  "chemical": 1,
+  "ppe": [
+    "training"
+  ],
+  "safetyPractices": "Let the nozzles and bed cool before reaching in; keep the lid closed while printing; wear gloves to handle fiber offcuts and cut or sand composite parts with dust control; keep Onyx in its dry box.",
+  "specs": {
+    "widthIn": 23,
+    "depthIn": 13,
+    "heightIn": 14,
+    "weightLb": 35,
+    "power": "100-240 VAC, 150 W (2 A peak)",
+    "workArea": "320 x 132 x 154 mm (12.6 x 5.2 x 6 in)",
+    "other": "Continuous Fiber Reinforcement: Onyx (micro-carbon-filled nylon) plus continuous carbon fiber, fiberglass, Kevlar or HSHT fiberglass. Layer height 100 um default, 200 um max. Print bed flat to within 160 um, kinematic coupling. Markforged spec sheet F-PR-2017, SRP $13,499."
+  },
+  "sources": [
+    "https://s3.amazonaws.com/markforged-marketing-assets/Reseller+Portal/Spec+Sheets/Mark+Two+Specs.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://markforged.com/3d-printers/mark-two"
+    },
+    {
+      "label": "Spec sheet (PDF)",
+      "url": "https://s3.amazonaws.com/markforged-marketing-assets/Reseller+Portal/Spec+Sheets/Mark+Two+Specs.pdf"
+    }
+  ],
+  "valueNotes": "Model confirmed: Markforged Mark Two. Machine footprint 584 x 330 x 355 mm (23 x 13 x 14 in W x D x H), weight 16 kg, power, build volume, layer height and materials from Markforged's current Mark Two spec sheet (F-PR-2017, hosted on Markforged's reseller asset store; markforged.com blocked automated reads). Markforged publishes no noise figure; 50 dBA is estimated, equal to the generic desktop FDM printer. Ratings kept equal to the generic desktop FDM printer except: chemical 1 (carbon/glass/Kevlar fiber offcuts and sanding dust from Onyx parts irritate skin and lungs) and training added (Markforged machines are usually staff-trained use, like the other branded printers here). Operator zone kept at the generic's 2 ft in front. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 142.593,
+        "w": 100,
+        "h": 185.185
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

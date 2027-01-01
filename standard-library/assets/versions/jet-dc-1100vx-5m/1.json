@@ -1,0 +1,80 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "jet-dc-1100vx-5m",
+  "rev": 1,
+  "category": "wood",
+  "label": "JET DC-1100VX-5M 1.5 HP dust collector",
+  "short": "Dust collector",
+  "make": "JET",
+  "model": "DC-1100VX-5M (708658K)",
+  "elementClass": "tool",
+  "widthFt": 3.1,
+  "depthFt": 2.3,
+  "risk": 1,
+  "noiseDba": 80,
+  "usageShare": 0.4,
+  "flammability": 2,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "hearing"
+  ],
+  "safetyPractices": "Empty the bag before it is full and check for smouldering material; ground metal ductwork; keep hands away from the inlet while running.",
+  "specs": {
+    "widthIn": 37,
+    "depthIn": 28,
+    "heightIn": 79,
+    "weightLb": 103,
+    "power": "1-1/2 HP TEFC, 115/230 V single-phase (prewired 115 V), 11/5.5 A, 60 Hz; 20 A circuit",
+    "other": "1,100 CFM; 10.5 in static pressure; 6 in inlet with a 2 x 4 in adapter; 11 in impeller; 5-micron filter bag, 20 in diameter. Vortex cone single-stage."
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0616/1711/1178/files/708657_man_EN_849644.pdf"
+  ],
+  "valueNotes": "Overall 37 L x 28 W x 79 H in (with filter kit), 103 lb, motor and airflow from the JET DC-1100VX operating manual. noiseDba is published as a range: 70-80 dB at 3 ft; the upper value is used. flammability 2 reflects wood-dust fire risk in the bag. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 115.217,
+        "w": 100,
+        "h": 130.435
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

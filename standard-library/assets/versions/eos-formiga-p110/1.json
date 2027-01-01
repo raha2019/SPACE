@@ -1,0 +1,121 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "eos-formiga-p110",
+  "rev": 1,
+  "category": "3d-printing",
+  "label": "EOS FORMIGA P 110 Velocis, industrial SLS printer",
+  "short": "Formiga P110",
+  "make": "EOS",
+  "model": "FORMIGA P 110 Velocis",
+  "elementClass": "tool",
+  "widthFt": 4.33,
+  "depthFt": 3.5,
+  "risk": 3,
+  "noiseDba": 65,
+  "usageShare": 0.6,
+  "flammability": 2,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "gloves",
+    "eye",
+    "respirator",
+    "training"
+  ],
+  "safetyPractices": "Only EOS-trained operators should run it. Wear heat-resistant gloves to remove the hot exchangeable build frame and let it cool before unpacking. Wear gloves, safety glasses and a particulate respirator when filling powder or unpacking. Clean up powder only with a grounded, dust-rated vacuum. Never use brooms or compressed air. Keep powder closed and away from ignition sources. The onboard nitrogen generator vents N2, so ventilate the room and fit an oxygen monitor with an alarm. Leave the room if O2 falls below 19.5%.",
+  "specs": {
+    "widthIn": 51.97,
+    "depthIn": 42.01,
+    "heightIn": 86.77,
+    "weightLb": 1323,
+    "power": "1 x 16 A supply. Power consumption typically 3 kW, 5 kW maximum. The datasheets read do not state the voltage or number of phases. 5 kW at 16 A needs more than 230 V single-phase can deliver, so it implies a three-phase feed (in Europe typically 400 V 3/N/PE). Confirm with EOS's installation requirements.",
+    "workArea": "Build volume 200 x 250 x 330 mm (7.9 x 9.8 x 13 in), 16.5 L. Builds at up to 1.2 L/h. Layers 0.06 / 0.10 / 0.12 mm.",
+    "clearanceIn": "Recommended installation space min. 126 W x 138 D x 118 H in (3.2 x 3.5 x 3.0 m) (manufacturer)",
+    "other": "Dimensions include the powder containers on top and the touch screen. 30 W CO2 laser with an F-theta lens; scans at up to 5 m/s. Nitrogen generator built in (the build runs under N2), with an external connection for a central nitrogen supply instead. Needs compressed air at 6,000 hPa (87 psi) minimum and 10 m3/h. Materials: PA 2200, PA 2201, PA 2105, PA 1101, PA 1102 black, PA 3200 GF, Alumide, PrimeCast 101, PrimePart ST. Optional accessories, NOT included in this footprint: an unpacking and sieving station (about 1200 x 700 x 1500 mm), a mixing station (about 700 x 500 x 1000 mm) and a blasting cabinet. EOS has phased out sales; the EOS P3 NEXT replaces it."
+  },
+  "sources": [
+    "https://www.eos.info/Equipment/Polymer-Platforms/FORMIGA-P-110-Velocis",
+    "https://phillipscorp.com/wp-content/uploads/2021/05/eos_system_data_sheet_formigavelocis_en-1.pdf",
+    "https://www.scribd.com/document/426660767/TechnicalDescription-P-110-Velocis-08-18-En",
+    "https://www.digital-can.com/products/formiga-p-110/",
+    "https://layerbylayer.de/en/insights/2016-eos-formiga-p110"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.eos.info/Equipment/Polymer-Platforms/FORMIGA-P-110-Velocis"
+    },
+    {
+      "label": "System data sheet (PDF, distributor copy)",
+      "url": "https://phillipscorp.com/wp-content/uploads/2021/05/eos_system_data_sheet_formigavelocis_en-1.pdf"
+    }
+  ],
+  "valueNotes": "Model confirmed: a makerspace lists an 'EOS Formiga P110'. The values are for the FORMIGA P 110 Velocis (2018 on). The original FORMIGA P 110 has the same 1320 x 1067 x 2204 mm frame, about 600 kg weight, 16 A supply, 30 W CO2 laser and the same recommended installation space. Its published typical consumption is lower (2 kW in reseller listings). SOURCES: The size (W x D x H, including the powder containers and touch screen), weight, 16 A supply, 3 kW typical / 5 kW max consumption, build volume and rate, laser and the 3.2 x 3.5 x 3.0 m installation space come from the EOS system data sheet (04/2019, distributor copy) and match EOS's own Velocis product page. The built-in nitrogen generator comes from EOS's Velocis technical description (Scribd copy). The compressed-air spec (6,000 hPa / 87 psi, 10 m3/h), the external N2 connection and the unpacking and sieving station's size come from the original FORMIGA P 110 data as reproduced by reseller Digital-Can and the used-machine dealer layerbylayer. NOT FOUND: supply voltage and phases. The three-phase supply is inferred from 5 kW at 16 A, so confirm it with EOS before planning a circuit. NOISE: 65 dBA is estimated. EOS publishes no figure; the estimate comes from the fans and the onboard N2 generator and is set the same as the generic CO2 laser cutter. The air compressor it needs is a separate, louder item. RATINGS (SPACE estimates; there is no generic SLS item): risk 3, above the Fuse 1+, because this is an industrial machine that needs vendor training, with a heavy hot exchangeable build frame and an onboard N2 generator (an oxygen-displacement hazard). Its laser is enclosed. flammability 2 because PA 12 powder is a combustible dust and the process chamber runs near the powder's melting point, but the build runs under nitrogen and powder is in closed containers at the machine. Most open powder handling happens at the separate unpacking station. fumes 2 because sintering nylon gives off laurolactam and odor, so the room needs ventilation. No exhaust CFM is published. chemical 1 because there is only limited powder contact at the machine (loading the containers and removing the frame). ppe follows typical SLS practice and the Formlabs SLS manuals: gloves (including heat-resistant ones for the frame), eye, particulate respirator and training. EOS's operating manual is not public. usageShare 0.6 because builds run long and overnight with long cool-down. NOTE: it needs an unpacking/sieving station not included in this footprint. Parts come out of a powder cake in the exchangeable frame and have to be unpacked and the powder sieved at a separate station (about 1200 x 700 x 1500 mm), which needs its own floor space and dust extraction. WORK ZONES are PLACEHOLDERS taken from the installation space: about 4 ft in front (operator) and behind (maintenance), and about 3.08 ft on each side (service). Check them against EOS's installation drawing.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 107.143,
+        "w": 100,
+        "h": 114.286
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -107.143,
+        "w": 100,
+        "h": 114.286
+      },
+      {
+        "type": "shape",
+        "offsetX": -85.566,
+        "offsetY": 0,
+        "w": 71.132,
+        "h": 100
+      },
+      {
+        "type": "shape",
+        "offsetX": 85.566,
+        "offsetY": 0,
+        "w": 71.132,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "dewalt-dws780-on-dwx726",
+  "rev": 1,
+  "category": "wood",
+  "label": "DeWalt DWS780 12\" sliding miter saw on DWX726 stand",
+  "short": "Miter saw",
+  "make": "DeWalt",
+  "model": "DWS780 + DWX726 rolling stand",
+  "elementClass": "tool",
+  "widthFt": 8,
+  "depthFt": 2.5,
+  "risk": 4,
+  "noiseDba": 92,
+  "usageShare": 0.25,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "closedtoe",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Hold or clamp work against the fence; let the blade stop before raising; keep hands 6 in or more from the blade path; support long stock on the stand arms.",
+  "specs": {
+    "widthIn": 96,
+    "depthIn": 30,
+    "heightIn": 32.5,
+    "weightLb": 123,
+    "power": "120 V, 15 A",
+    "workArea": "12 in blade; up to 8 ft of material support on the stand",
+    "other": "Saw 25.5 kg (56 lb, EU manual); stand 67 lb, 300 lb capacity, 32-1/2 in working height. Sliding rails project behind the saw, so leave rear clearance. Connect a dust extractor to the saw port."
+  },
+  "sources": [
+    "https://service.blackanddecker.co.uk/i/DEWALT/GLOBALBOM/QS/DWS780/12/Instruction_Manual/EN/DWS780-TYP12-DWS780N-TYP10_EUR.pdf",
+    "https://www.dewalt.com/product/dws780/12-double-bevel-sliding-compound-miter-saw",
+    "https://www.dewalt.com/product/dwx726/rolling-miter-saw-stand"
+  ],
+  "valueNotes": "SUBSTITUTED: DeWalt marks the DWS779 discontinued; the DWS780 is the same 12 in sliding saw platform and is current. Width 96 in is the stand's 8 ft material-support span (DeWalt); depth 30 in is a SPACE estimate because neither saw nor stand depth is published. weightLb = saw 56 lb + stand 67 lb. noiseDba is published: LpA 92 dB(A) (EN 62841, DWS780 EU manual). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 110,
+        "w": 100,
+        "h": 120
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

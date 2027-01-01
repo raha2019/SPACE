@@ -1,0 +1,64 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "lumber-rack",
+  "category": "furniture",
+  "label": "Lumber / sheet-goods rack (8 ft)",
+  "short": "Lumber rack",
+  "elementClass": "furniture",
+  "subtype": "shelf",
+  "widthFt": 8,
+  "depthFt": 2,
+  "flammability": 2,
+  "safetyPractices": "Keep 35 ft from welding, cutting and grinding (or screen it off); keep aisles in front of it clear for loading long stock.",
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 150,
+        "w": 100,
+        "h": 200
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true,
+    "zoneSpec": {
+      "sides": [
+        "front"
+      ],
+      "depth": 4
+    }
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

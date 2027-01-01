@@ -1,0 +1,93 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "trotec-speedy-400",
+  "rev": 1,
+  "category": "laser",
+  "label": "Trotec Speedy 400 laser engraver",
+  "short": "Speedy 400",
+  "make": "Trotec",
+  "model": "Speedy 400 (CO2)",
+  "elementClass": "tool",
+  "widthFt": 4.7,
+  "depthFt": 3.1,
+  "risk": 3,
+  "noiseDba": 65,
+  "usageShare": 0.4,
+  "flammability": 3,
+  "fumes": 4,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Never leave a running job unattended; exhaust on before cutting; keep a CO2 extinguisher at the machine; no PVC/vinyl or other chlorine-bearing materials.",
+  "specs": {
+    "widthIn": 56.2,
+    "depthIn": 37.5,
+    "heightIn": 42.2,
+    "weightLb": 684,
+    "power": "1~ AC 110-230 V, 50/60 Hz, approx. 1200-2100 W depending on laser power",
+    "workArea": "1016 x 610 mm (40 x 24 in); max workpiece height 305 mm (12 in)",
+    "exhaustCfm": 235,
+    "laserPowerW": 120,
+    "other": "Exhaust: min 400 m3/h at 4,200 Pa, two connections (Atmos Duo Plus or equivalent). Mandatory ambient 15-25 C (59-77 F), 40-70 % RH non-condensing, dust-free. Weight 650-684 lb depending on laser source (60/80/100/120 W). Integrated air-assist pump; lockable casters; optional water cooling needs an external chiller."
+  },
+  "sources": [
+    "https://www.troteclaser.com/en-us/laser-machines/laser-engraver/speedy-400-trotecs-fastest-laser-engraver-cutter",
+    "https://ecelab.pratt.duke.edu/sites/ecelab.pratt.duke.edu/files/2024/Datasheet-Speedy-400C-8070-en.pdf"
+  ],
+  "valueNotes": "Footprint 1428 x 952 mm (W x D, lid closed, without exhaust hose connections) from Trotec's product page and Speedy 400C-8070 datasheet; the datasheet prints the depth as 38.5 in but 952 mm is 37.5 in. Weight, power, exhaust (400 m3/h = 235 CFM) and ambient limits from the datasheet. Trotec publishes no rear clearance, so clearanceIn is omitted; leave room for exhaust hoses at the back. noiseDba is estimated (no published figure; exhaust blower dominates, Glowforge publishes 60-70 dB for its desktop class). Ratings and usageShare are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 98.387,
+        "w": 100,
+        "h": 96.774
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -90.323,
+        "w": 100,
+        "h": 80.645
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

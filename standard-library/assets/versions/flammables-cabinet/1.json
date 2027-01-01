@@ -1,0 +1,58 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "flammables-cabinet",
+  "rev": 1,
+  "category": "safety",
+  "label": "Flammables Storage Cabinet",
+  "short": "Flammables",
+  "elementClass": "amenity",
+  "subtype": "flammables_cabinet",
+  "widthFt": 3.5,
+  "depthFt": 1.5,
+  "generic": true,
+  "valueNotes": "A safety item: approved storage for flammable liquids (OSHA 1910.106(d)(3), NFPA 30). Its contents are a Class B hazard, so keep a B-rated extinguisher within 50 ft.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 150,
+        "w": 100,
+        "h": 200
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "B"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "formech-450dt",
+  "rev": 1,
+  "category": "digital",
+  "label": "Formech 450DT vacuum former",
+  "short": "450DT",
+  "make": "Formech",
+  "model": "450DT",
+  "elementClass": "tool",
+  "widthFt": 2.1,
+  "depthFt": 3.2,
+  "risk": 2,
+  "noiseDba": 70,
+  "usageShare": 0.1,
+  "flammability": 2,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Heat-resistant gloves for hot sheet and moulds; ventilate for plastic fumes; never leave the heater over a sheet unattended.",
+  "specs": {
+    "widthIn": 25.2,
+    "depthIn": 38.8,
+    "heightIn": 21.5,
+    "weightLb": 159,
+    "power": "208-240 V single-phase, 13 A (2.4 kW) or 110-120 V, 15 A (1.6 kW, USA)",
+    "workArea": "430 x 280 mm forming area; 450 x 300 mm sheet; 160 mm max draw; sheet up to 6 mm",
+    "other": "4-zone quartz heater, built-in vacuum pump, PLC touchscreen. Benchtop: bench must carry about 75 kg. Position in an adequately ventilated area (manufacturer)."
+  },
+  "sources": [
+    "https://inproto.univ-amu.fr/assets/Machines/machine_Formech_450DT/Fiche-technique-450DT.pdf",
+    "https://digilab.uma.es/pdf/formech_PDF/Manual-450DT_UK_V1.0_0317_lowres.pdf"
+  ],
+  "valueNotes": "Chosen over the Mayku FormBox, which UK distributors list as no longer supplied. 640 W x 985 D x 545 H mm, 72 kg and power from the Formech 450DT spec sheet; the user manual gives 75 kg and 2.3 kW. noiseDba is published: below 70 dB(A) (manual). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 89.063,
+        "w": 100,
+        "h": 78.125
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

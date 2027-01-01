@@ -1,0 +1,99 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "baileigh-dp-1000vs",
+  "rev": 1,
+  "category": "metal",
+  "label": "Baileigh DP-1000VS 2 HP variable-speed drill press",
+  "short": "DP-1000VS",
+  "make": "Baileigh Industrial",
+  "model": "DP-1000VS",
+  "elementClass": "tool",
+  "widthFt": 2.26,
+  "depthFt": 3.18,
+  "risk": 3,
+  "noiseDba": 82,
+  "usageShare": 0.3,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Clamp the work or hold it in a drill-press vise, never by hand; remove the chuck key before starting; keep the chip guard closed (it has a limit switch); set speed for the drill size and material; clear chips with a brush, not hands; wipe up coolant drips.",
+  "specs": {
+    "widthIn": 27.16,
+    "depthIn": 38.19,
+    "heightIn": 79.5,
+    "weightLb": 486,
+    "power": "220 V single-phase, 60 Hz input to an inverter (VFD) driving a 2 HP (1.5 kW) 3-phase TEFC induction motor; 9.2 A starting, 1.7 A running (no load); 20 A circuit; 6 ft 14 AWG cord, plug not included. 1/8 HP coolant pump.",
+    "workArea": "Table 22 x 18-3/4 in (working surface 18-1/8 x 14-1/4 in), rotates on the column, 15 in travel (20 in with rack adjustment), two 5/8 in T-slots, 154 lb capacity; base working surface 14-3/4 x 11-13/16 in; 23.8 in max spindle to table, 45.3 in max spindle to base, 10-7/16 in spindle to column; 5.3 in spindle travel",
+    "other": "Variable speed 150-3,000 rpm with digital readout; MT-3 spindle; forward/reverse with auto-reversing tapping. Drilling 1-1/4 in cast iron / 1 in mild steel; tapping 3/4 in cast iron / 5/8 in mild steel. Built-in coolant system, 2 gal reservoir in the base. Base 23.5 x 15.82 in. Overall 38-3/16 x 27-5/32 x 79-1/2 in (L x W x H). Shipping crate 48 x 44 x 82 in, 574 lb. Stock no. BA9-1002862 on the product page, BA9-1017066 in the 2020 manual. Must be anchored to a concrete floor at least 4 in thick (6 in preferred)."
+  },
+  "sources": [
+    "https://www.baileigh.com/drill-press-variable-speed-dp-1000vs",
+    "https://assets.jpwindustries.com/m/371a8efb91e88882/original/DP_1000VS_08_2020_pdf.pdf",
+    "https://www.baileigh.com/dp-1400vs-variable-speed-drill-press"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.baileigh.com/drill-press-variable-speed-dp-1000vs"
+    },
+    {
+      "label": "Operator's manual (Aug 2020, with spec table)",
+      "url": "https://assets.jpwindustries.com/m/371a8efb91e88882/original/DP_1000VS_08_2020_pdf.pdf"
+    }
+  ],
+  "valueNotes": "Model CONFIRMED by its specs: the site lists a 2 HP Baileigh drill press with variable speed 150-3,000 rpm, and the DP-1000VS is the only Baileigh variable-speed drill press with both (Baileigh's own page and manual). The other 2 HP VS models have different ranges: DP-1200VS 10-2,250, DP-1250VS 85-2,000, DP-1250VS-HS 85-4,000, DP-1375VS 120-2,000, DP-1400VS 80-2,500, DP-1500VS 65-2,000 rpm (Baileigh page for the DP-1400VS; dealer listings for the rest). Overall 38-3/16 x 27-5/32 x 79-1/2 in (L x W x H), 486 lb, electrical, capacities, table and coolant from the spec table in Baileigh's DP-1000VS manual (Aug 2020); the PDF's table is laid out in two columns and the values were matched to the labels by order. Width = the 27-5/32 in side and depth = the 38-3/16 in length, the same convention as the JET JDP-17 file; the manual's dimension drawing was not readable, so swap them if the head faces the other way. noiseDba 70 is the manual's published sound emission without load; drilling steel is louder (the generic drill press uses 82). chemical raised from 0 to 1 and a water block added because it has a built-in 2 gal flood-coolant system that drains through the table back to the base. Other ratings, usageShare and PPE are kept from the generic drill press. The manual gives no clearance distance (it says only to allow working space and clearance from walls), so clearanceIn is omitted. Work zone (operator 2.5 ft in front, as in the generic) is a PLACEHOLDER estimate; check it against the manual and your space. noiseDba 82: the published 70 dB is measured without a cut, so SPACE uses the louder of that and the typical working level for this kind of machine.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 89.308,
+        "w": 100,
+        "h": 78.616
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "water": {
+    "drain": false,
+    "leak": 1
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

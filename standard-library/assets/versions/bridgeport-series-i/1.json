@@ -1,0 +1,112 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "bridgeport-series-i",
+  "rev": 1,
+  "category": "metal",
+  "label": "Manual Mill (Bridgeport Series I)",
+  "short": "Manual Mill",
+  "make": "Bridgeport (Hardinge)",
+  "model": "Series I standard knee mill, 2J head",
+  "elementClass": "tool",
+  "widthFt": 8.3,
+  "depthFt": 5.3,
+  "risk": 3,
+  "noiseDba": 75,
+  "usageShare": 0.25,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "noLoose",
+    "closedtoe",
+    "training"
+  ],
+  "safetyPractices": "Clamp the work; remove the drawbar wrench; no gloves near the cutter; stop the spindle before measuring or clearing chips.",
+  "specs": {
+    "widthIn": 99.5,
+    "depthIn": 63,
+    "heightIn": 87,
+    "weightLb": 1930,
+    "power": "208/230/460 V 3-phase, 50/60 Hz, 4 kVA; 2 HP spindle (3 HP for 30 min)",
+    "workArea": "9 × 49 in table; X 30–31 in, Y 12 in, knee 16 in, quill 5 in, ram 12 in",
+    "other": "Floor area 8.3 × 5.3 ft with the electrical door closed, 8.3 × 7.8 ft open (the 8.3 ft includes the table at full travel). Older 9 × 42 in tables are a little narrower. Noise not published (about 70–80 dBA estimated)."
+  },
+  "sources": [
+    "https://www.engineering.pitt.edu/contentassets/f57e074f743140679d43ad3d2b55a8d4/2-bridgeport-style-milling-machines.pdf",
+    "https://makerhub.georgefox.edu/w/images/5/5c/KneeMill-Complete-Manual.pdf",
+    "https://manuals.chudov.com/Bridgeport/"
+  ],
+  "docs": [
+    {
+      "label": "Series I brochure (Hardinge)",
+      "url": "https://www.engineering.pitt.edu/contentassets/f57e074f743140679d43ad3d2b55a8d4/2-bridgeport-style-milling-machines.pdf"
+    },
+    {
+      "label": "Manual M-508 (install, operation, parts)",
+      "url": "https://makerhub.georgefox.edu/w/images/5/5c/KneeMill-Complete-Manual.pdf"
+    },
+    {
+      "label": "Bridgeport manual archive",
+      "url": "https://manuals.chudov.com/Bridgeport/"
+    }
+  ],
+  "water": {
+    "drain": false,
+    "leak": 1
+  },
+  "valueNotes": "Size, weight and power from Hardinge's brochure and manual M-508 (49 in table). Noise is an estimate. Work zones are ESTIMATES from the maker's published clearances where given (marked placeholder): check them against the manual and your space. Operator at the front, at the handwheels (3 ft); 2.5 ft behind for the electrical door swing and the ram's travel (from the door-open floor area). The table's overhang at full travel is already in the 8.3 ft width.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 78.302,
+        "w": 60,
+        "h": 56.604
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -73.585,
+        "w": 100,
+        "h": 47.17
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "anti-fatigue-mat-3x5",
+  "rev": 1,
+  "category": "furniture",
+  "label": "Anti-Fatigue Mat (3x5)",
+  "short": "Anti-fatigue mat",
+  "elementClass": "furniture",
+  "subtype": "mat",
+  "widthFt": 5,
+  "depthFt": 3,
+  "walkable": true,
+  "flammability": 0,
+  "generic": true,
+  "valueNotes": "PLACEHOLDER: typical size, not one product. Mats are walkable: people walk over them and machines can stand on them, so they never block aisles, ADA routes or egress. Put one where an operator stands for long periods (a lathe, a workbench).",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

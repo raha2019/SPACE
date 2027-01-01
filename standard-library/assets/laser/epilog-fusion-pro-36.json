@@ -1,0 +1,93 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "epilog-fusion-pro-36",
+  "category": "laser",
+  "label": "Epilog Fusion Pro 36 laser",
+  "short": "Fusion Pro 36",
+  "make": "Epilog",
+  "model": "Fusion Pro 36 (CO2)",
+  "elementClass": "tool",
+  "widthFt": 4.5,
+  "depthFt": 2.7,
+  "risk": 3,
+  "noiseDba": 65,
+  "usageShare": 0.4,
+  "flammability": 3,
+  "fumes": 4,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Never leave a running job unattended; exhaust on before cutting; keep a CO2 extinguisher nearby; no PVC/vinyl.",
+  "specs": {
+    "widthIn": 53.52,
+    "depthIn": 32.81,
+    "heightIn": 40.54,
+    "weightLb": 275,
+    "power": "Auto-switching 110-240 V, 50/60 Hz, single phase",
+    "workArea": "36 x 24 in (914 x 610 mm)",
+    "exhaustCfm": 400,
+    "laserPowerW": 120,
+    "other": "Exhaust 350-400 CFM (595-680 m3/h) to outside or an internal filtration unit; one 4 in (100 mm) port. CO2 options 60/80/100/120/200 W; dual-source options 80 W CO2 + 30 W fiber or 100 W CO2 + 60 W fiber."
+  },
+  "sources": [
+    "https://support.epiloglaser.com/laser-machine/fusion-pro/tech-specs/"
+  ],
+  "valueNotes": "SUBSTITUTED: Epilog lists the Fusion Pro 32 as discontinued (legacy: 54.6 x 34.2 x 42 in, 400 lb, two 400 CFM ports), so this asset is its current replacement, the Fusion Pro 36. Footprint, weight, power, exhaust from Epilog's tech-specs page. noiseDba is estimated (not published). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 105.556,
+        "w": 100,
+        "h": 111.111
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -96.296,
+        "w": 100,
+        "h": 92.593
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

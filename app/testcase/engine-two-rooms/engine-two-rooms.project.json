@@ -1,0 +1,445 @@
+{
+  "kind": "project",
+  "name": "Engine demo — Wood Shop + CNC Bay",
+  "generatedAt": "2026-11-29T00:04:53.744Z",
+  "floorPlan": null,
+  "scale": {
+    "pixels": 24,
+    "realLength": 1,
+    "unit": "ft"
+  },
+  "activePreset": "current",
+  "projectInfo": {
+    "project": "Invention Studio Layout Optimization for Safety and Accessibility",
+    "lab": "Georgia Tech MATRIX Lab",
+    "build": "v0.5 prototype"
+  },
+  "elementDefs": [
+    {
+      "id": "s_saw",
+      "label": "Table Saw",
+      "risk": 4,
+      "short": "Saw",
+      "w": 10.344827586206897,
+      "h": 13.333333333333334,
+      "wReal": 6,
+      "hReal": 4,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 3,
+        "noiseDb": 95
+      },
+      "dba_active": 95,
+      "schedule_prob": 0.6,
+      "ppe": [
+        "Safety glasses",
+        "Hearing protection"
+      ],
+      "color": "#e0913a"
+    },
+    {
+      "id": "s_band",
+      "label": "Bandsaw",
+      "risk": 3,
+      "w": 5.172413793103448,
+      "h": 10,
+      "wReal": 3,
+      "hReal": 3,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 2
+      },
+      "dba_active": 88
+    },
+    {
+      "id": "s_cnc",
+      "label": "CNC Router",
+      "risk": 3,
+      "short": "CNC",
+      "w": 13.793103448275861,
+      "h": 16.666666666666664,
+      "wReal": 8,
+      "hReal": 5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "flammability": 1,
+        "smellFumes": 1
+      },
+      "dba_active": 92
+    },
+    {
+      "id": "s_sol",
+      "label": "Solder Bench",
+      "risk": 2,
+      "short": "Solder",
+      "w": 8.620689655172415,
+      "h": 8.333333333333332,
+      "wReal": 5,
+      "hReal": 2.5,
+      "realUnit": "ft",
+      "elementClass": "tool",
+      "variableAttrs": {
+        "smellFumes": 3,
+        "chemical": 2
+      }
+    },
+    {
+      "id": "s_ext",
+      "label": "Fire Extinguisher",
+      "short": "Ext",
+      "wReal": 1,
+      "hReal": 1,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "fire_extinguisher",
+      "coverage": 25
+    },
+    {
+      "id": "s_eye",
+      "label": "Eyewash Station",
+      "short": "Eyewash",
+      "wReal": 1.5,
+      "hReal": 1.5,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "eyewash"
+    },
+    {
+      "id": "s_hood",
+      "label": "Fume Hood",
+      "short": "Hood",
+      "wReal": 2,
+      "hReal": 2,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "fume_hood",
+      "coverage": 14
+    },
+    {
+      "id": "s_ext_2",
+      "label": "Fire Extinguisher 2",
+      "short": "Ext 2",
+      "wReal": 1,
+      "hReal": 1,
+      "realUnit": "ft",
+      "elementClass": "amenity",
+      "subtype": "fire_extinguisher",
+      "coverage": 25
+    }
+  ],
+  "categories": [
+    {
+      "id": "general",
+      "label": "General",
+      "color": "#5aa9ff"
+    },
+    {
+      "id": "hand",
+      "label": "Hand Tools",
+      "color": "#7cc4ff"
+    },
+    {
+      "id": "power",
+      "label": "Power Tools",
+      "color": "#f0b441"
+    },
+    {
+      "id": "cutting",
+      "label": "Cutting",
+      "color": "#ef5d6f"
+    },
+    {
+      "id": "finishing",
+      "label": "Finishing",
+      "color": "#34c98a"
+    },
+    {
+      "id": "assembly",
+      "label": "Assembly",
+      "color": "#a3cf4a"
+    }
+  ],
+  "zones": {
+    "s_saw": {
+      "x": 13.793,
+      "y": 53.333,
+      "w": 10.345,
+      "h": 13.333
+    },
+    "s_band": {
+      "x": 40.517,
+      "y": 25,
+      "w": 5.172,
+      "h": 10
+    },
+    "s_cnc": {
+      "x": 68.966,
+      "y": 28.333,
+      "w": 13.793,
+      "h": 16.667
+    },
+    "s_sol": {
+      "x": 75,
+      "y": 69.167,
+      "w": 8.621,
+      "h": 8.333
+    },
+    "s_ext": {
+      "x": 9.483,
+      "y": 75,
+      "w": 1.724,
+      "h": 3.333
+    },
+    "s_eye": {
+      "x": 50.431,
+      "y": 77.5,
+      "w": 2.586,
+      "h": 5
+    },
+    "s_hood": {
+      "x": 86.207,
+      "y": 76.667,
+      "w": 3.448,
+      "h": 6.667
+    },
+    "s_ext_2": {
+      "x": 62.931,
+      "y": 81.667,
+      "w": 1.724,
+      "h": 3.333
+    }
+  },
+  "presets": {
+    "current": {
+      "name": "Current Configuration",
+      "zones": {
+        "s_saw": {
+          "x": 13.793,
+          "y": 53.333,
+          "w": 10.345,
+          "h": 13.333
+        },
+        "s_band": {
+          "x": 40.517,
+          "y": 25,
+          "w": 5.172,
+          "h": 10
+        },
+        "s_ext": {
+          "x": 9.483,
+          "y": 75,
+          "w": 1.724,
+          "h": 3.333
+        },
+        "s_eye": {
+          "x": 50.431,
+          "y": 77.5,
+          "w": 2.586,
+          "h": 5
+        },
+        "s_cnc": {
+          "x": 68.966,
+          "y": 28.333,
+          "w": 13.793,
+          "h": 16.667
+        },
+        "s_sol": {
+          "x": 75,
+          "y": 69.167,
+          "w": 8.621,
+          "h": 8.333
+        },
+        "s_hood": {
+          "x": 86.207,
+          "y": 76.667,
+          "w": 3.448,
+          "h": 6.667
+        },
+        "s_ext_2": {
+          "x": 62.931,
+          "y": 81.667,
+          "w": 1.724,
+          "h": 3.333
+        }
+      }
+    },
+    "altA": {
+      "name": "Alternative A",
+      "zones": {}
+    },
+    "altB": {
+      "name": "Alternative B",
+      "zones": {}
+    }
+  },
+  "plan": {
+    "engineModel": {
+      "nodes": {
+        "A": {
+          "x": 0,
+          "y": 0
+        },
+        "B": {
+          "x": 30,
+          "y": 0
+        },
+        "C": {
+          "x": 52,
+          "y": 0
+        },
+        "D": {
+          "x": 52,
+          "y": 24
+        },
+        "E": {
+          "x": 30,
+          "y": 24
+        },
+        "F": {
+          "x": 0,
+          "y": 24
+        },
+        "P1": {
+          "x": 12,
+          "y": 0
+        },
+        "P2": {
+          "x": 12,
+          "y": 9
+        }
+      },
+      "walls": [
+        {
+          "id": "wAB",
+          "a": "A",
+          "b": "B",
+          "thick": 0.5
+        },
+        {
+          "id": "wBE",
+          "a": "B",
+          "b": "E",
+          "thick": 0.5
+        },
+        {
+          "id": "wEF",
+          "a": "E",
+          "b": "F",
+          "thick": 0.5
+        },
+        {
+          "id": "wFA",
+          "a": "F",
+          "b": "A",
+          "thick": 0.5
+        },
+        {
+          "id": "wBC",
+          "a": "B",
+          "b": "C",
+          "thick": 0.5
+        },
+        {
+          "id": "wCD",
+          "a": "C",
+          "b": "D",
+          "thick": 0.5
+        },
+        {
+          "id": "wDE",
+          "a": "D",
+          "b": "E",
+          "thick": 0.5
+        },
+        {
+          "id": "wP",
+          "a": "P1",
+          "b": "P2",
+          "thick": 0.5
+        }
+      ],
+      "openings": [
+        {
+          "id": "dW",
+          "wall": "wFA",
+          "t": 0.5,
+          "w": 3,
+          "kind": "door",
+          "style": "single",
+          "side": 1,
+          "hinge": 0,
+          "exit": true
+        },
+        {
+          "id": "dE",
+          "wall": "wCD",
+          "t": 0.6,
+          "w": 3.5,
+          "kind": "door",
+          "style": "double",
+          "side": -1,
+          "hinge": 0,
+          "exit": true
+        },
+        {
+          "id": "dS",
+          "wall": "wBE",
+          "t": 0.5,
+          "w": 3,
+          "kind": "door",
+          "style": "double",
+          "side": 1,
+          "hinge": 0
+        },
+        {
+          "id": "win1",
+          "wall": "wAB",
+          "t": 0.7,
+          "w": 5,
+          "kind": "window"
+        },
+        {
+          "id": "win2",
+          "wall": "wBC",
+          "t": 0.5,
+          "w": 4,
+          "kind": "window"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "r1",
+          "nodes": [
+            "A",
+            "B",
+            "E",
+            "F"
+          ],
+          "name": "Wood Shop"
+        },
+        {
+          "id": "r2",
+          "nodes": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "name": "CNC Bay"
+        }
+      ],
+      "gridFt": 1,
+      "unit": "ft",
+      "uid": 1
+    },
+    "frame": {
+      "ox": -3,
+      "oy": -3,
+      "wFt": 58,
+      "hFt": 30
+    }
+  }
+}

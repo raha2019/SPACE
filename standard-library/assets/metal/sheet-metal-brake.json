@@ -1,0 +1,76 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "sheet-metal-brake",
+  "category": "metal",
+  "label": "Box and Pan Brake (sheet metal, 48 in)",
+  "short": "Brake",
+  "elementClass": "tool",
+  "widthFt": 6,
+  "depthFt": 2.5,
+  "risk": 3,
+  "noiseDba": 60,
+  "usageShare": 0.1,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Keep hands out of the clamping bar when it closes; one operator at a time; the leaf swings up: stand clear.",
+  "generic": true,
+  "valueNotes": "Typical values for this kind of machine, not one model: noiseDba = typical A-weighted level at the operator while working (midpoint of published ranges for the machine type); usageShare = share of open hours it typically runs; flammability / fumes / chemical are SPACE 0-4 ratings. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 110,
+        "w": 100,
+        "h": 120
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -110,
+        "w": 100,
+        "h": 120
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

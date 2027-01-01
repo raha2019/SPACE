@@ -1,0 +1,93 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "weller-we1010na",
+  "rev": 1,
+  "category": "electronics",
+  "label": "Weller WE1010NA digital soldering station",
+  "short": "WE1010",
+  "make": "Weller",
+  "model": "WE1010NA (WE 1 station, WEP 70 iron, 120 V)",
+  "elementClass": "tool",
+  "widthFt": 0.41,
+  "depthFt": 0.49,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 40,
+  "usageShare": 0.3,
+  "flammability": 1,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Iron always back in its safety rest; let the tip cool 3 minutes in the rest before changing it; fume extraction at the joint; wash hands after handling solder; no food at the bench.",
+  "specs": {
+    "widthIn": 4.92,
+    "depthIn": 5.91,
+    "heightIn": 3.94,
+    "weightLb": 4.2,
+    "power": "120 V, 60 Hz; station 85 W; WEP 70 iron 70 W at 23 V AC",
+    "other": "100-450 C (200-850 F); ET tips; heat-up 28 s (50-350 C); standby and auto setback; ESD-safe. Includes WEP 70 iron and PH 70 safety rest. Benchtop: the footprint is the station only; plan a full electronics bench around it."
+  },
+  "sources": [
+    "https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na",
+    "https://www.weller-tools.com/sites/default/files/products/documents/WEL_WE1_Manual_T0055745804_web.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na"
+    },
+    {
+      "label": "Operating manual (WE 1)",
+      "url": "https://www.weller-tools.com/sites/default/files/products/documents/WEL_WE1_Manual_T0055745804_web.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the studio lists only 'Weller soldering stations'. The WE1010NA (120 V version of the WE1010) is Weller's current entry-level digital bench station and the usual choice for schools and makerspaces. Station 150 L x 125 W x 100 H mm and 1.9 kg from the WE 1 manual's technical data (Weller's product page gives 150 x 120 x 98 mm and 1.40 kg); the 150 mm length is taken as depth. Power, iron, temperature range and tips from the product page and manual. The manual's setup figure shows a > 50 mm gap, not clearly a clearance, so clearanceIn is omitted. noiseDba is estimated (the station is effectively silent; value stands for bench background, as in the Hakko FX-888DX file). Ratings and usageShare are copied from the generic soldering station (the Hakko FX-888DX file uses fire 1, fumes 2, usage 0.3, eye + training PPE). Work zones (operator 2 ft deep x 2 ft wide, as on the generic) are PLACEHOLDER estimates; check them against the manual and your space. Ratings, PPE and usageShare match the Hakko FX-888DX file.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 254.082,
+        "w": 487.805,
+        "h": 408.163
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

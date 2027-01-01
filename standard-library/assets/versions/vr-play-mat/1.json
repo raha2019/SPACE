@@ -1,0 +1,58 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "vr-play-mat",
+  "rev": 1,
+  "category": "furniture",
+  "label": "VR / AR Play Mat (4x4)",
+  "short": "VR mat",
+  "elementClass": "furniture",
+  "subtype": "mat",
+  "widthFt": 4,
+  "depthFt": 4,
+  "walkable": true,
+  "flammability": 0,
+  "generic": true,
+  "description": "Marks the centre of a VR / AR play space.",
+  "valueNotes": "PLACEHOLDER: typical size, not one product. Mats are walkable: people walk over them and machines can stand on them, so they never block aisles, ADA routes or egress. The activity zone (3 ft beyond the mat, 1 person) is a PLACEHOLDER: set it to the headset guardian / play-area size you use; Meta and SteamVR suggest about 6.5 x 6.5 ft of clear floor for room-scale play.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "activityZones": [
+      {
+        "type": "margin",
+        "ft": 3,
+        "fenced": false,
+        "people": 1
+      }
+    ],
+    "placeholder": true
+  },
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

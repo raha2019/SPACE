@@ -1,0 +1,84 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "roland-srm-20",
+  "rev": 1,
+  "category": "cnc",
+  "label": "Roland monoFab SRM-20 desktop mill (PCB)",
+  "short": "SRM-20",
+  "make": "Roland DG",
+  "model": "monoFab SRM-20",
+  "elementClass": "tool",
+  "widthFt": 1.5,
+  "depthFt": 1.4,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 65,
+  "usageShare": 0.2,
+  "flammability": 1,
+  "fumes": 1,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Keep the cover closed while cutting (interlocked); vacuum FR-1/FR-4 dust rather than blowing it; handle small end mills with care.",
+  "specs": {
+    "widthIn": 17.76,
+    "depthIn": 16.8,
+    "heightIn": 16.78,
+    "weightLb": 43.2,
+    "power": "DC 24 V, 2.5 A via AC adapter (100-240 V, 50/60 Hz); approx. 50 W",
+    "workArea": "203.2 x 152.4 x 60.5 mm (X/Y/Z)",
+    "other": "Spindle 3,000-7,000 rpm. Enclosed benchtop mill widely used for PCB isolation milling in fab labs."
+  },
+  "sources": [
+    "https://www.rolanddga.com/products/3d/srm-20-small-milling-machine",
+    "https://content.bantamtools.com/tech-specs-desktop-pcb-milling-machine"
+  ],
+  "valueNotes": "SUBSTITUTED: the Bantam Tools Desktop PCB Milling Machine is retired and no longer sold (reference: 324 x 305 x 327 mm, 7.62 kg, 50 W typical, from Bantam's spec page). The SRM-20 is a common current PCB mill. Dimensions 451 x 426.6 x 426.2 mm, 19.6 kg and power from Roland DGA. noiseDba is published: 65 dB(A) or less in operation, 45 dB(A) standby. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 121.429,
+        "w": 100,
+        "h": 142.857
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

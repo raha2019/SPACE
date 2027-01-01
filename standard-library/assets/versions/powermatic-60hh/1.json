@@ -1,0 +1,103 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "powermatic-60hh",
+  "rev": 1,
+  "category": "wood",
+  "label": "Powermatic 60HH 8 in helical-head jointer",
+  "short": "60HH",
+  "make": "Powermatic",
+  "model": "60HH 8\" Jointer, helical cutterhead, 2 HP 1PH 230V (1610086K)",
+  "elementClass": "tool",
+  "widthFt": 6.08,
+  "depthFt": 2.08,
+  "risk": 4,
+  "noiseDba": 96,
+  "usageShare": 0.2,
+  "flammability": 2,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Cutterhead guard in place; hands never within 3 in of the cutterhead; push blocks or hold-downs for stock under 12 in long, 3 in wide or 3 in thick; never joint stock shorter than 8 in, narrower than 3/4 in or thinner than 1/4 in; cuts no deeper than 1/8 in; dust collection on.",
+  "specs": {
+    "widthIn": 73,
+    "depthIn": 25,
+    "heightIn": 46,
+    "weightLb": 411,
+    "power": "2 HP, 230 V single-phase (factory wired 230 V); dedicated 20 A circuit with 20 A breaker or time-delay fuse, or hard-wired with a disconnect",
+    "workArea": "73 x 8-1/2 in table (35-1/4 in infeed, 35-1/2 in outfeed), 32 in floor to outfeed table; 8 in width, 1/2 in max depth of cut, 1/2 in rabbet",
+    "other": "Helical cutterhead, 54 four-sided carbide inserts (15 x 15 x 2.5 mm), 7000 RPM. Fence 38 x 4-3/4 in, tilts 45/90 deg with stops at 45 forward, 90, 45 back. 4 in dust port. Cabinet stand footprint 24 x 17 in. Weight: jointer 297 lb net / 366 lb shipping plus stand 114 / 119 lb."
+  },
+  "sources": [
+    "https://www.powermatic.com/60hh-8in-jointer-2hp-230v-helical-head",
+    "https://www.purdue.edu/bidc/wp-content/uploads/2022/07/Jointers.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.powermatic.com/60hh-8in-jointer-2hp-230v-helical-head"
+    },
+    {
+      "label": "Manual (60C & 60HH)",
+      "url": "https://assets.jpwindustries.com/m/1e8cd71cc58d52ab/original/60C-60HH-Manual.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the shop list names only \"Powermatic jointer\"; the 60HH is Powermatic's current 8 in helical-head jointer and the most likely one in a university shop (the 6 in 54HH is the smaller alternative). Overall size 73 x 25 x 46 in (L x W x H, read here as 73 in wide along the beds, 25 in deep), weights, table, fence, cutterhead, capacities and dust port from the specifications page of Powermatic manual M-1610084 Rev. E 11/2019 (60C and 60HH), read via a university-hosted copy; the official manual link on the product page was too large to fetch. Circuit recommendation from the same manual; the manual lists no amps. Weight is jointer plus stand, net. noiseDba is published: 92 dB at 20 in (about 0.5 m) for the 60HH, so at 1 m it is likely a few dB lower; working level depends on the stock. Ratings, usageShare and the kickback vector are kept equal to the generic jointer. No exhaust CFM or clearance is published. Work zones (operator 3 ft in front, full length) are PLACEHOLDER estimates; check them against the manual and your space. noiseDba 96: the published 92 dB is measured without a cut, so SPACE uses the louder of that and the typical working level for this kind of machine.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 122.115,
+        "w": 100,
+        "h": 144.231
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 15
+      }
+    ],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

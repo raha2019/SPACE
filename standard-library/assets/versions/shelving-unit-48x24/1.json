@@ -1,0 +1,63 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "shelving-unit-48x24",
+  "rev": 1,
+  "category": "furniture",
+  "label": "Storage shelving (48 × 24 in, steel)",
+  "short": "Shelving 4ft",
+  "elementClass": "furniture",
+  "subtype": "shelf",
+  "widthFt": 4,
+  "depthFt": 2,
+  "flammability": 2,
+  "safetyPractices": "Anchor tall units to the wall; heaviest items on the lowest shelves; keep 18 in clear below sprinkler heads (NFPA 13); no flammable liquids outside a flammables cabinet.",
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 125,
+        "w": 100,
+        "h": 150
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true,
+    "zoneSpec": {
+      "sides": [
+        "front"
+      ],
+      "depth": 3
+    }
+  },
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

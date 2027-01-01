@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit plan panels — review and mockups</title>
+<style>
+:root{--bg:#0e1116;--panel:#1a2030;--line:#2e394f;--text:#e6ecf5;--dim:#9aa6bd;--mute:#6c7892;--accent:#5aa9ff;--good:#34c98a;--warn:#f0b441;--bad:#ef5d6f;--sunk:#151b2a;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--sans)}
+header.page{padding:22px 28px 6px;max-width:1500px}
+h1{font-size:20px;margin:0 0 6px}
+.lede{color:var(--dim);max-width:980px;margin:0 0 6px}
+.lede b{color:var(--text)}
+.wrap{padding:8px 28px 40px;max-width:1700px}
+h2.sec{font-size:15px;margin:26px 0 4px}
+p.note{color:var(--dim);margin:0 0 12px;max-width:1000px}
+.row{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:6px}
+.cap{color:var(--dim);font-size:12px;max-width:300px}
+.cap b{color:var(--text)}
+
+/* structure diagram */
+.stack{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:8px;max-width:1300px;margin:8px 0 4px}
+.lay{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.lay h4{margin:0 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.lay p{margin:0;color:var(--dim);font-size:12px}
+.lay .n{font:600 11px var(--mono);color:var(--mute)}
+.l1 h4{color:var(--dim)}.l2 h4{color:#cfd8e6}.l3 h4{color:var(--good)}.l4 h4{color:var(--accent)}.l5 h4{color:var(--warn)}.l6 h4{color:var(--bad)}
+
+/* the panel */
+.pane{width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.pane.today{width:264px;background:none;border:none;box-shadow:none}
+.pane.today img{width:264px;border:1px solid var(--line);border-radius:10px}
+.hd{padding:12px 12px 10px;border-bottom:1px solid var(--line);background:#1d2436}
+.hd .t{display:flex;gap:8px;align-items:center}
+.ico{width:26px;height:26px;border-radius:6px;background:#26314a;display:grid;place-items:center;font-size:14px;flex:none}
+.hd .name{font-weight:650;font-size:14px;line-height:1.2}
+.hd .sub{color:var(--dim);font-size:11.5px;margin-top:2px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--dim);background:var(--sunk);white-space:nowrap}
+.chip.tag{font-family:var(--mono);color:var(--text)}
+.chip.ok{color:var(--good);border-color:#2b5c4a}
+.chip.warn{color:var(--warn);border-color:#6a5524}
+.chip.std{color:var(--accent);border-color:#2d4f78}
+.chip.ws{color:#c79bff;border-color:#4d3a72}
+.tools{display:flex;gap:4px;margin-top:10px}
+.tb{flex:1;height:28px;border:1px solid var(--line);background:#222b40;color:var(--text);border-radius:6px;font-size:12px;display:grid;place-items:center;cursor:default}
+.tb.more{flex:0 0 32px}
+.live{margin:10px 12px 0;padding:8px 10px;border-radius:8px;background:var(--sunk);border:1px solid var(--line)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sw span{font-weight:600}
+.tog{width:32px;height:18px;border-radius:99px;background:#33405c;position:relative;flex:none}
+.tog::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#c9d3e3}
+.tog.on{background:var(--accent)}.tog.on::after{left:16px;background:#fff}
+.live small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px}
+.body{padding:4px 0 0;flex:1}
+details.s{border-top:1px solid var(--line)}
+details.s:first-child{border-top:none}
+details.s>summary{list-style:none;cursor:pointer;padding:9px 12px;display:flex;align-items:baseline;gap:6px}
+details.s>summary::-webkit-details-marker{display:none}
+details.s>summary::before{content:"▸";color:var(--mute);font-size:10px;width:10px;transition:transform .12s}
+details.s[open]>summary::before{transform:rotate(90deg)}
+.sh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:650}
+.sh.i{color:var(--good)}.sh.t{color:var(--accent)}.sh.w{color:#c79bff}.sh.l{color:var(--warn)}.sh.g{color:#cfd8e6}
+.sum{margin-left:auto;color:var(--mute);font-size:11.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.in{padding:0 12px 10px 28px;display:flex;flex-direction:column;gap:8px}
+.f{display:grid;grid-template-columns:74px 1fr;gap:6px;align-items:center}
+.f>label{color:var(--dim);font-size:12px}
+.f .two{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;align-items:center}
+.f .three{display:grid;grid-template-columns:1fr auto auto;gap:5px}
+.inp{height:26px;border:1px solid var(--line);background:#12182a;border-radius:6px;padding:0 7px;display:flex;align-items:center;font-family:var(--mono);font-size:12px;color:var(--text)}
+.inp.sel::after{content:"▾";margin-left:auto;color:var(--mute);font-family:var(--sans)}
+.inp.txt{font-family:var(--sans)}
+.unit{color:var(--mute);font-size:11px}
+.btn{height:26px;border:1px solid var(--line);background:#222b40;color:var(--text);border-radius:6px;padding:0 9px;font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#08111f;font-weight:600}
+.btn.d{color:var(--bad);border-color:#5a2d38;background:#2a1a22}
+.btn.link{background:none;border:none;color:var(--accent);padding:0;height:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg span{flex:1;text-align:center;padding:4px 0;font-size:11.5px;color:var(--dim);border-left:1px solid var(--line)}
+.seg span:first-child{border-left:none}
+.seg span.on{background:var(--accent);color:#08111f;font-weight:600}
+.ck{display:flex;gap:7px;align-items:flex-start;font-size:12px}
+.ck i{width:14px;height:14px;border:1px solid #4a5874;border-radius:3px;flex:none;margin-top:1px;font-style:normal;font-size:10px;display:grid;place-items:center}
+.ck i.on{background:var(--accent);border-color:var(--accent);color:#08111f}
+.ck .q{color:var(--mute);margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:50%;width:15px;height:15px;display:grid;place-items:center;flex:none}
+.ck em{color:var(--mute);font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.v{background:var(--sunk);border:1px solid var(--line);border-radius:7px;padding:5px 7px}
+.v b{display:block;font:600 13px var(--mono)}
+.v span{color:var(--mute);font-size:10.5px}
+.v.hi b{color:var(--warn)}
+.ppe{display:flex;gap:4px;flex-wrap:wrap}
+.ppe span{font-size:11px;padding:1px 6px;border-radius:5px;background:#26314a;color:var(--dim)}
+.scope{font-size:11.5px;color:var(--dim);background:#182239;border:1px dashed #2d4f78;border-radius:7px;padding:6px 8px}
+.scope b{color:var(--accent)}
+.warnbox{font-size:11.5px;color:var(--warn);background:#2a2414;border:1px solid #6a5524;border-radius:7px;padding:6px 8px}
+.hint{font-size:11.5px;color:var(--mute)}
+.list{display:flex;flex-direction:column;gap:2px}
+.list div{display:flex;justify-content:space-between;font-size:12px;padding:3px 6px;border-radius:5px;background:var(--sunk)}
+.list div span{color:var(--mute);font-family:var(--mono);font-size:11px}
+.ft{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:#171d2b}
+.ft .btn{flex:1;justify-content:center}
+.tabs{display:flex;margin:10px 12px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.tabs span{flex:1;text-align:center;padding:6px 0;font-size:12px;color:var(--dim);border-left:1px solid var(--line)}
+.tabs span:first-child{border-left:none}
+.tabs span.on{background:#26314a;color:var(--text);font-weight:600}
+.pal{padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.search{height:28px;border:1px solid var(--line);border-radius:6px;background:#12182a;color:var(--mute);display:flex;align-items:center;padding:0 8px;font-size:12px}
+.grp{font-size:12px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between}
+.grp span{color:var(--mute);font-weight:400}
+.it{display:flex;align-items:center;gap:7px;font-size:12px;padding:3px 4px;border-radius:5px}
+.it .sq{width:11px;height:9px;border-radius:2px;background:#8696b3}
+.it small{margin-left:auto;color:var(--mute)}
+.it.todo small{color:var(--warn)}
+.math{font-size:11.5px;color:var(--dim);background:var(--sunk);border-radius:6px;padding:6px 8px}
+.ann{max-width:300px;font-size:12px;color:var(--dim)}
+.ann ol{margin:4px 0 0;padding-left:18px}
+.ann li{margin:3px 0}
+.ann b{color:var(--text)}
+.callout{border-left:3px solid var(--accent);padding:6px 10px;background:#141b2b;border-radius:0 8px 8px 0;max-width:1000px;color:var(--dim);margin:6px 0 10px}
+.callout b{color:var(--text)}
+table.map{border-collapse:collapse;font-size:12px;max-width:1100px;margin-top:6px}
+table.map th,table.map td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.map th{color:var(--dim);font-weight:600;background:#151b28}
+table.map td:first-child{white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.hl{outline:2px solid var(--accent);outline-offset:-2px}
+.frame{max-width:1100px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b0f16;margin:8px 0 10px}
+.f-top{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#151b28;border-bottom:1px solid var(--line);font-size:12px}
+.fbox{border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--dim);font-size:11.5px;background:#1d2436}
+.fbox.p{background:var(--accent);color:#08111f;border-color:var(--accent);font-weight:600}
+.f-body{display:grid;grid-template-columns:44px 170px 1fr 190px;height:390px}
+.f-rail{background:#151b28;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0}
+.f-rail i,.rail i{font-style:normal;width:30px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--dim);font-size:13px}
+.f-rail i.on,.rail i.on{background:var(--accent);color:#08111f}
+.rail i.on2{background:#26314a;color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.f-rail hr,.rail hr{width:26px;border:none;border-top:1px solid var(--line);margin:2px 0}
+.f-drawer,.f-insp{background:var(--panel);padding:8px;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.f-drawer small,.f-insp small{color:var(--mute)}
+.f-drawer em,.f-insp em{margin-top:auto;color:var(--mute);font-size:11px;font-style:normal}
+.f-canvas{position:relative;background:repeating-linear-gradient(0deg,#121826 0 1px,transparent 1px 20px),repeating-linear-gradient(90deg,#121826 0 1px,transparent 1px 20px);display:grid;place-items:center;color:var(--mute)}
+.f-sim{position:absolute;left:10px;bottom:10px;background:#1d2436;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:11px;color:var(--dim)}
+.ln{height:9px;border-radius:4px;background:#26314a}.ln.s{width:60%}
+.lp{display:flex;width:330px;height:470px;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.rail{width:46px;flex:none;background:#151b28;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
+.drawer{flex:1;background:var(--panel);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dtabs{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.dtabs span{flex:1;text-align:center;padding:5px 0;font-size:12px;color:var(--dim)}
+.dtabs span.on{background:#26314a;color:var(--text);font-weight:600}
+.dtabs b{font:600 10px var(--mono);background:var(--warn);color:#1a1405;border-radius:99px;padding:0 5px;margin-left:3px}
+.seg.sm span{font-size:11px;padding:3px 0}
+.seg.col2{display:grid;grid-template-columns:1fr 1fr}
+.seg.col2 span{border-left:none;border-top:1px solid var(--line)}
+.seg.col2 span:nth-child(-n+2){border-top:none}
+.seg.col2 span:nth-child(even){border-left:1px solid var(--line)}
+.rgrp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:4px}
+.rgrp i{width:9px;height:9px;border-radius:2px}
+.rgrp span{margin-left:auto;color:var(--mute);font-weight:400;font-size:11px}
+.rgrp.done{color:var(--dim)}
+.eq{display:flex;align-items:center;gap:7px;font-size:12px;padding:4px 6px;border-radius:6px;flex-wrap:wrap}
+.eq em{margin-left:auto;font-style:normal;font:600 11px var(--mono);color:var(--dim)}
+.eq.on{background:#182a44;box-shadow:inset 0 0 0 1px var(--accent)}
+.eq small{flex-basis:100%;padding-left:18px;color:var(--accent);font-size:11px}
+.g{width:11px;height:9px;border-radius:2px;flex:none}.g.m{background:#8696b3}.g.s{background:#ef8a8a}
+.dfoot{margin-top:auto;display:flex;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.dfoot .btn{flex:1;justify-content:center}
+.fchips{display:flex;gap:4px;flex-wrap:wrap}
+.fchips span{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.fchips span.on{background:#26314a;color:var(--text);border-color:#3b4866}
+.srcsel{font-size:11.5px;color:var(--text)}.srcsel span{color:var(--mute)}
+.lgrp{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);display:flex;margin-top:4px}
+.lgrp span{margin-left:auto}
+.li{display:flex;flex-direction:column;padding:4px 6px;border-radius:6px;position:relative}
+.li b{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:18px}
+.li small{color:var(--mute);font-size:11px}
+.li.hov{background:#222b40}
+.lia{position:absolute;right:6px;top:6px;color:var(--accent)}
+.dhd{font-weight:650;display:flex}.dhd span{margin-left:auto;font:600 11px var(--mono);color:var(--mute)}
+.lbl{font-size:11px;color:var(--dim);margin-top:2px}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icons{display:flex;gap:4px;margin-top:9px}
+.icons span{flex:1;height:26px;border:1px solid var(--line);background:#222b40;border-radius:6px;display:grid;place-items:center;font-size:13px}
+.chip.fire{color:#ff9a7a;border-color:#6a3524}
+.sum.bad{color:var(--bad)}
+.iss{display:flex;flex-direction:column;border-left:3px solid;padding:3px 8px;border-radius:0 6px 6px 0;background:var(--sunk);font-size:12px}
+.iss.bad{border-color:var(--bad)}.iss.w{border-color:var(--warn)}
+.iss span{color:var(--dim);font-size:11.5px}
+.row2{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.fc span{text-align:center;border:1px solid var(--line);border-radius:5px;font-size:11.5px;padding:2px 0;color:var(--dim)}
+.fc span.on{background:var(--accent);border-color:var(--accent);color:#08111f;font-weight:600}
+.pills{display:flex;gap:4px;flex-wrap:wrap}
+.pills span{font-size:11.5px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
+.pills span.on{background:#26314a;color:var(--text);border-color:var(--accent)}
+.bld{position:relative}.bld::after{content:"";position:absolute;right:3px;bottom:3px;border:3px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor}
+.rail.short{height:auto;border-radius:10px 0 0 10px;border:1px solid var(--line)}
+.flyhost{display:flex;align-items:flex-start;gap:0}
+.fly{margin-top:212px;background:#1d2436;border:1px solid #3b4866;border-radius:8px;padding:8px;display:flex;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.45);flex-wrap:wrap;width:300px}
+.fly.wide{margin-top:96px;flex-direction:column;width:280px}
+.flyh{flex-basis:100%;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.flyt{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:5px 0;border-radius:6px;color:var(--dim);font-size:11px}
+.flyt i{font-style:normal;font-size:15px}.flyt.on{background:var(--accent);color:#08111f}
+kbd{font:600 9.5px var(--mono);color:inherit;opacity:.7}
+.sw2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
+.sw2 span{display:flex;flex-direction:column;font-size:12px}.sw2 small{color:var(--mute);font-size:11px}
+.eq.ws{color:#c79bff}.g.w{background:#c79bff}.eq small.m{color:var(--mute)}
+.eq .n{margin-left:auto;color:var(--mute);font-size:11px}
+.eq.k1{padding-left:22px}.eq.k2{padding-left:38px}
+.eq.k1::before,.eq.k2::before{content:"";width:8px;height:8px;border-left:1px solid #4a5874;border-bottom:1px solid #4a5874;margin-top:-6px}
+.chip.seat{color:#7fd1c7;border-color:#245c59}
+.planbox{width:330px;border:1px solid var(--line);border-radius:10px;background:#0b0f16;overflow:hidden}
+.lk{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 6px;border-radius:5px;background:var(--sunk)}
+.lk span{color:var(--mute);font-size:11px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Edit plan · left and right panels: review and proposal</h1>
+  <p class="lede">Mockups for confirmation before building. Nothing here is built yet. Today the <b>right panel does two jobs</b>: with nothing selected it's the place you add things from (Equipment, Library, Drawing), and once you click something it becomes that thing's settings. So the library vanishes the moment anything is selected. The <b>left rail</b> mixes tools with actions that are also in the right panel. The proposal: <b>left = what you add or draw</b>, <b>right = what you've selected</b> (or the plan as a whole when nothing is).</p>
+</header>
+<div class="wrap">
+
+<h2 class="sec">1 · What I found (build 51)</h2>
+<div class="row">
+  <div class="col"><img src="today-editor.png" alt="The editor today with a table saw selected" style="width:640px;border:1px solid var(--line);border-radius:10px"><div class="cap">Today, with a table saw selected: the Equipment / Library list is gone until you click empty floor.</div></div>
+  <div class="ann" style="max-width:420px">
+    <b>Left rail</b>
+    <ol>
+      <li><b>Tools and actions mixed.</b> Select / Pan / Wall… are tools; Duplicate and Delete are actions on the selection, and the right panel already has Copy, "Take off the plan" and "Delete from the project". That's three delete buttons for one item.</li>
+      <li><b>Lock sits between "Build ▾" and its tools</b>, and it's the same switch as "Room layout: locked" in Layers.</li>
+      <li><b>No way to place from the left.</b> Placing starts in the right panel, which a selection replaces.</li>
+    </ol>
+    <b>Right panel (264 px)</b>
+    <ol start="4">
+      <li><b>Two jobs in one panel</b> (above). The Rules list also floats over the plan beside it.</li>
+      <li><b>Two "Drawing" places</b>: the Drawing tab (new wall type, thickness, door width) and the top-bar Drawing menu (grid, snap, units).</li>
+      <li><b>Too narrow.</b> Long names wrap to two lines, section titles get cut ("EVERY SAWSTOP PCS 3 HP TABLE SAW,"), the five wall types take three rows, and library cards give 40% of their width to Info / Edit.</li>
+      <li><b>Help text always visible.</b> The wall's length help is 5 lines, the door's exit note 4, and the same "Click an item, then click on the plan" hint appears twice.</li>
+      <li><b>Turning in two places</b>: a 90° button in the header and ⟲15° / ⟳15° next to the angle.</li>
+      <li><b>Door and multi-select panels don't follow the section layout</b>; "Part of: Wood Shop" looks like an input but isn't one.</li>
+      <li><b>Rarely used things up front</b>: Type ID, "Save to standard library", the source block, all open by default.</li>
+      <li><b>Equipment tab noise</b>: "on the plan" under every row in Everything; "+ New element…" and "+ Table or shelf…" each wrap to two lines.</li>
+    </ol>
+  </div>
+</div>
+
+<h2 class="sec">2 · Proposed layout</h2>
+<p class="note">The rail stays top-left as today: Select, Pan, then Lock, Duplicate, Delete, then ＋ Add and one <b>Build</b> button that opens the drawing tools. Layers stays in the top bar. The canvas keeps the middle; the left drawer folds back into the rail (remembered), so the plan can stay as wide as today.</p>
+<div class="frame">
+  <div class="f-top"><b>Edit plan</b><span class="fbox">Floor plan 1 ▾</span><span class="fbox">Image ●</span><span style="flex:1"></span><span class="fbox">Layers ▾</span><span class="fbox">Drawing ▾</span><span class="fbox">– 95% + Fit</span><span class="fbox">↶ ↷</span><span class="fbox p">Done · see the score →</span></div>
+  <div class="f-body">
+    <div class="f-rail"><i class="on">↖</i><i>✋</i><hr><i class="hl">🔒</i><i>⧉</i><i>🗑</i><hr><i class="hl">＋</i><i class="bld hl">▱</i></div>
+    <div class="f-drawer hl"><b>Add</b><small>To place · Library</small><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><em>280 px · collapsible</em></div>
+    <div class="f-canvas"><span>plan</span><div class="f-sim hl">Heatmap: Off · ADA · Egress · Noise · Fire · Fumes</div></div>
+    <div class="f-insp hl"><b>Inspector</b><small>selection, or the plan</small><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><em>300 px</em></div>
+  </div>
+</div>
+<table class="map">
+<tr><th>Today</th><th>Proposed</th></tr>
+<tr><td>Equipment / Library tabs in the right panel</td><td><b>Left drawer "Add"</b>: To place · Library. Always there, selection or not. ＋ on the rail opens or closes it.</td></tr>
+<tr><td>Drawing tab (new wall type, thickness, door / window width)</td><td>Shown <b>in the left drawer while the Wall, Door or Window tool is on</b>: you set them where you draw. The tab goes.</td></tr>
+<tr><td>Rail: Build ▾ unfolds five tools (Wall, Curve, Room, Door, Window) down the rail</td><td><b>One Build button</b> that opens a flyout with the five tools. While a tool is on, the button shows that tool's icon; press it again (or Esc) to go back to Select. Shortcuts W, C, R, D, N still work.</td></tr>
+<tr><td>Rail: Lock (walls, rooms, doors, windows only), between "Build" and its tools</td><td><b>Lock moves above Duplicate</b> and covers both: with something selected it locks or unlocks <b>that selection</b> (walls or equipment); with nothing selected it opens two switches: <b>Room layout</b> and <b>All equipment</b>.</td></tr>
+<tr><td>Rail: Duplicate, Delete · panel: Copy, "Take off the plan", "Delete from the project"</td><td>Duplicate and Delete stay on the rail (Delete takes a list item off the plan, as today). The panel drops its own Copy and "Take off the plan"; "Delete from the project" moves into the panel's ⋯ menu.</td></tr>
+<tr><td>The floating ADA / Egress / … box</td><td>A slim <b>Heatmap</b> pill at the bottom of the canvas picks one heatmap; its explanation shows only while one is on. Layers stays in the top bar as it is.</td></tr>
+<tr><td>✓ Rules opens a floating panel over the plan</td><td><b>Checks</b> live in the inspector when nothing is selected (below); click an issue to select the item.</td></tr>
+</table>
+
+<h2 class="sec">3 · Left: the "Add" drawer</h2>
+<div class="row">
+  <div class="col">
+    <div class="lp">
+      <div class="rail"><i class="on">↖</i><i>✋</i><hr><i>🔒</i><i>⧉</i><i>🗑</i><hr><i class="on2">＋</i><i class="bld">▱</i></div>
+      <div class="drawer">
+        <div class="dtabs"><span class="on">To place <b>3</b></span><span>Library</span></div>
+        <div class="search">Search the list…</div>
+        <div class="seg sm"><span class="on">To place · 3</span><span>Everything · 127</span></div>
+        <div class="rgrp"><i style="background:#c9a36a"></i>Wood Room <span>17 · 2 to place</span></div>
+        <div class="eq"><i class="g m"></i>Laguna 14|BX bandsaw<em>×2</em></div>
+        <div class="eq"><i class="g s"></i>Flammables Storage Cabinet</div>
+        <div class="rgrp"><i style="background:#6a8fd6"></i>Metal Room <span>24 · 1 to place</span></div>
+        <div class="eq on"><i class="g m"></i>Miller Dynasty 200 DX<small>placing: click in Metal Room · Esc</small></div>
+        <div class="rgrp"><i style="background:#8b95a8"></i>The Hub <span>86 · all placed ✓</span></div>
+        <div class="eq ws"><i class="g w"></i>⬡ Sticker bench<em>×2</em><small class="m">each: table, X1C, shelf, 1 chair</small></div>
+        <div class="dfoot"><span class="btn">＋ New element</span><span class="btn">＋ Table or shelf</span></div>
+      </div>
+    </div>
+    <div class="cap"><b>To place</b>: the list by room. Rooms where everything is placed fold into one line. The item you're placing is highlighted with "Esc to stop". In <b>Everything</b>, placed rows are plain and only exceptions get a note (e.g. "in the wrong room").</div>
+  </div>
+  <div class="col">
+    <div class="lp">
+      <div class="rail"><i class="on">↖</i><i>✋</i><hr><i>🔒</i><i>⧉</i><i>🗑</i><hr><i class="on2">＋</i><i class="bld">▱</i></div>
+      <div class="drawer">
+        <div class="dtabs"><span>To place <b>3</b></span><span class="on">Library</span></div>
+        <div class="search">Search 161 items…</div>
+        <div class="fchips"><span class="on">All</span><span>Machines</span><span>Safety</span><span>Amenities</span><span>Building</span><span>Furniture</span></div>
+        <div class="srcsel">Standard library ▾ <span>· My library · Import…</span></div>
+        <div class="lgrp">Laser cutters &amp; engravers <span>8</span></div>
+        <div class="li"><b>Epilog Fusion Pro 36</b><small>4.5×2.7 ft · 65 dBA · R3</small></div>
+        <div class="li hov"><b>Trotec Speedy 400 flexx</b><small>4.7×3.1 ft · 65 dBA · R3</small><span class="lia">ⓘ</span></div>
+        <div class="li"><b>Glowforge Pro</b><small>3.2×1.7 ft · benchtop</small></div>
+        <div class="lgrp">Safety equipment <span>22</span></div>
+        <div class="li"><b>Fire Extinguisher (ABC)</b><small>🧯 A B C · 75 ft</small></div>
+        <div class="li"><b>Fire Extinguisher (CO₂)</b><small>🧯 B C · 50 ft</small></div>
+        <div class="dfoot"><span class="hint">Click to place · ⓘ for specs, versions, edit</span></div>
+      </div>
+    </div>
+    <div class="cap"><b>Library</b>: one line per item, about 3× as many on screen. Family filter chips match the new groups. ⓘ (on hover) opens the existing Info dialog, which already has Edit, versions and sources. The "footprint" badge goes; a "typical" badge stays for generic items.</div>
+  </div>
+  <div class="col">
+    <div class="lp">
+      <div class="rail"><i>↖</i><i>✋</i><hr><i>🔒</i><i>⧉</i><i>🗑</i><hr><i>＋</i><i class="bld on">▭</i></div>
+      <div class="drawer">
+        <div class="dhd">Wall tool <span>W</span></div>
+        <div class="hint">Click to start, click to add corners, double-click or Esc to finish. Alt bends freely.</div>
+        <div class="lbl">New walls are</div>
+        <div class="seg sm col2"><span class="on">Wall · 35</span><span>Sound wall · 52</span><span>False wall · 30</span><span>Curtain · 8</span><span>Guide line</span></div>
+        <div class="lbl">Thickness</div>
+        <div class="inp">0.5 <span class="unit" style="margin-left:4px">ft</span></div>
+        <div class="lbl">While drawing</div>
+        <div class="ck"><i class="on">✓</i>Lock angles</div>
+        <div class="ck"><i class="on">✓</i>Snap to grid and walls</div>
+        <div class="dfoot"><span class="hint">Door tool: type, width, swing · Window tool: glazing, width</span></div>
+      </div>
+    </div>
+    <div class="cap"><b>Drawing a wall</b>: the drawer swaps to that tool's settings while it's on, then goes back to Add. The STC is on the type button, so the five types fit in two rows. The Door and Window tools get the same treatment.</div>
+  </div>
+</div>
+<div class="row" style="margin-top:18px">
+  <div class="col">
+    <div class="flyhost">
+      <div class="rail short"><i>↖</i><i>✋</i><hr><i>🔒</i><i>⧉</i><i>🗑</i><hr><i>＋</i><i class="bld on2">▱</i></div>
+      <div class="fly"><div class="flyh">Build</div>
+        <div class="flyt on"><i>▭</i><span>Wall</span><kbd>W</kbd></div><div class="flyt"><i>◠</i><span>Curve</span><kbd>C</kbd></div><div class="flyt"><i>⬚</i><span>Room</span><kbd>R</kbd></div><div class="flyt"><i>🚪</i><span>Door</span><kbd>D</kbd></div><div class="flyt"><i>⊟</i><span>Window</span><kbd>N</kbd></div></div>
+    </div>
+    <div class="cap"><b>Build</b> folded into one button. Click it (or hover) for the five tools; the small corner mark says it opens more. The rail shrinks from 11 buttons to 8.</div>
+  </div>
+  <div class="col">
+    <div class="flyhost">
+      <div class="rail short"><i class="on">↖</i><i>✋</i><hr><i class="on2">🔒</i><i>⧉</i><i>🗑</i><hr><i>＋</i><i class="bld">▱</i></div>
+      <div class="fly wide"><div class="flyh">Lock · nothing selected</div>
+        <div class="sw2"><span><b>Room layout</b><small>walls, rooms, doors, windows</small></span><i class="tog on"></i></div>
+        <div class="sw2"><span><b>All equipment</b><small>machines, safety items, furniture</small></span><i class="tog"></i></div>
+        <div class="hint">2 items are also locked one by one · Unlock them</div>
+        <div class="flyh" style="margin-top:8px">With a selection</div>
+        <div class="hint">One click locks the selected walls or items (🔒 chip in their panel); click again to unlock.</div></div>
+    </div>
+    <div class="cap"><b>Lock</b> for both walls and equipment. Today's per-item Lock button in the panel becomes this rail button acting on the selection.</div>
+  </div>
+</div>
+
+<h2 class="sec">4 · Right: the inspector</h2>
+<p class="note">One layout for everything: a header (name, kind, chips, icon actions) → a "now" switch if it has one → sections that show their key value when collapsed. Help sentences move behind ⓘ. Rare sections start collapsed. 300 px wide, so names fit on one line more often. The <b>room</b> panel already works this way: it keeps its content, its Delete button goes (the rail has it), and "+ walls &amp; doors" is renamed "Select its walls &amp; doors".</p>
+<div class="row">
+
+  <!-- NOTHING SELECTED -->
+  <div class="col"><div class="pane">
+    <div class="hd"><div class="t"><div class="ico">▦</div><div><div class="name">Floor plan 1</div><div class="sub">3 rooms · 1,250 ft² · 127 items, 3 to place</div></div></div></div>
+    <div class="body">
+      <details class="s" open><summary><span class="sh l">Checks</span><span class="sum bad">2 fail · 3 warn</span></summary><div class="in">
+        <div class="iss bad"><b>Fume capture</b><span>X1C 32.7 ft from a running hood</span></div>
+        <div class="iss bad"><b>Fire classes</b><span>Class A: 4 items, no extinguisher</span></div>
+        <div class="iss w"><b>Spacing</b><span>Saw ↔ X1C 2.6 ft (min 3)</span></div>
+        <div class="hint">Click one to select it on the plan. Full report: Code checks.</div>
+      </div></details>
+      <details class="s" open><summary><span class="sh i">Rooms</span><span class="sum">3</span></summary><div class="in">
+        <div class="list"><div>Wood Room<span>720 ft² · 14 max · 17/17</span></div><div>Metal Room<span>528 ft² · 10 max · 23/24</span></div><div>The Hub<span>…</span></div></div>
+      </div></details>
+      <details class="s"><summary><span class="sh g">Locked</span><span class="sum">2 items · Unlock all</span></summary></details>
+    </div>
+  </div><div class="cap"><b>Nothing selected</b>: the plan at a glance instead of the palette. Checks replace the floating Rules panel; the clearance gap setting goes under its row's ⓘ.</div></div>
+
+  <!-- MACHINE -->
+  <div class="col"><div class="pane">
+    <div class="hd">
+      <div class="t"><div class="ico">⚙</div><div style="min-width:0"><div class="name ell">SawStop PCS 3 HP table saw</div><div class="sub">Machine · Standard v1</div></div></div>
+      <div class="chips"><span class="chip tag">WS-08</span><span class="chip ok">✓ Wood Room</span><span class="chip fire">🔥 A C</span><span class="chip warn">zones: first guess</span></div>
+      <div class="icons"><span title="Turn 90°">⟳ 90°</span><span title="Builder">✎ Builder</span><span title="More: delete from the project, save to library, make this copy its own type">⋯</span></div>
+    </div>
+    <div class="live"><div class="sw"><span>In active use</span><i class="tog"></i></div><small>4 work zones count while it runs</small></div>
+    <div class="body">
+      <details class="s" open><summary><span class="sh i">This copy</span><span class="sum">8, 8 · 0° · 7.1×2.8</span></summary><div class="in">
+        <div class="f"><label>Position</label><div class="two"><div class="inp">8</div><div class="inp">8</div><span class="unit">ft</span></div></div>
+        <div class="f"><label>Turn</label><div class="three"><div class="inp">0°</div><span class="btn">⟲</span><span class="btn">⟳</span></div></div>
+        <div class="f"><label>Size</label><div class="two"><div class="inp">7.1</div><div class="inp">2.8</div><span class="unit">ft</span></div></div>
+      </div></details>
+      <details class="s" open><summary><span class="sh t">Type</span><span class="sum">all 1 copy</span></summary><div class="in">
+        <div class="f"><label>Work zones</label><div class="row2"><span class="hint">operator · maint. · kickback · material</span><span class="btn">Edit</span></div></div>
+        <div class="f"><label>Fire classes</label><div class="fc"><span class="on">A</span><span>B</span><span class="on">C</span><span>D</span><span>K</span></div></div>
+        <div class="hint" style="margin-left:80px">ABC dry chemical within 75 ft ⓘ</div>
+        <div class="f"><label>Hazards</label><div class="pills"><span>Hot work</span><span>Arc flash</span></div></div>
+        <div class="f"><label>Placement</label><div class="pills"><span class="on">Floor</span><span>On a table</span></div></div>
+        <div class="hint" style="margin-left:80px">▸ More: activity zone, approach, view</div>
+      </div></details>
+      <details class="s"><summary><span class="sh g">Values</span><span class="sum">97 dBA · R4 · fire 2 · PPE 5</span></summary></details>
+      <details class="s"><summary><span class="sh l">List &amp; library</span><span class="sum">WS-08 · Wood Room · Std v1</span></summary></details>
+    </div>
+  </div><div class="cap"><b>A machine</b>: Lock, Duplicate and Delete are the rail's; the header keeps Turn 90° and Builder, and ⋯ has Delete from the project, Save to library and "make this copy its own type". No footer. ⟲ / ⟳ turn 15° (Shift = 90°). Hazards and placement become pills. Values and List &amp; library start collapsed but show their key values.</div></div>
+
+  <!-- WALL -->
+  <div class="col"><div class="pane">
+    <div class="hd"><div class="t"><div class="ico">▭</div><div><div class="name">Wall</div><div class="sub">30 ft · part of Wood Room</div></div></div>
+      </div>
+    <div class="body">
+      <details class="s" open><summary><span class="sh i">Type</span><span class="sum">Wall · STC 35</span></summary><div class="in">
+        <div class="seg sm col2"><span class="on">Wall · 35</span><span>Sound wall · 52</span><span>False wall · 30</span><span>Curtain · 8</span><span>Guide line</span></div>
+        <div class="f"><label>STC · thick</label><div class="two"><div class="inp">35</div><div class="inp">0.5</div><span class="unit">ft</span></div></div>
+        <div class="hint">Blocks walking ⓘ</div>
+      </div></details>
+      <details class="s" open><summary><span class="sh t">Shape</span><span class="sum">30 ft · 180°</span></summary><div class="in">
+        <div class="f"><label>Length</label><div class="three"><div class="inp">30</div><span class="btn">🔓</span><span class="unit">ft</span></div></div>
+        <div class="f"><label>Direction</label><div class="three"><div class="inp">180°</div><span class="btn">🔓</span><span class="unit">ⓘ</span></div></div>
+        <div class="ck"><i></i>Fixed in place <em>(holds both corners)</em></div>
+      </div></details>
+    </div>
+  </div><div class="cap"><b>A wall</b>: the 5-line length help and the fix-in-place note move behind ⓘ. "Part of" moves into the subtitle. Duplicate and Delete are on the rail, as for every selection.</div></div>
+
+  <!-- DOOR -->
+  <div class="col"><div class="pane">
+    <div class="hd"><div class="t"><div class="ico">🚪</div><div><div class="name">Exit door</div><div class="sub">3 ft · Wood Room · slides along its wall</div></div></div>
+      </div>
+    <div class="body">
+      <details class="s" open><summary><span class="sh i">Door</span><span class="sum">Single · 3 ft</span></summary><div class="in">
+        <div class="seg sm"><span class="on">Single</span><span>Double</span><span>Sliding</span></div>
+        <div class="f"><label>Width</label><div class="three"><div class="inp">3</div><span class="btn" title="Flip hinge">⇄</span><span class="btn" title="Flip swing">⤢</span></div></div>
+      </div></details>
+      <details class="s" open><summary><span class="sh t">Leads to</span><span class="sum">Exit</span></summary><div class="in">
+        <div class="seg sm"><span>Another room</span><span class="on">Outside / exit</span></div>
+        <div class="hint">Counts toward exit width and egress ⓘ</div>
+      </div></details>
+    </div>
+  </div><div class="cap"><b>A door</b>: now in sections like everything else; the flips become icon buttons next to the width.</div></div>
+
+  <!-- MULTI -->
+  <div class="col"><div class="pane">
+    <div class="hd"><div class="t"><div class="ico">⧉</div><div><div class="name">3 selected</div><div class="sub">Workbench · X1C · Task chair</div></div></div>
+      <div class="icons"><span>⟳ 90° together</span></div></div>
+    <div class="body">
+      <details class="s" open><summary><span class="sh i">Arrange</span></summary><div class="in">
+        <div class="f"><label>Align</label><div class="pills"><span>⇤</span><span>⇹</span><span>⇥</span><span>⤒</span><span>⤓</span></div></div>
+        <div class="f"><label>Space</label><div class="pills"><span>Evenly ↔</span><span>Evenly ↕</span></div></div>
+      </div></details>
+      <details class="s" open><summary><span class="sh w">Workstation</span><span class="sum">not grouped</span></summary><div class="in">
+        <div class="inp txt" style="color:var(--mute)">Name, e.g. Sticker bench</div>
+        <span class="btn p" style="justify-content:center">Make a workstation</span>
+      </div></details>
+    </div>
+  </div><div class="cap"><b>Several</b>: the rail's Lock / Duplicate / Delete act on all of them; turn the group together; plus <b>new</b> align / space evenly (useful for rows of printers). Workstation as today.</div></div>
+
+</div>
+
+<h2 class="sec">5 · Workstations and chairs: can you tell what belongs together?</h2>
+<p class="note"><b>Today:</b> the Equipment <i>page</i> already lists a workstation as its own row (purple "Workstation" tag) that opens into each station and its items, but the editor's list doesn't: there you only see items by room, with items on a table nested under it. A chair is paired with a table by position (the nearest table edge within 1.5 ft, or one you pick), and you only see that while the chair or the table is selected (its seat zone at the table edge), plus a sentence in the chair's panel. Proposed:</p>
+<div class="row">
+  <div class="col">
+    <div class="lp" style="height:420px">
+      <div class="rail"><i class="on">↖</i><i>✋</i><hr><i>🔒</i><i>⧉</i><i>🗑</i><hr><i class="on2">＋</i><i class="bld">▱</i></div>
+      <div class="drawer">
+        <div class="dtabs"><span>To place</span><span class="on">Everything</span></div>
+        <div class="rgrp"><i style="background:#8b95a8"></i>The Hub <span>86</span></div>
+        <div class="eq ws"><i class="g w"></i>⬡ Sticker bench<em>×2</em></div>
+        <div class="eq k1 ws">Station 1<span class="n">4 items · 1 seat</span></div>
+        <div class="eq k2"><i class="g" style="background:#d8c08a"></i>Workbench (6 ft)<span class="n">anchor</span></div>
+        <div class="eq k2"><i class="g m"></i>Bambu X1-Carbon<span class="n">on bench</span></div>
+        <div class="eq k2"><i class="g" style="background:#d8c08a"></i>Shelf 48×24<span class="n">above</span></div>
+        <div class="eq k2"><i class="g" style="background:#9aa6bd;border-radius:50%"></i>Task chair<span class="n">🪑 front</span></div>
+        <div class="eq k1 ws">Station 2<span class="n">4 items · 1 seat</span></div>
+        <div class="eq"><i class="g" style="background:#d8c08a"></i>Folding table 6 ft<span class="n">🪑 2 chairs</span></div>
+        <div class="eq"><i class="g" style="background:#9aa6bd;border-radius:50%"></i>Task chair 3<span class="n" style="color:var(--warn)">loose</span></div>
+      </div>
+    </div>
+    <div class="cap"><b>The editor list matches the Equipment page</b>: workstations are their own purple rows that open into stations, then items. A table shows how many chairs are at it; a chair shows its side, or <b style="color:var(--warn)">loose</b> when it isn't at any table.</div>
+  </div>
+  <div class="col">
+    <div class="planbox"><svg viewBox="0 0 330 300" width="330" height="300" font-family="system-ui" font-size="10">
+      <defs><pattern id="gr" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#141b29"/></pattern></defs>
+      <rect width="330" height="300" fill="url(#gr)"/>
+      <rect x="22" y="26" width="168" height="128" rx="8" fill="none" stroke="#c79bff" stroke-dasharray="5 4"/>
+      <text x="30" y="40" fill="#c79bff">⬡ Sticker bench · Station 1</text>
+      <rect x="40" y="58" width="132" height="52" fill="#d8c08a22" stroke="#d8c08a"/><text x="48" y="72" fill="#d8c08a">Workbench</text>
+      <rect x="52" y="76" width="34" height="28" fill="#8696b333" stroke="#8696b3"/><text x="55" y="93" fill="#cfd8e6" font-size="8.5">X1C</text>
+      <rect x="120" y="58" width="44" height="20" fill="none" stroke="#d8c08a" stroke-dasharray="2 2"/><text x="124" y="71" fill="#d8c08a" font-size="8.5">shelf ↑</text>
+      <rect x="86" y="110" width="40" height="26" fill="#7fd1c722" stroke="#7fd1c7" stroke-dasharray="4 3"/>
+      <circle cx="106" cy="138" r="11" fill="#9aa6bd33" stroke="#5aa9ff" stroke-width="2"/>
+      <line x1="106" y1="127" x2="106" y2="110" stroke="#7fd1c7" stroke-width="1.5"/><circle cx="106" cy="110" r="2.5" fill="#7fd1c7"/>
+      <text x="122" y="150" fill="#7fd1c7">at Workbench · front</text>
+      <rect x="200" y="190" width="100" height="40" fill="#d8c08a22" stroke="#d8c08a"/><text x="208" y="204" fill="#d8c08a">Folding table</text>
+      <circle cx="230" cy="244" r="10" fill="#9aa6bd33" stroke="#9aa6bd"/><line x1="230" y1="234" x2="230" y2="230" stroke="#7fd1c7" stroke-opacity=".6"/>
+      <circle cx="270" cy="244" r="10" fill="#9aa6bd33" stroke="#9aa6bd"/><line x1="270" y1="234" x2="270" y2="230" stroke="#7fd1c7" stroke-opacity=".6"/>
+      <circle cx="60" cy="240" r="10" fill="#9aa6bd33" stroke="#f0b441"/><text x="76" y="244" fill="#f0b441">loose: blocks walking</text>
+      <text x="120" y="288" fill="#6c7892">Layers ▸ "Chair seats" shows every link</text>
+    </svg></div>
+    <div class="cap"><b>On the plan</b>: the selected chair shows a short line to the table edge it's paired with, plus its seat zone. The workstation's dashed purple outline gets its name. A new Layers tick, <b>Chair seats</b>, shows every chair's link at once and marks loose chairs in amber.</div>
+  </div>
+  <div class="col">
+    <div class="pane">
+      <div class="hd"><div class="t"><div class="ico">🪑</div><div><div class="name">Task chair</div><div class="sub">Furniture · chair · Standard v1</div></div></div>
+        <div class="chips"><span class="chip ok">✓ The Hub</span><span class="chip seat">🪑 at Workbench · front</span><span class="chip ws">⬡ Sticker bench</span></div></div>
+      <div class="body">
+        <details class="s" open><summary><span class="sh i">Seat</span><span class="sum">Workbench · front · tucks</span></summary><div class="in">
+          <div class="f"><label>Table</label><div class="inp sel txt">Nearest: Workbench (6 ft)</div></div>
+          <div class="ck"><i class="on">✓</i>Tucks under when not in use</div>
+          <span class="btn link">Select the table →</span>
+        </div></details>
+      </div>
+    </div>
+    <div class="cap" style="margin-bottom:10px"><b>A chair</b>: a chip says where it sits (or <span style="color:var(--warn)">⚠ loose</span>), and the Seat section can jump to the table.</div>
+    <div class="pane">
+      <div class="hd"><div class="t"><div class="ico">▭</div><div><div class="name">Folding table 6 ft</div><div class="sub">Furniture · table</div></div></div>
+        <div class="chips"><span class="chip ok">✓ The Hub</span><span class="chip seat">🪑 2 chairs</span></div></div>
+      <div class="body">
+        <details class="s" open><summary><span class="sh i">Chairs</span><span class="sum">2 · front</span></summary><div class="in">
+          <div class="lk">Task chair 4<span>front · tucked →</span></div>
+          <div class="lk">Task chair 5<span>front · tucked →</span></div>
+          <div class="hint">A chair pairs when it's within 1.5 ft of an edge, or pick a table in the chair's panel.</div>
+        </div></details>
+      </div>
+    </div>
+    <div class="cap"><b>A table</b> lists its chairs; click one to select it.</div>
+  </div>
+</div>
+
+<h2 class="sec">6 · Decisions (all approved; built in build 52)</h2>
+<table class="map">
+<tr><th>#</th><th>Question</th><th>My suggestion</th></tr>
+<tr><td>1</td><td>Move Equipment / Library to a left "Add" drawer, so the right panel is only the inspector?</td><td>Yes (you agreed).</td></tr>
+<tr><td>2</td><td>Rail: Select, Pan · Lock, Duplicate, Delete · ＋ Add, Build (one button with a flyout)?</td><td>As you described.</td></tr>
+<tr><td>3</td><td>Lock acts on the selection, or with nothing selected offers "Room layout" and "All equipment"?</td><td>Yes. Today it locks only the room layout.</td></tr>
+<tr><td>4</td><td>Workstations shown in the editor's list; chair links on the plan, chips and a "Chair seats" layer?</td><td>Yes.</td></tr>
+<tr><td>5</td><td>Checks (today's Rules panel) in the inspector when nothing is selected; heatmap pill at the bottom; Layers stays on top?</td><td>Yes.</td></tr>
+<tr><td>6</td><td>Align / space evenly for several items; help text behind ⓘ?</td><td>Yes.</td></tr>
+</table>
+</div>
+</body></html>

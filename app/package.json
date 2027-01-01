@@ -1,0 +1,23 @@
+{
+  "name": "space-mosa",
+  "version": "1.0.0",
+  "description": "SPACE (Spatial Planning Analyzer Configuration Engine): makerspace layout & safety",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node tools/build_asset_index.mjs --check && node tools/build_brand.mjs --check && node tests/run_library_tests.mjs && node tests/run_library_ci_tests.mjs && node tests/run_v3_unit_tests.mjs && node tests/run_mosa_tests.mjs",
+    "test:unit": "node tests/run_v3_unit_tests.mjs",
+    "test:mosa": "node tests/run_mosa_tests.mjs",
+    "validate": "node tools/mosa_validate.mjs",
+    "smoke": "node tests/smoke_v3.mjs",
+    "serve": "python serve.py",
+    "assets:index": "node tools/build_asset_index.mjs",
+    "brand": "node tools/build_brand.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

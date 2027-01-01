@@ -1,0 +1,74 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "sjobergs-elite-1500",
+  "rev": 2,
+  "updated": "2026-12-30",
+  "category": "furniture",
+  "label": "Sjöbergs Elite 1500 workbench (beech, two vises)",
+  "short": "Elite",
+  "make": "Sjöbergs",
+  "model": "Elite 1500 (33246)",
+  "elementClass": "furniture",
+  "subtype": "table",
+  "widthFt": 4.97,
+  "depthFt": 2.43,
+  "flammability": 1,
+  "specs": {
+    "widthIn": 59.6,
+    "depthIn": 29.1,
+    "heightIn": 35.4,
+    "weightLb": 220,
+    "workArea": "Top 1376 x 600 mm (54.2 x 23.6 in), 85 mm (3.3 in) thick; front edge 110 mm thick",
+    "other": "Solid European beech, oiled. Front vise and tail vise, max vise opening 145 mm (5.7 in); front vise can be moved for left- or right-handed use. Double row of dog holes; 4 steel bench dogs included. Working height 900 mm. Optional storage cabinet under the top and Clamping Platform extension."
+  },
+  "sources": [
+    "https://www.sjobergs.se/sv-se/products/sjobergs-elite-1500-33246",
+    "https://sjobergs.se/en/product/sjobergs-elite-1500-33246/"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.sjobergs.se/sv-se/products/sjobergs-elite-1500-33246"
+    }
+  ],
+  "valueNotes": "Total length 1515 mm, total width 740 mm, working height 900 mm, top 1376 x 600 x 85 mm, front edge 110 mm, vise opening 145 mm and weight 100 kg (220 lb) from Sjöbergs' product page (item 33246; the English URL redirects to the Swedish page). No power or noise (hand-tool bench). Furniture blocks walking routes; as a surface it holds benchtop machines; flammability 1 (parts & tools) as in the generic workbench, raise it to 2 if wood stock is stored on it. Work zones (operator 3 ft in front, as in the generic workbench) are PLACEHOLDER estimates; check them against your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "w": 181.0865191146881,
+        "h": 246.9135802469135,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "zoneSpec": {
+      "sides": [
+        "front"
+      ],
+      "depth": 3
+    }
+  },
+  "risk": 0,
+  "noiseDba": 0,
+  "published": {
+    "rev": 2,
+    "date": "2026-12-30",
+    "note": "Changed: Noise"
+  }
+}

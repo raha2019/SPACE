@@ -1,0 +1,93 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "hypertherm-powermax45-sync",
+  "category": "metal",
+  "label": "Hypertherm Powermax45 SYNC plasma cutter",
+  "short": "Plasma 45",
+  "make": "Hypertherm",
+  "model": "Powermax45 SYNC",
+  "elementClass": "tool",
+  "widthFt": 0.6,
+  "depthFt": 1.5,
+  "risk": 4,
+  "noiseDba": 100,
+  "usageShare": 0.1,
+  "flammability": 4,
+  "fumes": 4,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "faceshield",
+    "gloves",
+    "respirator",
+    "hearing",
+    "closedtoe",
+    "apron",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Cut only on a grounded cutting table with fume extraction; shade 5+ lens; clear all flammables; hearing protection; check for hot slag after cutting.",
+  "specs": {
+    "widthIn": 6.8,
+    "depthIn": 17.4,
+    "heightIn": 14.1,
+    "weightLb": 31,
+    "power": "200-240 V single-phase (39/32 A) or 480 V three-phase (10 A), 50/60 Hz; 6.9 kW",
+    "other": "9-45 A output; 50 % duty at 45 A. Needs clean, dry compressed air at 188 L/min (6.7 scfm) at 90 psi. Recommended cut 5/8 in, severance 1-1/8 in. Weight with 20 ft torch."
+  },
+  "sources": [
+    "https://hypertherm.com/hypertherm/powermax/powermax45-sync",
+    "https://xnet.hypertherm.com/docs/en/Powermax45_SYNC_OM/xus1722548622858.html",
+    "https://hse.gov.uk/welding/health-risks-welding.htm"
+  ],
+  "valueNotes": "SUBSTITUTED: Hypertherm says the Powermax45 XP was last made in March 2024; the Powermax45 SYNC is its replacement. Dimensions, weight, power and air from Hypertherm's SYNC page. Hypertherm puts noise in a separate data sheet I could not retrieve, so noiseDba uses UK HSE data for hand-held plasma up to 100 A (98-105 dB(A)). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 150,
+        "w": 100,
+        "h": 200
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "hotWork": true,
+  "arcFlash": true,
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

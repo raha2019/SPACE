@@ -1,0 +1,50 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "desk-monitor-32",
+  "category": "facility",
+  "label": "Computer monitor (32 in, on a desk)",
+  "short": "Monitor",
+  "elementClass": "amenity",
+  "subtype": "display",
+  "benchtop": true,
+  "widthFt": 2.4,
+  "depthFt": 0.8,
+  "flammability": 0,
+  "generic": true,
+  "description": "A 32-inch desktop monitor on its stand, for a CAD, slicer or design workstation. Put it on a desk or table.",
+  "specs": {
+    "widthIn": 28.5,
+    "depthIn": 9.5,
+    "heightIn": 20,
+    "weightLb": 15,
+    "power": "about 40 W in use",
+    "other": "Typical 32-in 16:9 screen: about 28 in wide with its bezel; the depth and height are with a typical stand."
+  },
+  "valueNotes": "PLACEHOLDER: typical size of a 32-in 16:9 monitor on its stand, not one model. Its viewing area (3 ft in front, 30 degrees each side: the person at the desk) only notes tall items in front of it; it is not scored.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 90,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "viewZone": {
+      "ft": 3,
+      "spread": 30
+    },
+    "placeholder": true
+  }
+}

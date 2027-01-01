@@ -1,0 +1,85 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "carbide-3d-shapeoko-5-pro-4x4",
+  "rev": 1,
+  "category": "cnc",
+  "label": "Carbide 3D Shapeoko 5 Pro 4x4 CNC router",
+  "short": "Shapeoko 5 Pro",
+  "make": "Carbide 3D",
+  "model": "Shapeoko 5 Pro 4x4",
+  "elementClass": "tool",
+  "widthFt": 5,
+  "depthFt": 4.9,
+  "benchtop": true,
+  "risk": 3,
+  "noiseDba": 85,
+  "usageShare": 0.3,
+  "flammability": 2,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Dust collection on before cutting; stay at the machine; clamp work securely; hearing protection while the router runs.",
+  "specs": {
+    "widthIn": 60,
+    "depthIn": 59,
+    "heightIn": 21,
+    "power": "110 V or 220 V auto-switching, 4 A (machine only); IEC C14 to NEMA 5-15P",
+    "workArea": "48.7 x 48.7 in travel; 4 in Z clearance with hybrid table",
+    "other": "Router or spindle supplied separately (65 mm mount: Carbide Compact Router, Carbide VFD spindle or Makita RT0701C). Usually sits on a user-built table; an enclosure needs extra room on all sides."
+  },
+  "sources": [
+    "https://www.matterhackers.com/store/l/carbide-3d-shapeoko-5-pro-cnc-router",
+    "https://carbide3d.com/shapeoko/shapeoko5pro-specs/"
+  ],
+  "valueNotes": "Footprint 60 x 59 x 21 in (X x Y x Z), travel and electrical from the MatterHackers listing of Carbide's spec (now sold as the Shapeoko 5.1 Pro); Carbide's own spec page lists the electrical but left the footprint blank. Weight is not published, so weightLb is omitted. noiseDba is estimated (trim-router spindle; no published figure). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 70.408,
+        "w": 100,
+        "h": 40.816
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

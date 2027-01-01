@@ -1,0 +1,135 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "omax-maxiem-1530x",
+  "rev": 1,
+  "category": "cnc",
+  "label": "OMAX MAXIEM 1530X Waterjet",
+  "short": "MAXIEM",
+  "make": "OMAX",
+  "model": "MAXIEM 1530X",
+  "elementClass": "tool",
+  "widthFt": 18.42,
+  "depthFt": 13.58,
+  "risk": 4,
+  "noiseDba": 80,
+  "usageShare": 0.25,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Never put hands in the cutting stream or the tank while the pump is on; cut submerged where possible (Water Level Control); keep the abrasive hopper covered.",
+  "specs": {
+    "widthIn": 221,
+    "depthIn": 163,
+    "heightIn": 126,
+    "weightLb": 7000,
+    "power": "380–480 VAC 3-phase, 50/60 Hz; pump 20 / 30 / 40 HP (M30: 38 A FLA at 480 V, 60 A protection); table controller 230 V 1-phase, 6 A",
+    "workArea": "10 × 5 ft 2 in X-Y travel, 12 in Z; table 12 ft 2 in × 5 ft 8 in",
+    "other": "19,990 lb operating (water-filled; about 1,560 gal derived). Footprint includes pump and controller. Water 20 psi at 3.2 gpm; drain 5 gpm; air 125–145 psi. Noise below 80 dBA at 1 m cutting submerged."
+  },
+  "sources": [
+    "https://omax.com/en/us/maxiem-waterjet/1530",
+    "https://www.omax.com/Download?fileID=HYP291316",
+    "https://www.omax.com/globalassets/omax/landing-pages/welcome/docs/401674b-omax-maxiem-globalmax-optimax-utility-requirements_0.pdf",
+    "https://www.omax.com/en/media-center/tips/preparing-your-waterjet/"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://omax.com/en/us/maxiem-waterjet/1530"
+    },
+    {
+      "label": "Spec sheet",
+      "url": "https://www.omax.com/Download?fileID=HYP291316"
+    },
+    {
+      "label": "Utility requirements (water, drain, air, power, floor)",
+      "url": "https://www.omax.com/globalassets/omax/landing-pages/welcome/docs/401674b-omax-maxiem-globalmax-optimax-utility-requirements_0.pdf"
+    },
+    {
+      "label": "Site preparation",
+      "url": "https://www.omax.com/en/media-center/tips/preparing-your-waterjet/"
+    },
+    {
+      "label": "Operator manuals (owner login)",
+      "url": "https://support.omax.com"
+    }
+  ],
+  "water": {
+    "drain": true,
+    "leak": 4
+  },
+  "valueNotes": "Size, weight, power, water and noise from OMAX's spec sheet and utility requirements (sources). The largest tank here (about 1,560 gal), so leak level 4. Work zones are ESTIMATES from the maker's published clearances where given (marked placeholder): check them against the manual and your space. Operator at the controller on the front (3 ft); 4 ft throughway behind it (OMAX site prep); 3 ft at the pump end; 3 ft at the loading end.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 61.046,
+        "w": 100,
+        "h": 22.091
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -64.728,
+        "w": 100,
+        "h": 29.455
+      },
+      {
+        "type": "shape",
+        "offsetX": -58.143,
+        "offsetY": 0,
+        "w": 16.287,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 58.143,
+        "offsetY": 0,
+        "w": 16.287,
+        "h": 100
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

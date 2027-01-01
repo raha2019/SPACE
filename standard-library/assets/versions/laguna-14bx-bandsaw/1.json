@@ -1,0 +1,85 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "laguna-14bx-bandsaw",
+  "rev": 1,
+  "category": "wood",
+  "label": "Laguna 14|BX bandsaw (220 V)",
+  "short": "14|BX",
+  "make": "Laguna Tools",
+  "model": "14|BX 2.5 HP 220 V",
+  "elementClass": "tool",
+  "widthFt": 2.5,
+  "depthFt": 2.2,
+  "risk": 3,
+  "noiseDba": 88,
+  "usageShare": 0.3,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "closedtoe",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Upper guide set just above the stock; push blocks for small parts; never back out of a curve with the blade running; foot brake to stop.",
+  "specs": {
+    "widthIn": 29.75,
+    "depthIn": 26.875,
+    "weightLb": 270,
+    "power": "2.5 HP, 220 V single-phase",
+    "workArea": "21-1/2 x 16 in cast-iron table; 12 in resaw height",
+    "other": "Base 22-11/16 x 17-9/16 in. Two 4 in dust ports. 115 in blade, 1/4-3/4 in wide. Disc foot brake. A 110 V 1.75 HP version (260 lb) has the same footprint."
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0701/2751/files/Laguna_Band_Saw_Comparison_Chart.pdf",
+    "https://www.hse.gov.uk/Noise/goodpractice/woodworking-control-risks.htm"
+  ],
+  "valueNotes": "Footprint 29-3/4 x 26-7/8 in, weight, motor and ports from Laguna's band saw comparison chart. Overall height (about 70 in) is not on that chart, so heightIn is omitted. noiseDba is estimated: no published figure; UK HSE lists 90-105 dB for industrial band resaws, and a 14 in saw is set a little below that range. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 118.182,
+        "w": 100,
+        "h": 136.364
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

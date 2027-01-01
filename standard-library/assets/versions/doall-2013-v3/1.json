@@ -1,0 +1,108 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "doall-2013-v3",
+  "rev": 1,
+  "category": "metal",
+  "label": "DoAll 2013-V3 20 in vertical contour bandsaw",
+  "short": "2013-V3",
+  "make": "DoAll",
+  "model": "2013-V3 vertical contour band saw (20 in throat)",
+  "elementClass": "tool",
+  "widthFt": 4.59,
+  "depthFt": 3.7,
+  "risk": 3,
+  "noiseDba": 85,
+  "usageShare": 0.2,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Set the band speed for the metal with the job selector; upper guide just above the work; push small parts with a holder, never your fingers; band doors closed (interlocked) before starting.",
+  "specs": {
+    "widthIn": 55.08,
+    "depthIn": 44.39,
+    "heightIn": 80,
+    "weightLb": 1250,
+    "power": "3 HP; 208, 230 or 460 V, 60 Hz, 3-phase (specify at order); FLA 10.7 A at 208/230 V, 5.3 A at 460 V; variable-frequency drive",
+    "workArea": "20 in throat; 13 in work height under the guide; 26 x 26 in table, tilts 45° / 10°, 500 lb table capacity; material pass line 39 in",
+    "other": "Band speeds 30-320 fpm (low range) and 550-5,500 fpm (high range); 154 in band, 1/8-1 in wide; 20 in wheels. Mist lubricator optional (the product page says no flood coolant; the 2018 brochure lists flood as standard). Band door interlocks, chip blower, work light. Overall 56 x 44 x 80 in on the product page; 54 x 45 x 82 in floor space in the brochure."
+  },
+  "sources": [
+    "https://www.doallsaws.com/2013-v3-vertical-contour-band-saw",
+    "https://www.doallsaws.com/mwdownloads/download/link/id/10",
+    "https://www.doallsaws.com/mwdownloads/download/link/id/8"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.doallsaws.com/2013-v3-vertical-contour-band-saw"
+    },
+    {
+      "label": "Machine footprint drawing (PDF)",
+      "url": "https://www.doallsaws.com/mwdownloads/download/link/id/10"
+    },
+    {
+      "label": "Vertical contour saws brochure (PDF)",
+      "url": "https://www.doallsaws.com/mwdownloads/download/link/id/8"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the list says only \"DoAll Vertical Bandsaw\". The 2013-V3 is DoAll's current standard 20 in vertical contour saw and the usual school and makerspace model (the older 2013-V2 is the same frame with a 2 HP motor, 44 x 55 x 80 in, 1,250 lb); check the nameplate. Width 55.08 in and depth 44.39 in (26 x 26 in table) are from DoAll's 2013-V3 machine footprint drawing; height 80 in, weight 1,250 lb, 3 HP, voltage and FLA, band speeds and band size from DoAll's product page; table size, tilt, work height, pass line and table capacity from the 2018 DoAll brochure. The page and brochure disagree on flood coolant, so no water block was added. noiseDba is estimated: no published figure; kept at the generic vertical metal bandsaw's 85 dBA. Ratings and usageShare are kept from the generic. Work zones (operator 3 ft in front, 3 ft stock zone behind, sizes in feet kept from the generic) are PLACEHOLDER estimates; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 90.541,
+        "w": 100,
+        "h": 81.081
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -90.541,
+        "w": 100,
+        "h": 81.081
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

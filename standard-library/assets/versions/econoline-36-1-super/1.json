@@ -1,0 +1,105 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "econoline-36-1-super",
+  "rev": 1,
+  "category": "metal",
+  "label": "Econoline 36-1 Super 36 x 24 in blast cabinet",
+  "short": "36-1 Super",
+  "make": "Econoline Abrasive Products",
+  "model": "36-1 Super (RA36-1; mfr. no. 101694G-A, Grainger 3Z850) siphon blast cabinet",
+  "elementClass": "tool",
+  "widthFt": 3.25,
+  "depthFt": 2.08,
+  "risk": 2,
+  "noiseDba": 90,
+  "usageShare": 0.1,
+  "flammability": 0,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "hearing",
+    "gloves"
+  ],
+  "safetyPractices": "Run the dust collector whenever blasting; never open the door or lid with the gun live; check the gloves and window for holes and wear; empty and clean the collector so the cabinet stays under suction.",
+  "specs": {
+    "widthIn": 39,
+    "depthIn": 25,
+    "heightIn": 63,
+    "power": "Compressed air: 12 CFM at 80 psi minimum (Grainger 3Z850 data); the standard foot-pedal gun is rated 25 CFM, so plan on a compressor that can supply it. 115 V for the lighting and dust collector",
+    "workArea": "Working space 36 W x 24 D x 23 H in; top opening 36 x 13 in; side opening 17 x 11 in; window 12 x 24 in",
+    "other": "Dust collector: 100 CFM airflow (Econoline 100 CFM bag-style collector 201768G-B5: 59 in tall, 15 in dia., 40 lb, 2-1/2 in x 5 ft hose; cartridge version 201768GY-C5: 28 in tall, 18 in dia.). The collector returns filtered air to the room (no outside exhaust) and stands beside the cabinet, outside this footprint. Econoline sizes collectors for 6-8 cabinet air changes per minute; 150, 400 and 600 CFM collectors are optional. Fluorescent lighting, foot pedal, tungsten carbide nozzle. Weight not published."
+  },
+  "sources": [
+    "https://www.clemtex.com/blast/equipment/cabinets/econoline/36-1-super",
+    "https://www.clemtex.com/ec-ra361",
+    "https://designlabs.lehigh.edu/abrasive-blaster",
+    "https://www.clemtex.com/category-pdf/Dust Collectors/Blasting_Cabinets_Econoline_DustCollectors.pdf",
+    "https://www.clemtex.com/category-pdf/36-1 Super/Blasting_Cabinets_Econoline_Siphon.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page (Clemtex, Econoline distributor)",
+      "url": "https://www.clemtex.com/blast/equipment/cabinets/econoline/36-1-super"
+    },
+    {
+      "label": "Econoline siphon cabinets catalog (PDF)",
+      "url": "https://www.clemtex.com/category-pdf/36-1 Super/Blasting_Cabinets_Econoline_Siphon.pdf"
+    },
+    {
+      "label": "Econoline dust collectors catalog (PDF)",
+      "url": "https://www.clemtex.com/category-pdf/Dust Collectors/Blasting_Cabinets_Econoline_DustCollectors.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the list says only \"Econoline blast cabinet\". The 36-1 Super is the 36 x 24 in floor cabinet that Econoline's catalog calls its most popular model (retailers list it as mfr. no. 101694G-A / Grainger 3Z850; no Econoline model 101669 was found). Check the nameplate. Overall 39 W x 25 D x 63 H in, working space, 25 CFM gun, 100 CFM collector and lighting are from the Clemtex (Econoline distributor) product page; openings, window and 12 CFM at 80 psi from Lehigh's Grainger 3Z850 page; collector sizes and the 6-8 air changes guideline from Econoline's dust collector catalog. Econoline's maker site and the cabinet manual were not found; the siphon catalog PDF uses an encoded font and its table could not be read reliably, so the cabinet weight is unknown. No exhaustCfm: the collector recirculates filtered air to the room. noiseDba is estimated: no published cabinet figure (Econoline's quiet 150 CFM collector is rated under 85 dB at 12 in); kept at the generic's 90 dBA for blasting. Ratings and usageShare are kept from the generic. Work zones (operator 3 ft in front and 4 ft wide, maintenance 2 ft behind, sizes in feet kept from the generic) are PLACEHOLDER estimates; leave room beside it for the dust collector.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 122.115,
+        "w": 123.077,
+        "h": 144.231
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -98.077,
+        "w": 123.077,
+        "h": 96.154
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

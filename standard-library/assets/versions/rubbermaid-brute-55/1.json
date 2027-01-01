@@ -1,0 +1,47 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "rubbermaid-brute-55",
+  "rev": 1,
+  "category": "facility",
+  "label": "Rubbermaid BRUTE trash can (55 gal, round)",
+  "short": "Trash",
+  "make": "Rubbermaid",
+  "model": "BRUTE 55 gal (FG265500GRAY)",
+  "elementClass": "amenity",
+  "subtype": "trash",
+  "widthFt": 2.21,
+  "depthFt": 2.21,
+  "safetyPractices": "No oily rags or solvent wipes in it: those go in a self-closing oily-waste can. Empty it daily, and keep it out of aisles and away from hot work.",
+  "description": "A standard 55-gallon round commercial trash can (sold without a lid).",
+  "specs": {
+    "widthIn": 26.5,
+    "depthIn": 26.5,
+    "heightIn": 33,
+    "other": "55 gal capacity; 26.5 in across at the rim, about 20.5 in at the base; plastic (resin); sold without a lid. ULINE item H-1047GR."
+  },
+  "sources": [
+    "https://www.uline.com/Product/Detail/H-1047GR/Brute-Trash-Cans-and-Accessories/Rubbermaid-Brute-Trash-Can-55-Gallon-Gray",
+    "https://www.katom.com/007-2655G.html",
+    "https://www.webstaurantstore.com/rubbermaid-fg265500wht-brute-white-55-gallon-trash-can/690FG2655WH.html"
+  ],
+  "valueNotes": "Size from sellers' listings of the FG265500 (26.4–26.5 in diameter at the rim, 33–33.2 in high); the footprint is the rim, a circle. It has no work zone.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "circle",
+        "x": 50,
+        "y": 50,
+        "radius": 50
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": []
+  }
+}

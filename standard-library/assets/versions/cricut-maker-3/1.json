@@ -1,0 +1,80 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "cricut-maker-3",
+  "rev": 1,
+  "category": "digital",
+  "label": "Cricut Maker 3 cutting machine",
+  "short": "Cricut Maker 3",
+  "make": "Cricut",
+  "model": "Maker 3",
+  "elementClass": "tool",
+  "widthFt": 1.8,
+  "depthFt": 0.6,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 60,
+  "usageShare": 0.2,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "training"
+  ],
+  "safetyPractices": "Keep fingers clear of the carriage and rollers; handle the rotary and knife blades with care.",
+  "specs": {
+    "widthIn": 21.18,
+    "depthIn": 6.99,
+    "heightIn": 5.93,
+    "weightLb": 10.68,
+    "power": "100-240 V, 50/60 Hz, 1.6 A",
+    "other": "Desktop; mats and Smart Materials feed out the front and back, so leave clear table space on both sides of the machine."
+  },
+  "sources": [
+    "https://www.ifixit.com/Device/Cricut_Maker_3"
+  ],
+  "valueNotes": "21.18 x 5.93 x 6.99 in, 10.68 lb and power input from iFixit's device page, which matches Cricut's help-center figures (Cricut's own pages blocked automated access). noiseDba is estimated (not published). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 216.667,
+        "w": 100,
+        "h": 333.333
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

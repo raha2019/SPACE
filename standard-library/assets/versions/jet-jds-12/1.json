@@ -1,0 +1,99 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "jet-jds-12",
+  "rev": 1,
+  "category": "wood",
+  "label": "JET JDS-12 12 in disc sander with built-in dust collection",
+  "short": "JDS-12",
+  "make": "JET",
+  "model": "JDS-12 (708432K JDS-12OS with open stand and canister filter; benchtop JDS-12B 708433)",
+  "elementClass": "tool",
+  "widthFt": 1.75,
+  "depthFt": 2.14,
+  "risk": 3,
+  "noiseDba": 92,
+  "usageShare": 0.3,
+  "flammability": 3,
+  "fumes": 1,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "respirator",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Sand only on the downward (left) side of the disc; keep the table within 1/16 in of the disc; support large work at table height and do not sand pieces too small to hold; wood only, no metal (fire hazard with the dust collector); empty the canister filter regularly.",
+  "specs": {
+    "widthIn": 21,
+    "depthIn": 25.625,
+    "heightIn": 21,
+    "weightLb": 100,
+    "power": "1 HP TEFC, single-phase, 60 Hz, 115/230 V, 10/5 A (factory wired for 115 V); dedicated 20 A circuit at 115 V or 10 A circuit at 230 V",
+    "workArea": "12 in disc; 16-3/8 W x 9-3/4 D in table tilting 15° up / 45° down; circle-sanding gauge up to 17-3/4 in diameter",
+    "other": "Built-in 9 in dust impeller blows into a canister filter (708434, 2 micron) on the 708432K, with a 4 in dust chute. Overall 21 W x 25-5/8 D x 21 H in for the sander head. The open stand (708438) adds height and its dimensions are not published. Disc speed is not given in the US manual."
+  },
+  "sources": [
+    "https://www.southern-tool.com/store/cms/226/35f81_708433_man_EN.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Manual JDS-12B / 708432K (with specifications), dealer copy",
+      "url": "https://www.southern-tool.com/store/cms/226/35f81_708433_man_EN.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the shop lists only \"JET Disc Sander\". JET's stand-mounted woodworking disc sander was the 12 in JDS-12, sold as the JDS-12OS (708432K) with open stand and built-in dust collection, the version common in schools. JET's 20 in disc sanders (J-4421, now sold as the Powermatic DS-20) are 400 lb industrial machines, and the 12 in J-4400 / 414602 \"disc finishing machine\" is a metalworking model, so neither was picked. The JDS-12 is no longer on jettools.com (dealer listings show the 708432K as no longer available), so the specs come from JET's JDS-12B / 708432K owner's manual (M-708433, 2014, dealer-hosted copy): overall 21 W x 25-5/8 D x 21 H in, 100 lb, motor, table, impeller, dust chute and circuit sizes. The footprint is the sander head. The open stand and canister filter add height and maybe some depth, and their sizes are not published. exhaustCfm is left out: the impeller has no published CFM, and it vents into its own filter, not outdoors. noiseDba is estimated: there is no published figure, so it is kept at the generic belt/disc sander value (92 dB(A)). Ratings, usageShare and work zones (2.5 ft wide x 3 ft operator zone in front) are kept from the generic. \"training\" is added to the PPE because the manual says the sander is for trained and experienced users only. Work zones are PLACEHOLDER estimates; check them against your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 120.094,
+        "w": 142.857,
+        "h": 140.187
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 20
+      }
+    ],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

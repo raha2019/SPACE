@@ -1,0 +1,82 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "prusa-core-one",
+  "rev": 1,
+  "category": "3d-printing",
+  "label": "Prusa CORE One+ 3D printer",
+  "short": "CORE One",
+  "make": "Prusa Research",
+  "model": "CORE One+ (Gen 2)",
+  "elementClass": "tool",
+  "widthFt": 1.4,
+  "depthFt": 1.5,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 52,
+  "usageShare": 0.6,
+  "flammability": 2,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "training"
+  ],
+  "safetyPractices": "Let the nozzle and bed cool before reaching in; keep the enclosure closed and add HEPA/carbon filtration for ABS/ASA; smoke detector over printer banks.",
+  "specs": {
+    "widthIn": 16.3,
+    "depthIn": 17.5,
+    "heightIn": 21.8,
+    "weightLb": 49.6,
+    "power": "240 W PSU with Power Panic; about 90 W printing PLA, 110 W printing ABS",
+    "workArea": "250 x 220 x 270 mm",
+    "other": "Enclosed CoreXY; max chamber temperature 55 C. HEPA filter optional; Advanced Filtration System available for ASA and similar materials. Dimensions are without the spool."
+  },
+  "sources": [
+    "https://www.prusa3d.com/product/prusa-core-one/"
+  ],
+  "valueNotes": "Chosen over the MK4S because it is Prusa's current enclosed printer. Prusa's product page now covers the CORE One+ (Gen 2); dimensions 415 x 444 x 555 mm, 22.5 kg and power are from that page and match the original CORE One. Prusa publishes no noise figure; 52 dBA is estimated from owner phone-app readings of about 47-61 dB on the Prusa forum (not calibrated). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 116.667,
+        "w": 100,
+        "h": 133.333
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

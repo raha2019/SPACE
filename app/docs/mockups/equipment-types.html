@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Equipment types and their rules</title>
+<style>
+:root{--bg:#0e1116;--panel:#1a2030;--line:#2e394f;--text:#e6ecf5;--dim:#9aa6bd;--mute:#6c7892;--accent:#5aa9ff;--good:#34c98a;--warn:#f0b441;--bad:#ef5d6f;--sunk:#151b2a;--purple:#c79bff;--teal:#3fc9c2;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--sans)}
+.wrap{padding:22px 28px 40px;max-width:1560px}
+h1{font-size:20px;margin:0 0 6px}
+h2{font-size:15px;margin:28px 0 6px}
+.lede{color:var(--dim);max-width:1050px;margin:0 0 10px}
+.lede b,.note b{color:var(--text)}
+.note{color:var(--dim);max-width:1050px;margin:0 0 10px}
+/* legend */
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.r{font-size:11px;padding:1px 7px;border-radius:5px;border:1px solid;white-space:nowrap;display:inline-block;margin:1px 0}
+.r.walk{color:#cfd8e6;border-color:#4a5874;background:#1e2639}
+.r.noise{color:#ffb86b;border-color:#6a4a24;background:#2a2014}
+.r.fire{color:var(--bad);border-color:#5a2d38;background:#2a1a22}
+.r.fume{color:#d7c86a;border-color:#5f5724;background:#262414}
+.r.cover{color:var(--accent);border-color:#2d4f78;background:#152238}
+.r.zone{color:var(--good);border-color:#2b5c4a;background:#132a22}
+.r.ada{color:var(--teal);border-color:#245c59;background:#122826}
+.r.water{color:#6cb8ff;border-color:#2b4c6e;background:#13213a}
+.r.list{color:var(--purple);border-color:#4d3a72;background:#20182f}
+/* shared root */
+.root{border:1px solid #3b4866;background:linear-gradient(180deg,#1f2840,#1a2030);border-radius:12px;padding:12px 14px;max-width:1500px}
+.root h3{margin:0 0 6px;font-size:14px}
+.root .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:6px 26px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px;font-size:12px;align-items:baseline}
+.kv b{color:var(--text);font-weight:600}
+.kv span{color:var(--dim)}
+.scope{display:inline-block;font:600 10px var(--mono);padding:0 5px;border-radius:4px;margin-left:4px;vertical-align:1px}
+.scope.c{background:#132a22;color:var(--good)}.scope.t{background:#152238;color:var(--accent)}.scope.w{background:#20182f;color:var(--purple)}
+.stem{width:2px;height:18px;background:#3b4866;margin:0 auto}
+/* families */
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;max-width:1500px}
+.f{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px}
+.f>h3{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}
+.f>h3 .cls{font:500 11px var(--mono);color:var(--mute)}
+.f>.rules{font-size:12px;color:var(--dim);border-bottom:1px dashed var(--line);padding-bottom:8px}
+.f>.rules b{color:var(--text)}
+.sub{border:1px solid var(--line);border-radius:9px;background:var(--sunk);padding:7px 9px}
+.sub h4{margin:0 0 3px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px}
+.sub h4 small{color:var(--mute);font-weight:400;font-size:11px;text-align:right}
+.sub p{margin:0 0 4px;color:var(--dim);font-size:11.5px}
+.sub.odd{border-color:#6a5524}
+.sub .ex{font-size:11px;color:var(--mute)}
+.fam .f.m h3{color:#ffb86b}.fam .f.a h3{color:var(--accent)}.fam .f.n h3{color:var(--teal)}.fam .f.b h3{color:#d9a441}.fam .f.u h3{color:var(--good)}.fam .f.s h3{color:#cfd8e6}
+.done{color:var(--good);font-weight:700}
+.ws{margin-top:12px;max-width:1500px;border:1px dashed #4d3a72;border-radius:12px;padding:10px 14px;background:#191628;color:var(--dim);font-size:12px}
+.ws b{color:var(--purple)}
+/* matrix */
+table.mx{border-collapse:collapse;font-size:12px;margin-top:6px;display:block;overflow-x:auto;max-width:100%}
+table.mx th,table.mx td{border:1px solid var(--line);padding:4px 7px;text-align:center}
+table.mx th{background:#151b28;color:var(--dim);font-weight:600;font-size:11px;vertical-align:bottom}
+table.mx td:first-child,table.mx th:first-child{text-align:left;white-space:nowrap}
+table.mx tr.g td{background:#121826;color:var(--mute);font-weight:600;text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.y{color:var(--good);font-weight:700}.o{color:var(--warn)}.n{color:#3a465e}
+/* odd list */
+.odd-list{max-width:1100px;margin:0;padding-left:20px;color:var(--dim)}
+.odd-list li{margin:5px 0}
+.odd-list b{color:var(--text)}
+code{font-family:var(--mono);font-size:11.5px;color:#cfd8e6}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Equipment types and the rules each one follows</h1>
+<p class="lede">Every item in a project, whether a machine, a fire extinguisher, a sign-in kiosk or a table, is one of <b>five families</b>: machines, safety, amenities, building services and furniture (plus the walls, doors and rooms you draw). The family comes from the item's <code>elementClass</code> and its <b>subtype</b> or a flag (<code>safety_rules.js</code> › <code>family</code>). All items share one base, shown at the top. Each family then adds its own rules, and every simulation and check reads them from the same place. As of v3 build 51. Coloured tags show which simulation or check reads each rule.</p>
+<div class="legend"><span class="r walk">walking · egress</span><span class="r zone">work zones</span><span class="r noise">noise</span><span class="r fire">fire</span><span class="r fume">fumes</span><span class="r cover">safety reach</span><span class="r ada">ADA / access</span><span class="r water">water</span><span class="r list">list · library</span></div>
+
+<h2>Shared by every item</h2>
+<div class="root">
+  <div class="cols">
+    <div class="kv"><b>Size &amp; footprint shape</b><span>Width × depth, plus the drawn outline. Blocks walking unless the item is walkable. <span class="scope c">this copy</span> Resizing a copy makes it its own type.</span></div>
+    <div class="kv"><b>Position &amp; turn</b><span>Where it stands and its rotation; any angle. <span class="scope c">this copy</span></span></div>
+    <div class="kv"><b>Lock in place</b><span>Can't be dragged. <span class="scope c">this copy</span></span></div>
+    <div class="kv"><b>Tag &amp; list room</b><span>Its row on the equipment list, and a warning if it stands in another room. <span class="scope c">this copy</span> <span class="r list">list</span></span></div>
+    <div class="kv"><b>Source &amp; version</b><span>Standard, My library, another library, or custom, with its library version and updates. <span class="scope t">type</span> <span class="r list">library</span></span></div>
+    <div class="kv"><b>Activity zone</b><span>Optional safety cell (VR space, robot cell, class area): nothing may stand in it, and walking routes go round it while it's in use. <span class="scope t">type</span> <span class="r walk">walking</span> <span class="r zone">zones</span></span></div>
+    <div class="kv"><b>Walkable</b><span>Optional flag: the footprint is floor, not an obstacle, and things may stand on it. Not offered for machines or building services. <span class="scope t">type</span> <span class="r walk">walking</span></span></div>
+    <div class="kv"><b>Fire classes</b><span>Which fires it can start: A ordinary combustibles · B flammable liquids · C electrical · D metals · K cooking oil. Each needs an extinguisher rated for it within its NFPA 10 walk (A 75 · B 50 · D 75 · K 30 ft; C on the A/B pattern). Set on machines and building services; furniture by what's stored on it. <span class="scope t">type</span> <span class="r fire">fire</span></span></div>
+    <div class="kv"><b>Workstation</b><span>Optional: it can be grouped with others into a station. <span class="scope w">station copies</span></span></div>
+  </div>
+</div>
+<div class="stem"></div>
+
+<div class="fam">
+  <!-- MACHINES -->
+  <div class="f m">
+    <h3>Machines <span class="cls">"tool" · 115 in the library</span></h3>
+    <div class="rules">Everything a machine does in the sims: <b>work zones</b> (operator, maintenance, kickback, material), <b>In active use</b>, noise (dBA + share of hours), <b>fire classes</b>, fumes, chemical, risk and PPE. Also: 3 ft spacing between machines, each reachable on a 36-in route, and hearing zones at 85 dBA and up.<br>
+      <span class="r zone">zones</span> <span class="r noise">noise</span> <span class="r fire">fire</span> <span class="r fume">fumes</span> <span class="r ada">route</span></div>
+    <div class="sub"><h4>Floor machine <small>75 · table saw, mill, waterjet</small></h4><p>Stands on the floor. The default.</p></div>
+    <div class="sub"><h4>Benchtop machine <small>40 · <code>benchtop</code> flag</small></h4><p>Sits on a table, shelf or cart without counting as an overlap, and moves with it. Its noise, fire and fumes still count. Unplaced, it warns "not on a table yet".</p><span class="ex">Bambu printers, Form 4, solder station, vinyl cutter</span></div>
+    <div class="sub"><h4>Hot work <small><code>hotWork</code> flag · 10</small></h4><p>Welders, plasma cutters, grinders: combustible storage within <b>35 ft</b> is flagged (unless a welding curtain or wall shields it).</p><span class="r fire">fire</span></div>
+    <div class="sub"><h4>Arc flash <small><code>arcFlash</code> flag · 7</small></h4><p>Arc welders and plasma cutters in use: the light must be screened from people and sensitive items within <b>20 ft</b>.</p><span class="r zone">arc</span></div>
+    <div class="sub"><h4>Wet machine <small><code>water</code></small></h4><p>Needs a floor drain, and/or has a leak level 0–4 with a spill reach of 3 + 3 × level ft.</p><span class="ex">waterjets, coolant mills and saws</span> <span class="r water">water</span></div>
+    <div class="sub"><h4>Machine with its own exhaust <small><code>specs.exhaustCfm</code></small></h4><p>Counts as captured in the fume check without a hood beside it.</p><span class="ex">lasers ducted outside</span> <span class="r fume">fumes</span></div>
+  </div>
+
+  <!-- SAFETY -->
+  <div class="f a">
+    <h3>Safety <span class="cls">"amenity" + safety subtype · 22</span></h3>
+    <div class="rules">No work zones, no noise. Each one covers hazards within its <b>reach</b>.<br><span class="r cover">reach</span></div>
+    <div class="sub"><h4>Fire extinguisher <small>fire_extinguisher · <code>extClasses</code></small></h4><p><b>Rated for</b> the classes on its label: ABC, BC, CO₂, clean agent, water, foam, water mist, wet chemical (K), Class D. Every item's fire classes need a rated unit within the class distance. Sand is a Class D stopgap.</p><span class="r fire">fire</span> <span class="r cover">reach</span></div>
+    <div class="sub"><h4>Eyewash · shower <small>eyewash · shower</small></h4><p>Chemical and high-fume stations within 55 ft / 10 s of travel (ANSI Z358.1).</p><span class="r cover">reach</span></div>
+    <div class="sub"><h4>Ventilation <small>fume_hood · fume_extractor</small></h4><p>Captures fumes close to its inlet (DallaValle), and only while <b>Running</b> (a per-copy switch).</p><span class="ex">fume hood, extractor arm, Trotec Atmos, BOFA, Hakko FA-430 (benchtop)</span> <span class="r fume">fumes</span></div>
+    <div class="sub"><h4>Flammables cabinet <small>flammables_cabinet</small></h4><p>Approved storage for IPA and solvents. Code checks ask for one when a machine uses Class B liquids; its contents need a B-rated extinguisher within 50 ft.</p><span class="r fire">fire</span></div>
+    <div class="sub"><h4>First aid · AED · spill kit <small>first_aid · aed · spill_kit</small></h4><p>Placed and listed; no check of their own yet.</p></div>
+  </div>
+
+  <!-- AMENITIES -->
+  <div class="f n">
+    <h3>Amenities <span class="cls">"amenity" + amenity subtype · 4</span></h3>
+    <div class="rules">For the people using the space: how they get to it or see it.<br><span class="r ada">access</span></div>
+    <div class="sub"><h4>Sign-in kiosk <small>kiosk · approachZone</small></h4><p>Needs a clear 30 × 48 in space in front, on a 36-in route from an exit. Fails the layout if that is blocked.</p><span class="r ada">ADA</span></div>
+    <div class="sub"><h4>TV / display <small>display · viewZone</small></h4><p>Should be seen: a viewing cone (15 ft, ±35°), and tall items in front of it are noted.</p><span class="r ada">view</span></div>
+    <div class="sub"><h4>Sink · trash <small>sink · trash</small></h4><p>Hand washing and waste. A sink no longer counts as fume capture.</p><span class="r water">water</span></div>
+  </div>
+
+  <!-- BUILDING SERVICES -->
+  <div class="f b">
+    <h3>Building services <span class="cls">fixed in place · 2</span></h3>
+    <div class="rules">Plumbed or piped in: the optimizer leaves them where they are. They still count for noise and fire.<br><span class="r noise">noise</span> <span class="r fire">fire</span></div>
+    <div class="sub"><h4>Air compressor <small>"tool" + <code>building</code></small></h4><p>Loud, electrical (Class C). No work zones or In active use.</p><span class="r noise">noise</span></div>
+    <div class="sub"><h4>Floor drain <small>floor_drain · walkable</small></h4><p>Walkable. Wet machines need one near them.</p><span class="r water">water</span> <span class="r walk">walkable</span></div>
+  </div>
+
+  <!-- FURNITURE -->
+  <div class="f u">
+    <h3>Furniture <span class="cls">"furniture" + subtype · 18</span></h3>
+    <div class="rules">Holds things or seats people. No noise or work zones. Instead, a <b>usable zone</b> (the sides people work from) and <b>what's stored on it</b> (0–3), which adds to fire and the hot-work check.<br><span class="r walk">walking</span> <span class="r fire">storage</span></div>
+    <div class="sub"><h4>Table · cart <small>table · cart</small></h4><p>A surface: benchtop machines sit on it. Usable zone front and back by default. In use, its chairs pull out.</p><span class="r fire">storage</span></div>
+    <div class="sub"><h4>Shelf <small>shelf · level</small></h4><p>A surface. Level <b>Above</b> (wall or over a bench): takes no floor, doesn't narrow aisles, may overlap what's under it, and still counts for fire.</p></div>
+    <div class="sub"><h4>Cabinet <small>cabinet · level</small></h4><p>Closed storage, not a surface. Level <b>Under</b> a table: sits inside the table's footprint, and no chair tucks on that side.</p><span class="r fire">storage</span></div>
+    <div class="sub"><h4>Chair <small>chair</small></h4><p>A seat: paired with the nearest table edge (1.5 ft). Not in use, it tucks and takes no floor; in use, a seat zone 1–2 ft deep. Loose, it blocks walking where drawn.</p><span class="r walk">walking</span></div>
+    <div class="sub"><h4>Mat <small>mat · walkable</small></h4><p>Always walkable: never blocks aisles, ADA routes or egress, and machines can stand on it.</p><span class="ex">anti-fatigue mat, VR play mat</span> <span class="r walk">walkable</span></div>
+  </div>
+
+  <!-- STRUCTURE -->
+  <div class="f s">
+    <h3>Building <span class="cls">"structural" · drawn, not from the library</span></h3>
+    <div class="rules">Drawn with the wall, room, door and window tools. These define where people can walk and how far sound travels.<br><span class="r walk">egress</span> <span class="r noise">STC</span></div>
+    <div class="sub"><h4>Wall types</h4><p><b>Wall</b> STC 35 · <b>Sound wall</b> STC 52 · <b>False wall</b> STC 30: all block walking. <b>Welding curtain</b> STC 8: blocks walking and shields hot work. <b>Construction line</b>: a guide only; people and sound pass through.</p><span class="r walk">blocks</span> <span class="r noise">STC</span> <span class="r fire">shield</span></div>
+    <div class="sub"><h4>Door</h4><p>Single / double / sliding, with hinge and swing. <b>Leads to</b> another room, or is an <b>exit</b>, which counts toward exit width and the egress distance.</p><span class="r walk">egress</span></div>
+    <div class="sub"><h4>Window</h4><p>Glazing type with its STC. People can't walk through.</p><span class="r noise">STC</span></div>
+    <div class="sub"><h4>Room</h4><p>Name, use (sets the occupant load: shop 50 ft², classroom 20 ft²), max occupancy, linked list room, Place automatically.</p><span class="r walk">occupancy</span> <span class="r list">list room</span></div>
+    <div class="sub"><h4>Floor area</h4><p>A drawn floor region (<code>subtype "floor"</code>). Its label moves it.</p></div>
+  </div>
+</div>
+<div class="ws"><b>Workstations sit above all of them.</b> A workstation groups items from any family: a table (the anchor), benchtop machines on it, a shelf above, a chair. Each item keeps its own rules. The station adds one thing: moving, resizing, adding or removing an item does the same in every copy, unless a copy is made "Only this one".</div>
+
+<h2>Which rules each type uses (and so which panel sections it needs)</h2>
+<p class="note">✓ = always · ○ = optional (a flag or setting) · blank = never. The side panel follows it: a section shows only where its column has a mark.</p>
+<table class="mx">
+<tr><th>Type</th><th>Work<br>zones</th><th>In active<br>use</th><th>Noise ·<br>fire · fumes</th><th>PPE ·<br>risk</th><th>Sits on a<br>surface</th><th>Holds<br>items</th><th>Stored<br>on it</th><th>Seat /<br>tuck</th><th>Level</th><th>Reach<br>ring</th><th>Captures<br>fumes</th><th>View /<br>approach</th><th>Water</th><th>Walkable</th><th>Activity<br>zone</th></tr>
+<tr class="g"><td colspan="16">Machines</td></tr>
+<tr><td>Floor machine</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="o">○ own exhaust</td><td></td><td class="o">○</td><td></td><td class="o">○</td></tr>
+<tr><td>Benchtop machine</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td></td><td></td><td></td><td></td><td></td><td class="o">○</td><td></td><td class="o">○</td><td></td><td class="o">○</td></tr>
+<tr class="g"><td colspan="16">Safety</td></tr>
+<tr><td>Extinguisher (rated classes)</td><td></td><td></td><td class="o">fire classes</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">✓</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Eyewash · shower · first aid…</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">✓</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Ventilation (hood, extractor)</td><td></td><td class="y">✓ running</td><td></td><td></td><td class="o">○</td><td></td><td></td><td></td><td></td><td class="y">✓</td><td class="y">✓</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Flammables cabinet</td><td></td><td></td><td class="y">✓ B</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="g"><td colspan="16">Amenities</td></tr>
+<tr><td>Sink · trash</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="o">○</td><td></td><td></td></tr>
+<tr><td>TV / display</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">✓ view</td><td></td><td></td><td></td></tr>
+<tr><td>Sign-in kiosk</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">✓ approach</td><td></td><td></td><td></td></tr>
+<tr class="g"><td colspan="16">Building services</td></tr>
+<tr><td>Air compressor</td><td></td><td></td><td class="y">✓</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Floor drain</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">✓</td><td class="y">✓</td><td></td></tr>
+<tr class="g"><td colspan="16">Furniture</td></tr>
+<tr><td>Table · cart</td><td class="o">usable zone</td><td class="o">○ seats</td><td></td><td></td><td></td><td class="y">✓</td><td class="y">✓</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="o">○</td></tr>
+<tr><td>Shelf</td><td class="o">usable zone</td><td></td><td></td><td></td><td></td><td class="y">✓</td><td class="y">✓</td><td></td><td class="y">✓ above</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Cabinet</td><td class="o">usable zone</td><td></td><td></td><td></td><td></td><td></td><td class="y">✓</td><td></td><td class="y">✓ under</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Chair</td><td></td><td class="o">via table</td><td></td><td></td><td></td><td></td><td></td><td class="y">✓</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Mat</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">✓ always</td><td class="o">○ VR</td></tr>
+</table>
+
+<h2>Refinements (decided 2026-12-28, built in build 51)</h2>
+<ol class="odd-list">
+  <li><span class="done">Done</span> <b>Sections by type.</b> The panel shows a section only where the matrix has a mark; rare options sit under "More options".</li>
+  <li><span class="done">Done</span> <b>Walkable</b> is no longer offered for machines or building services (no library machine used it).</li>
+  <li><span class="done">Done</span> <b>Flammables cabinet → safety; air compressor → building service</b> (fixed in place, still loud and electrical). Floor drain moved to Building services, sink to Amenities.</li>
+  <li><span class="done">Done</span> <b>Explicit flags:</b> <code>hotWork</code> and <code>arcFlash</code> on machines (set on every library machine); ventilation by subtype. Older items without the flags still fall back to their name.</li>
+  <li><span class="done">Done</span> <b>Ventilation Running switch</b> per copy: off, it captures nothing.</li>
+  <li><span class="done">Done</span> <b>"Holds items" retired:</b> only furniture holds items; an old item with the flag becomes a table when the project opens.</li>
+  <li><span class="done">Done</span> <b>One rule set:</b> <code>safety_rules.js</code> feeds Code checks, the Rules panel, the fire and fume heatmaps and work zones. Fire extinguishers are matched by class (A B C D K) with the NFPA 10 distances; every machine carries its fire classes.</li>
+</ol>
+</div></body></html>

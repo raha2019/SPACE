@@ -1,0 +1,93 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "siser-romeo",
+  "category": "digital",
+  "label": "Siser Romeo 24 in vinyl cutter",
+  "short": "Romeo",
+  "make": "Siser",
+  "model": "Romeo 24\" High-Definition Cutter",
+  "elementClass": "tool",
+  "widthFt": 3.02,
+  "depthFt": 0.65,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 78,
+  "usageShare": 0.2,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [],
+  "safetyPractices": "Keep fingers away from the cutting head and pinch rollers while it runs; change blades with the holder removed; keep the media path clear in front of and behind the cutter.",
+  "specs": {
+    "widthIn": 36.25,
+    "depthIn": 7.75,
+    "heightIn": 7.5,
+    "weightLb": 21,
+    "power": "AC adapter 100-240 V, 1.5 A in; 24 V DC, 2.7 A out; about 100 W",
+    "workArea": "Max material width 25 in; cutting width 62.5 cm (24.6 in) x 457 cm without mat, 30.5 x 60 cm (12 x 24 in) with the mat; 5+ yd with roll holder; material up to 1 mm thick",
+    "other": "800 gf max force; 24 in/s cutting, 27 in/s travel; precision 0.01 mm. WiFi or USB. Operating temperature 5-35 C. Siser asks for a stable table about 70 cm high; media and mat feed through front to back, so keep room on both sides. Optional Universal Cutter Stand."
+  },
+  "sources": [
+    "https://siserstore.com/pages/romeo",
+    "https://siserstore.com/pages/juliet",
+    "https://cdn.shopify.com/s/files/1/0554/7920/5934/files/ROMEO.pdf",
+    "https://www.brildor.com/en/siser-romeo-cutting-plotter"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://siserstore.com/pages/romeo"
+    },
+    {
+      "label": "Operation manual",
+      "url": "https://cdn.shopify.com/s/files/1/0554/7920/5934/files/ROMEO.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the studio lists only 'Siser Vinyl Cutter' (qty 2). Siser makes two current-design cutters, Juliet (12 in) and Romeo (24 in); Siser's store now marks Juliet as discontinued, and Romeo is the 24 in class that matches the generic vinyl cutter and roll-vinyl sign and sticker work. If the studio's units are Juliets: 24.25 x 7.75 x 7.5 in, 15.5 lb, 13 in max material. Romeo size 36.25 x 7.75 x 7.5 in (W x D x H; W is the side the operator faces), 21 lb, power, speed, max material width and thickness from Siser's Romeo page. Cutting widths, force and noise from Brildor (Siser distributor) spec table; table height from Siser's Romeo manual. noiseDba is the published ceiling (78 dB or less while cutting, 48 dB standby; Siser's Juliet tech sheet gives the same figures); Siser markets it as quiet, so measure yours. Ratings and usageShare are copied from the generic vinyl cutter. Work zones (operator 2 ft in front, generic 4 ft width kept) are PLACEHOLDER estimates; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 203.846,
+        "w": 132.45,
+        "h": 307.692
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

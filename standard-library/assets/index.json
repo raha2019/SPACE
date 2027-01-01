@@ -1,0 +1,1408 @@
+{
+  "kind": "space-asset-index",
+  "version": 1,
+  "name": "SPACE standard library",
+  "description": "Makerspace tools, safety items and amenities with their values filled in. Branded items use the maker's published specs (see each file's sources); generic items use typical values for that kind of machine. One file per asset: add, edit or delete files, then run npm run assets:index.",
+  "maintainer": {
+    "github": "raha2019"
+  },
+  "repository": {
+    "github": "raha2019/SPACE",
+    "branch": "main",
+    "path": "standard-library/assets"
+  },
+  "license": "CC-BY-4.0",
+  "categories": [
+    {
+      "id": "laser",
+      "label": "Laser cutters & engravers"
+    },
+    {
+      "id": "3d-printing",
+      "label": "3D printers & post-processing"
+    },
+    {
+      "id": "cnc",
+      "label": "CNC routers, mills & lathes"
+    },
+    {
+      "id": "wood",
+      "label": "Woodworking"
+    },
+    {
+      "id": "metal",
+      "label": "Metalworking & welding"
+    },
+    {
+      "id": "textile",
+      "label": "Sewing, embroidery & textiles"
+    },
+    {
+      "id": "electronics",
+      "label": "Electronics"
+    },
+    {
+      "id": "digital",
+      "label": "Vinyl, vacuum forming & craft"
+    },
+    {
+      "id": "furniture",
+      "label": "Tables, shelving & seating"
+    },
+    {
+      "id": "bench",
+      "label": "Repair stands"
+    },
+    {
+      "id": "safety",
+      "label": "Safety equipment: extinguishers, eyewash, ventilation"
+    },
+    {
+      "id": "facility",
+      "label": "Amenities: sign-in, displays & sinks"
+    },
+    {
+      "id": "building",
+      "label": "Building services: shop air & drains"
+    },
+    {
+      "id": "workstations",
+      "label": "Workstations"
+    }
+  ],
+  "files": [
+    "laser/laser-cutter-co2.json",
+    "laser/epilog-fusion-pro-36.json",
+    "laser/glowforge-pro.json",
+    "laser/trotec-speedy-400-flexx.json",
+    "laser/trotec-speedy-400.json",
+    "laser/trotec-speedy-50.json",
+    "laser/uls-vls4-75.json",
+    "laser/xtool-p2-55w.json",
+    "3d-printing/printer-fdm.json",
+    "3d-printing/printer-resin.json",
+    "3d-printing/bambu-lab-h2d.json",
+    "3d-printing/bambu-lab-h2d-pro.json",
+    "3d-printing/bambu-lab-p2s.json",
+    "3d-printing/bambu-lab-x1-carbon.json",
+    "3d-printing/bambu-lab-x1e.json",
+    "3d-printing/eos-formiga-p110.json",
+    "3d-printing/formlabs-form-3.json",
+    "3d-printing/formlabs-form-4.json",
+    "3d-printing/formlabs-form-4l.json",
+    "3d-printing/formlabs-form-cure.json",
+    "3d-printing/formlabs-form-wash.json",
+    "3d-printing/formlabs-fuse-1-plus-30w.json",
+    "3d-printing/formlabs-fuse-sift.json",
+    "3d-printing/markforged-mark-two.json",
+    "3d-printing/prusa-core-one.json",
+    "3d-printing/ultimaker-s5.json",
+    "cnc/desktop-cnc-mill.json",
+    "cnc/waterjet.json",
+    "cnc/cnc-router-wood.json",
+    "cnc/camaster-cobra-elite-408.json",
+    "cnc/carbide-3d-shapeoko-5-pro-4x4.json",
+    "cnc/emco-emcomill-e350.json",
+    "cnc/makera-carvera.json",
+    "cnc/omax-globalmax-1530.json",
+    "cnc/omax-maxiem-1515.json",
+    "cnc/omax-maxiem-1530x.json",
+    "cnc/roland-mdx-50.json",
+    "cnc/roland-srm-20.json",
+    "cnc/shopbot-prs5-alpha-96-48.json",
+    "cnc/tormach-1100mx.json",
+    "cnc/tormach-pcnc-1100.json",
+    "cnc/trak-k3kmx.json",
+    "wood/bandsaw.json",
+    "wood/belt-disc-sander.json",
+    "wood/drill-press.json",
+    "wood/drum-sander.json",
+    "wood/dust-collector.json",
+    "wood/jointer.json",
+    "wood/midi-wood-lathe.json",
+    "wood/miter-saw.json",
+    "wood/router-table.json",
+    "wood/scroll-saw.json",
+    "wood/table-saw.json",
+    "wood/planer.json",
+    "wood/wood-lathe.json",
+    "wood/dewalt-dws780-on-dwx726.json",
+    "wood/grizzly-g0701.json",
+    "wood/jet-dc-1100vx-5m.json",
+    "wood/jet-jdp-17-drill-press.json",
+    "wood/jet-jds-12.json",
+    "wood/jet-jsg-96.json",
+    "wood/laguna-14bx-bandsaw.json",
+    "wood/powermatic-209bhh.json",
+    "wood/powermatic-3520c.json",
+    "wood/powermatic-60hh.json",
+    "wood/powermatic-pm2244.json",
+    "wood/powermatic-pm2800b.json",
+    "wood/sawstop-pcs-3hp-52.json",
+    "metal/blast-cabinet.json",
+    "metal/bench-grinder.json",
+    "metal/sheet-metal-brake.json",
+    "metal/cold-saw.json",
+    "metal/grinding-station.json",
+    "metal/horizontal-bandsaw.json",
+    "metal/hydraulic-shop-press.json",
+    "metal/metal-lathe.json",
+    "metal/mig-welder.json",
+    "metal/plasma-cutter.json",
+    "metal/portable-bandsaw.json",
+    "metal/tig-welder.json",
+    "metal/metal-vertical-bandsaw.json",
+    "metal/vertical-mill.json",
+    "metal/baileigh-dp-1000vs.json",
+    "metal/doall-2013-v3.json",
+    "metal/doall-c-916.json",
+    "metal/econoline-36-1-super.json",
+    "metal/grizzly-t34347.json",
+    "metal/harrison-m300.json",
+    "metal/hypertherm-powermax45-sync.json",
+    "metal/jet-bpb-1650.json",
+    "metal/jet-jbg-8a.json",
+    "metal/lincoln-square-wave-tig-200.json",
+    "metal/bridgeport-series-i.json",
+    "metal/miller-dynasty-200-dx.json",
+    "metal/miller-millermatic-211.json",
+    "metal/milwaukee-2729-20.json",
+    "textile/ironing-board.json",
+    "textile/sewing-machine.json",
+    "textile/brother-cs7000x.json",
+    "textile/brother-pe900.json",
+    "textile/brother-pr1055x.json",
+    "textile/juki-mo-654de.json",
+    "electronics/reflow-oven.json",
+    "electronics/soldering-station.json",
+    "electronics/hakko-fx-888dx.json",
+    "electronics/weller-we1010na.json",
+    "digital/button-press.json",
+    "digital/heat-press.json",
+    "digital/vinyl-cutter.json",
+    "digital/cricut-maker-3.json",
+    "digital/formech-450dt.json",
+    "digital/hotronix-auto-open-clam-16x16.json",
+    "digital/roland-gs2-24.json",
+    "digital/siser-romeo.json",
+    "furniture/printer-farm-rack.json",
+    "furniture/anti-fatigue-mat-3x5.json",
+    "furniture/assembly-table.json",
+    "furniture/cabinet-table-6x1-5.json",
+    "furniture/cabinet-table-7x2.json",
+    "furniture/cleaning-cart.json",
+    "furniture/electronics-bench.json",
+    "furniture/folding-table-6ft.json",
+    "furniture/interlocking-floor-mat-6x6.json",
+    "furniture/lumber-rack.json",
+    "furniture/shop-stool.json",
+    "furniture/storage-cabinet.json",
+    "furniture/shelving-unit-48x24.json",
+    "furniture/shelving-unit-72x24.json",
+    "furniture/task-chair.json",
+    "furniture/rolling-cart.json",
+    "furniture/vr-play-mat.json",
+    "furniture/workbench-5x3.json",
+    "furniture/workbench.json",
+    "furniture/husky-mobile-workbench-46x18.json",
+    "furniture/sjobergs-elite-1500.json",
+    "bench/bike-repair-stand.json",
+    "safety/aed.json",
+    "safety/spill-kit.json",
+    "safety/safety-shower.json",
+    "safety/eyewash.json",
+    "safety/extinguisher-abc.json",
+    "safety/extinguisher-bc.json",
+    "safety/extinguisher-class-d.json",
+    "safety/extinguisher-clean-agent.json",
+    "safety/extinguisher-co2.json",
+    "safety/extinguisher-foam.json",
+    "safety/extinguisher-water-mist.json",
+    "safety/extinguisher-water.json",
+    "safety/extinguisher-wet-chemical.json",
+    "safety/first-aid.json",
+    "safety/flammables-cabinet.json",
+    "safety/fume-extractor-arm.json",
+    "safety/fume-hood.json",
+    "safety/laser-fume-extractor.json",
+    "safety/sand-bucket.json",
+    "safety/bofa-ad-oracle-iq.json",
+    "safety/hakko-fa-430.json",
+    "safety/trotec-atmos-pure-600.json",
+    "facility/desk-monitor-32.json",
+    "facility/sink.json",
+    "facility/sign-in-kiosk.json",
+    "facility/sign-in-tablet-wall.json",
+    "facility/wall-tv-65.json",
+    "facility/rubbermaid-brute-55.json",
+    "building/air-compressor.json",
+    "building/floor-drain.json"
+  ],
+  "versions": {
+    "aed": {
+      "rev": 1,
+      "hash": "6bb2ebb765",
+      "copies": {
+        "1": "aa1ca1cdca"
+      }
+    },
+    "air-compressor": {
+      "rev": 1,
+      "hash": "4e1d36fc18",
+      "copies": {
+        "1": "7c6bf6f214"
+      }
+    },
+    "anti-fatigue-mat-3x5": {
+      "rev": 1,
+      "hash": "739d8c2b7b",
+      "copies": {
+        "1": "a543680249"
+      }
+    },
+    "assembly-table": {
+      "rev": 1,
+      "hash": "a0cb3bca5c",
+      "copies": {
+        "1": "faff91383f"
+      }
+    },
+    "baileigh-dp-1000vs": {
+      "rev": 1,
+      "hash": "55389978f7",
+      "copies": {
+        "1": "97ab2fdbc3"
+      }
+    },
+    "bambu-lab-h2d": {
+      "rev": 1,
+      "hash": "87bdb9e96d",
+      "copies": {
+        "1": "34da33297a"
+      }
+    },
+    "bambu-lab-h2d-pro": {
+      "rev": 1,
+      "hash": "26040460f5",
+      "copies": {
+        "1": "8d2ca65116"
+      }
+    },
+    "bambu-lab-p2s": {
+      "rev": 1,
+      "hash": "f7487149b4",
+      "copies": {
+        "1": "51c4b4c4ce"
+      }
+    },
+    "bambu-lab-x1-carbon": {
+      "rev": 1,
+      "hash": "1634653197",
+      "copies": {
+        "1": "c52b4fcf95"
+      }
+    },
+    "bambu-lab-x1e": {
+      "rev": 1,
+      "hash": "918b3ee576",
+      "copies": {
+        "1": "056fe9f6b7"
+      }
+    },
+    "bandsaw": {
+      "rev": 1,
+      "hash": "95b12af92e",
+      "copies": {
+        "1": "f378518c68"
+      }
+    },
+    "belt-disc-sander": {
+      "rev": 1,
+      "hash": "1211236cf2",
+      "copies": {
+        "1": "7567e583ac"
+      }
+    },
+    "bench-grinder": {
+      "rev": 1,
+      "hash": "2b7c5bd55f",
+      "copies": {
+        "1": "8af87f2a1e"
+      }
+    },
+    "bike-repair-stand": {
+      "rev": 1,
+      "hash": "c0786f3434",
+      "copies": {
+        "1": "a87ce579f1"
+      }
+    },
+    "blast-cabinet": {
+      "rev": 1,
+      "hash": "28a8c06875",
+      "copies": {
+        "1": "71796a8e89"
+      }
+    },
+    "bofa-ad-oracle-iq": {
+      "rev": 1,
+      "hash": "d51d326bbf",
+      "copies": {
+        "1": "6c34e2365f"
+      }
+    },
+    "bridgeport-series-i": {
+      "rev": 1,
+      "hash": "270218019d",
+      "copies": {
+        "1": "f8bd5be4ef"
+      }
+    },
+    "brother-cs7000x": {
+      "rev": 1,
+      "hash": "9223523330",
+      "copies": {
+        "1": "75d290fecc"
+      }
+    },
+    "brother-pe900": {
+      "rev": 1,
+      "hash": "b82e1a66a3",
+      "copies": {
+        "1": "b85b017057"
+      }
+    },
+    "brother-pr1055x": {
+      "rev": 1,
+      "hash": "10214010c3",
+      "copies": {
+        "1": "3626938904"
+      }
+    },
+    "button-press": {
+      "rev": 1,
+      "hash": "816ac0b213",
+      "copies": {
+        "1": "1c8594bae8"
+      }
+    },
+    "cabinet-table-6x1-5": {
+      "rev": 1,
+      "hash": "6c8c41ff2d",
+      "copies": {
+        "1": "f82bb0a1a6"
+      }
+    },
+    "cabinet-table-7x2": {
+      "rev": 1,
+      "hash": "a4912be862",
+      "copies": {
+        "1": "2ebaa83862"
+      }
+    },
+    "camaster-cobra-elite-408": {
+      "rev": 1,
+      "hash": "15311e2c9e",
+      "copies": {
+        "1": "bafdaddaa8"
+      }
+    },
+    "carbide-3d-shapeoko-5-pro-4x4": {
+      "rev": 1,
+      "hash": "5b5cd747cc",
+      "copies": {
+        "1": "ff74e017ca"
+      }
+    },
+    "cleaning-cart": {
+      "rev": 1,
+      "hash": "921cd69644",
+      "copies": {
+        "1": "ae4618fef8"
+      }
+    },
+    "cnc-router-wood": {
+      "rev": 1,
+      "hash": "13c250f4b2",
+      "copies": {
+        "1": "56d5eeeab5"
+      }
+    },
+    "cold-saw": {
+      "rev": 1,
+      "hash": "257c0ec2c2",
+      "copies": {
+        "1": "64ad13d41f"
+      }
+    },
+    "cricut-maker-3": {
+      "rev": 1,
+      "hash": "59e9d798bc",
+      "copies": {
+        "1": "7087ce1ac3"
+      }
+    },
+    "desk-monitor-32": {
+      "rev": 1,
+      "hash": "ddfa5689d5",
+      "copies": {
+        "1": "776100bf4a"
+      }
+    },
+    "desktop-cnc-mill": {
+      "rev": 1,
+      "hash": "325cde8c36",
+      "copies": {
+        "1": "478b01ddee"
+      }
+    },
+    "dewalt-dws780-on-dwx726": {
+      "rev": 1,
+      "hash": "84b126d2f3",
+      "copies": {
+        "1": "8bd2104de3"
+      }
+    },
+    "doall-2013-v3": {
+      "rev": 1,
+      "hash": "6a4ed696cb",
+      "copies": {
+        "1": "49756af9db"
+      }
+    },
+    "doall-c-916": {
+      "rev": 1,
+      "hash": "6099a3a5cd",
+      "copies": {
+        "1": "ec44d1db93"
+      }
+    },
+    "drill-press": {
+      "rev": 1,
+      "hash": "b18ebd45ac",
+      "copies": {
+        "1": "455da5ba77"
+      }
+    },
+    "drum-sander": {
+      "rev": 1,
+      "hash": "41cb4d81a2",
+      "copies": {
+        "1": "eeead8566c"
+      }
+    },
+    "dust-collector": {
+      "rev": 1,
+      "hash": "03d7806b4b",
+      "copies": {
+        "1": "21e522031b"
+      }
+    },
+    "econoline-36-1-super": {
+      "rev": 1,
+      "hash": "2a40a42f3f",
+      "copies": {
+        "1": "67b2aefbe6"
+      }
+    },
+    "electronics-bench": {
+      "rev": 1,
+      "hash": "3d7eafe875",
+      "copies": {
+        "1": "9d423c8fba"
+      }
+    },
+    "emco-emcomill-e350": {
+      "rev": 1,
+      "hash": "716ae1a13b",
+      "copies": {
+        "1": "c7fa5acb62"
+      }
+    },
+    "eos-formiga-p110": {
+      "rev": 1,
+      "hash": "bda593a2e4",
+      "copies": {
+        "1": "7830f9e87b"
+      }
+    },
+    "epilog-fusion-pro-36": {
+      "rev": 1,
+      "hash": "1f421fbab6",
+      "copies": {
+        "1": "5663c0a50d"
+      }
+    },
+    "extinguisher-abc": {
+      "rev": 1,
+      "hash": "0815da6fe7",
+      "copies": {
+        "1": "8a259d2c97"
+      }
+    },
+    "extinguisher-bc": {
+      "rev": 1,
+      "hash": "04f7bd5feb",
+      "copies": {
+        "1": "b9e7838012"
+      }
+    },
+    "extinguisher-class-d": {
+      "rev": 1,
+      "hash": "62a588f27b",
+      "copies": {
+        "1": "11c7d60354"
+      }
+    },
+    "extinguisher-clean-agent": {
+      "rev": 1,
+      "hash": "fc66293a63",
+      "copies": {
+        "1": "e867bd0076"
+      }
+    },
+    "extinguisher-co2": {
+      "rev": 1,
+      "hash": "3a831c2c22",
+      "copies": {
+        "1": "3a130362c3"
+      }
+    },
+    "extinguisher-foam": {
+      "rev": 1,
+      "hash": "4d86e1c263",
+      "copies": {
+        "1": "97c3cce6e6"
+      }
+    },
+    "extinguisher-water": {
+      "rev": 1,
+      "hash": "422203c149",
+      "copies": {
+        "1": "cc585188d1"
+      }
+    },
+    "extinguisher-water-mist": {
+      "rev": 1,
+      "hash": "c9d312a727",
+      "copies": {
+        "1": "0d1805ebc8"
+      }
+    },
+    "extinguisher-wet-chemical": {
+      "rev": 1,
+      "hash": "8bd4549e97",
+      "copies": {
+        "1": "e0e34d7df5"
+      }
+    },
+    "eyewash": {
+      "rev": 1,
+      "hash": "a67a849e24",
+      "copies": {
+        "1": "7c97007333"
+      }
+    },
+    "first-aid": {
+      "rev": 1,
+      "hash": "102415de56",
+      "copies": {
+        "1": "b079fd4ea9"
+      }
+    },
+    "flammables-cabinet": {
+      "rev": 1,
+      "hash": "5912facfd6",
+      "copies": {
+        "1": "8256cd25b0"
+      }
+    },
+    "floor-drain": {
+      "rev": 1,
+      "hash": "7db0f21b3a",
+      "copies": {
+        "1": "55030203de"
+      }
+    },
+    "folding-table-6ft": {
+      "rev": 1,
+      "hash": "31a1e5fc2b",
+      "copies": {
+        "1": "34782a6c46"
+      }
+    },
+    "formech-450dt": {
+      "rev": 1,
+      "hash": "52f1461153",
+      "copies": {
+        "1": "38735ed202"
+      }
+    },
+    "formlabs-form-3": {
+      "rev": 1,
+      "hash": "1093be8041",
+      "copies": {
+        "1": "26c5600b04"
+      }
+    },
+    "formlabs-form-4": {
+      "rev": 1,
+      "hash": "2d41174ab5",
+      "copies": {
+        "1": "b3583d8c54"
+      }
+    },
+    "formlabs-form-4l": {
+      "rev": 1,
+      "hash": "4d9c0c3d14",
+      "copies": {
+        "1": "332a3e985b"
+      }
+    },
+    "formlabs-form-cure": {
+      "rev": 1,
+      "hash": "42baf560c4",
+      "copies": {
+        "1": "da9399bb49"
+      }
+    },
+    "formlabs-form-wash": {
+      "rev": 1,
+      "hash": "dd474be2c8",
+      "copies": {
+        "1": "469ba3b1b1"
+      }
+    },
+    "formlabs-fuse-1-plus-30w": {
+      "rev": 1,
+      "hash": "8db9862a4f",
+      "copies": {
+        "1": "76df03c9e3"
+      }
+    },
+    "formlabs-fuse-sift": {
+      "rev": 1,
+      "hash": "cd9dffa70e",
+      "copies": {
+        "1": "b58332101a"
+      }
+    },
+    "fume-extractor-arm": {
+      "rev": 1,
+      "hash": "2fca10ccf8",
+      "copies": {
+        "1": "eef3d6ccde"
+      }
+    },
+    "fume-hood": {
+      "rev": 1,
+      "hash": "8a3e9e6365",
+      "copies": {
+        "1": "2e82225bb9"
+      }
+    },
+    "glowforge-pro": {
+      "rev": 1,
+      "hash": "5007572a89",
+      "copies": {
+        "1": "1a9321d9be"
+      }
+    },
+    "grinding-station": {
+      "rev": 1,
+      "hash": "73d5cc56d4",
+      "copies": {
+        "1": "e9be2e4833"
+      }
+    },
+    "grizzly-g0701": {
+      "rev": 1,
+      "hash": "50b2f059d9",
+      "copies": {
+        "1": "4615df53aa"
+      }
+    },
+    "grizzly-t34347": {
+      "rev": 1,
+      "hash": "bd2ac959fa",
+      "copies": {
+        "1": "046cf7e594"
+      }
+    },
+    "hakko-fa-430": {
+      "rev": 1,
+      "hash": "5409aa31e0",
+      "copies": {
+        "1": "eeb6d47a05"
+      }
+    },
+    "hakko-fx-888dx": {
+      "rev": 1,
+      "hash": "c9f8d08e09",
+      "copies": {
+        "1": "9eaa192139"
+      }
+    },
+    "harrison-m300": {
+      "rev": 1,
+      "hash": "3cacd13fed",
+      "copies": {
+        "1": "e24d17ee50"
+      }
+    },
+    "heat-press": {
+      "rev": 1,
+      "hash": "40789f4b90",
+      "copies": {
+        "1": "bfc5646e30"
+      }
+    },
+    "horizontal-bandsaw": {
+      "rev": 1,
+      "hash": "2aeed8bd19",
+      "copies": {
+        "1": "bd4fdd40ea"
+      }
+    },
+    "hotronix-auto-open-clam-16x16": {
+      "rev": 1,
+      "hash": "1fde6d6c31",
+      "copies": {
+        "1": "a98cfdaf88"
+      }
+    },
+    "husky-mobile-workbench-46x18": {
+      "rev": 1,
+      "hash": "de3e9851d8",
+      "copies": {
+        "1": "09304c6195"
+      }
+    },
+    "hydraulic-shop-press": {
+      "rev": 1,
+      "hash": "1b674860f2",
+      "copies": {
+        "1": "5bcf93551f"
+      }
+    },
+    "hypertherm-powermax45-sync": {
+      "rev": 1,
+      "hash": "b01d2cdb72",
+      "copies": {
+        "1": "ce2e28597c"
+      }
+    },
+    "interlocking-floor-mat-6x6": {
+      "rev": 1,
+      "hash": "572bec0abe",
+      "copies": {
+        "1": "220c4add1f"
+      }
+    },
+    "ironing-board": {
+      "rev": 1,
+      "hash": "63139813b6",
+      "copies": {
+        "1": "8d1b334ca9"
+      }
+    },
+    "jet-bpb-1650": {
+      "rev": 1,
+      "hash": "12741ee028",
+      "copies": {
+        "1": "95dfa2090e"
+      }
+    },
+    "jet-dc-1100vx-5m": {
+      "rev": 1,
+      "hash": "9a865a2044",
+      "copies": {
+        "1": "eb28c13cc7"
+      }
+    },
+    "jet-jbg-8a": {
+      "rev": 1,
+      "hash": "030115a73d",
+      "copies": {
+        "1": "ac39adcf70"
+      }
+    },
+    "jet-jdp-17-drill-press": {
+      "rev": 1,
+      "hash": "c085ccc9dd",
+      "copies": {
+        "1": "c3af43fdf5"
+      }
+    },
+    "jet-jds-12": {
+      "rev": 1,
+      "hash": "3d81f0564b",
+      "copies": {
+        "1": "ca6c38af3c"
+      }
+    },
+    "jet-jsg-96": {
+      "rev": 1,
+      "hash": "575fa809ce",
+      "copies": {
+        "1": "9f10d6a424"
+      }
+    },
+    "jointer": {
+      "rev": 1,
+      "hash": "deb1752c52",
+      "copies": {
+        "1": "fb52671d69"
+      }
+    },
+    "juki-mo-654de": {
+      "rev": 1,
+      "hash": "efb1e35574",
+      "copies": {
+        "1": "75bfaf64ae"
+      }
+    },
+    "laguna-14bx-bandsaw": {
+      "rev": 1,
+      "hash": "cf86b66faa",
+      "copies": {
+        "1": "8385f53337"
+      }
+    },
+    "laser-cutter-co2": {
+      "rev": 1,
+      "hash": "6a9fe509b6",
+      "copies": {
+        "1": "8eb078850c"
+      }
+    },
+    "laser-fume-extractor": {
+      "rev": 1,
+      "hash": "61884dff68",
+      "copies": {
+        "1": "15d247b82b"
+      }
+    },
+    "lincoln-square-wave-tig-200": {
+      "rev": 1,
+      "hash": "5eb70951d0",
+      "copies": {
+        "1": "ce6bacc4b3"
+      }
+    },
+    "lumber-rack": {
+      "rev": 1,
+      "hash": "b34face463",
+      "copies": {
+        "1": "6180b6f574"
+      }
+    },
+    "makera-carvera": {
+      "rev": 1,
+      "hash": "25ce0f5541",
+      "copies": {
+        "1": "cdcf40724b"
+      }
+    },
+    "markforged-mark-two": {
+      "rev": 1,
+      "hash": "c8e0fbb9c5",
+      "copies": {
+        "1": "a49396caff"
+      }
+    },
+    "metal-lathe": {
+      "rev": 1,
+      "hash": "83e7f30768",
+      "copies": {
+        "1": "721660916b"
+      }
+    },
+    "metal-vertical-bandsaw": {
+      "rev": 1,
+      "hash": "de49ee9f4c",
+      "copies": {
+        "1": "a67dc7adfa"
+      }
+    },
+    "midi-wood-lathe": {
+      "rev": 2,
+      "hash": "b9c342dc75",
+      "copies": {
+        "1": "039f5a2a30",
+        "2": "98000b9a28"
+      }
+    },
+    "mig-welder": {
+      "rev": 1,
+      "hash": "80021ebb71",
+      "copies": {
+        "1": "ac1e81d033"
+      }
+    },
+    "miller-dynasty-200-dx": {
+      "rev": 1,
+      "hash": "ff504e8bdc",
+      "copies": {
+        "1": "92670269ec"
+      }
+    },
+    "miller-millermatic-211": {
+      "rev": 1,
+      "hash": "22008dcd7d",
+      "copies": {
+        "1": "0936cc96f3"
+      }
+    },
+    "milwaukee-2729-20": {
+      "rev": 1,
+      "hash": "3d9d3edf78",
+      "copies": {
+        "1": "b1f142e518"
+      }
+    },
+    "miter-saw": {
+      "rev": 1,
+      "hash": "c76ec67e15",
+      "copies": {
+        "1": "2bc2601ef5"
+      }
+    },
+    "omax-globalmax-1530": {
+      "rev": 1,
+      "hash": "ad75589453",
+      "copies": {
+        "1": "ddd3f7f514"
+      }
+    },
+    "omax-maxiem-1515": {
+      "rev": 1,
+      "hash": "6c4239df53",
+      "copies": {
+        "1": "9c9153033e"
+      }
+    },
+    "omax-maxiem-1530x": {
+      "rev": 1,
+      "hash": "e4eb4bad2d",
+      "copies": {
+        "1": "ed5d72699c"
+      }
+    },
+    "planer": {
+      "rev": 1,
+      "hash": "5a52e168f2",
+      "copies": {
+        "1": "0b162e82c3"
+      }
+    },
+    "plasma-cutter": {
+      "rev": 1,
+      "hash": "8be9374df2",
+      "copies": {
+        "1": "bf2b805c38"
+      }
+    },
+    "portable-bandsaw": {
+      "rev": 1,
+      "hash": "b55702e7a1",
+      "copies": {
+        "1": "5bfae13ce0"
+      }
+    },
+    "powermatic-209bhh": {
+      "rev": 1,
+      "hash": "73da801cc4",
+      "copies": {
+        "1": "5017274f83"
+      }
+    },
+    "powermatic-3520c": {
+      "rev": 1,
+      "hash": "9f38d0edfd",
+      "copies": {
+        "1": "dc96f39a86"
+      }
+    },
+    "powermatic-60hh": {
+      "rev": 1,
+      "hash": "a89ab7ed67",
+      "copies": {
+        "1": "a1f2704003"
+      }
+    },
+    "powermatic-pm2244": {
+      "rev": 1,
+      "hash": "38d556d954",
+      "copies": {
+        "1": "9e59d507db"
+      }
+    },
+    "powermatic-pm2800b": {
+      "rev": 1,
+      "hash": "94f1b2557d",
+      "copies": {
+        "1": "89938aaf96"
+      }
+    },
+    "printer-farm-rack": {
+      "rev": 1,
+      "hash": "fd6d700a79",
+      "copies": {
+        "1": "0bcd6a7dd8"
+      }
+    },
+    "printer-fdm": {
+      "rev": 1,
+      "hash": "f42629aec1",
+      "copies": {
+        "1": "5798d4f2a1"
+      }
+    },
+    "printer-resin": {
+      "rev": 1,
+      "hash": "fce7fa0da6",
+      "copies": {
+        "1": "7a80f54d79"
+      }
+    },
+    "prusa-core-one": {
+      "rev": 1,
+      "hash": "4293c2c110",
+      "copies": {
+        "1": "6119c4e4f3"
+      }
+    },
+    "reflow-oven": {
+      "rev": 1,
+      "hash": "3bede0c3b7",
+      "copies": {
+        "1": "cac9c7d002"
+      }
+    },
+    "roland-gs2-24": {
+      "rev": 1,
+      "hash": "7bd563ef67",
+      "copies": {
+        "1": "d91bdf7c3f"
+      }
+    },
+    "roland-mdx-50": {
+      "rev": 1,
+      "hash": "af0156c204",
+      "copies": {
+        "1": "65f93ffec0"
+      }
+    },
+    "roland-srm-20": {
+      "rev": 1,
+      "hash": "a98229e2ab",
+      "copies": {
+        "1": "1236b83ba2"
+      }
+    },
+    "rolling-cart": {
+      "rev": 1,
+      "hash": "632f1fe281",
+      "copies": {
+        "1": "b897ccce82"
+      }
+    },
+    "router-table": {
+      "rev": 1,
+      "hash": "eb203c19a4",
+      "copies": {
+        "1": "8f75282e39"
+      }
+    },
+    "rubbermaid-brute-55": {
+      "rev": 1,
+      "hash": "7d080b405e",
+      "copies": {
+        "1": "0bf158fc9c"
+      }
+    },
+    "safety-shower": {
+      "rev": 1,
+      "hash": "6ee6d35699",
+      "copies": {
+        "1": "c136f29157"
+      }
+    },
+    "sand-bucket": {
+      "rev": 1,
+      "hash": "e00ea42a2b",
+      "copies": {
+        "1": "5b407cc635"
+      }
+    },
+    "sawstop-pcs-3hp-52": {
+      "rev": 1,
+      "hash": "4d60e0967d",
+      "copies": {
+        "1": "c96e78b994"
+      }
+    },
+    "scroll-saw": {
+      "rev": 1,
+      "hash": "7e3af13648",
+      "copies": {
+        "1": "82a954e0a5"
+      }
+    },
+    "sewing-machine": {
+      "rev": 1,
+      "hash": "353ab11262",
+      "copies": {
+        "1": "bf18c8ae6e"
+      }
+    },
+    "sheet-metal-brake": {
+      "rev": 1,
+      "hash": "d3de59127a",
+      "copies": {
+        "1": "a09ce1c2fa"
+      }
+    },
+    "shelving-unit-48x24": {
+      "rev": 1,
+      "hash": "4e0da2ad78",
+      "copies": {
+        "1": "c93cda2f1a"
+      }
+    },
+    "shelving-unit-72x24": {
+      "rev": 1,
+      "hash": "edbec08ab3",
+      "copies": {
+        "1": "94a701b3ea"
+      }
+    },
+    "shop-stool": {
+      "rev": 1,
+      "hash": "e61e99ed1d",
+      "copies": {
+        "1": "7275869ee9"
+      }
+    },
+    "shopbot-prs5-alpha-96-48": {
+      "rev": 1,
+      "hash": "2c19f8e5ef",
+      "copies": {
+        "1": "3f68852f55"
+      }
+    },
+    "sign-in-kiosk": {
+      "rev": 1,
+      "hash": "221cae9a1d",
+      "copies": {
+        "1": "15888b8ce5"
+      }
+    },
+    "sign-in-tablet-wall": {
+      "rev": 1,
+      "hash": "dfc460afc6",
+      "copies": {
+        "1": "d8dc98f073"
+      }
+    },
+    "sink": {
+      "rev": 1,
+      "hash": "7e71252e28",
+      "copies": {
+        "1": "3358f5dc8c"
+      }
+    },
+    "siser-romeo": {
+      "rev": 1,
+      "hash": "8184d9212e",
+      "copies": {
+        "1": "5b2342d749"
+      }
+    },
+    "sjobergs-elite-1500": {
+      "rev": 3,
+      "hash": "005606d900",
+      "copies": {
+        "1": "9edbf7b8cf",
+        "2": "b350a9dfba",
+        "3": "a4fb8136a8"
+      }
+    },
+    "soldering-station": {
+      "rev": 1,
+      "hash": "f02582e90e",
+      "copies": {
+        "1": "a5870d030e"
+      }
+    },
+    "spill-kit": {
+      "rev": 1,
+      "hash": "08de12c724",
+      "copies": {
+        "1": "0c07c30d7a"
+      }
+    },
+    "storage-cabinet": {
+      "rev": 1,
+      "hash": "d32fee150c",
+      "copies": {
+        "1": "061d1c5196"
+      }
+    },
+    "table-saw": {
+      "rev": 1,
+      "hash": "952b43130f",
+      "copies": {
+        "1": "71eabe9e6e"
+      }
+    },
+    "task-chair": {
+      "rev": 1,
+      "hash": "528160734b",
+      "copies": {
+        "1": "b24708793a"
+      }
+    },
+    "tig-welder": {
+      "rev": 1,
+      "hash": "de53abbb38",
+      "copies": {
+        "1": "6acd3b3b8e"
+      }
+    },
+    "tormach-1100mx": {
+      "rev": 1,
+      "hash": "8dbf44596b",
+      "copies": {
+        "1": "0797335dba"
+      }
+    },
+    "tormach-pcnc-1100": {
+      "rev": 1,
+      "hash": "8629f92d9c",
+      "copies": {
+        "1": "87e1bf5a47"
+      }
+    },
+    "trak-k3kmx": {
+      "rev": 1,
+      "hash": "8f01929ae2",
+      "copies": {
+        "1": "e520c274b7"
+      }
+    },
+    "trotec-atmos-pure-600": {
+      "rev": 1,
+      "hash": "04c3f495e8",
+      "copies": {
+        "1": "5e3c6dcf7b"
+      }
+    },
+    "trotec-speedy-400": {
+      "rev": 1,
+      "hash": "337a4b97ff",
+      "copies": {
+        "1": "2e60f3b423"
+      }
+    },
+    "trotec-speedy-400-flexx": {
+      "rev": 1,
+      "hash": "788085ec2f",
+      "copies": {
+        "1": "08d519e975"
+      }
+    },
+    "trotec-speedy-50": {
+      "rev": 1,
+      "hash": "61bb2d20f4",
+      "copies": {
+        "1": "27f08462ec"
+      }
+    },
+    "uls-vls4-75": {
+      "rev": 1,
+      "hash": "54f64e54cf",
+      "copies": {
+        "1": "a038a68836"
+      }
+    },
+    "ultimaker-s5": {
+      "rev": 1,
+      "hash": "52d4acdeea",
+      "copies": {
+        "1": "d5e5d86344"
+      }
+    },
+    "vertical-mill": {
+      "rev": 1,
+      "hash": "0111273d97",
+      "copies": {
+        "1": "12cc80110b"
+      }
+    },
+    "vinyl-cutter": {
+      "rev": 1,
+      "hash": "55bfa72599",
+      "copies": {
+        "1": "a4cd4f29c2"
+      }
+    },
+    "vr-play-mat": {
+      "rev": 1,
+      "hash": "e26fa2a116",
+      "copies": {
+        "1": "cf7617a27d"
+      }
+    },
+    "wall-tv-65": {
+      "rev": 1,
+      "hash": "4ecc1abf42",
+      "copies": {
+        "1": "9d2c7b6111"
+      }
+    },
+    "waterjet": {
+      "rev": 1,
+      "hash": "bcfad1039a",
+      "copies": {
+        "1": "65d67f33d3"
+      }
+    },
+    "weller-we1010na": {
+      "rev": 1,
+      "hash": "e8f642f3f5",
+      "copies": {
+        "1": "920add17c5"
+      }
+    },
+    "wood-lathe": {
+      "rev": 1,
+      "hash": "b74b0d69c6",
+      "copies": {
+        "1": "21d7286f8a"
+      }
+    },
+    "workbench": {
+      "rev": 1,
+      "hash": "141a10cfb5",
+      "copies": {
+        "1": "8d867f4e9b"
+      }
+    },
+    "workbench-5x3": {
+      "rev": 1,
+      "hash": "e7b4604b37",
+      "copies": {
+        "1": "87bd387773"
+      }
+    },
+    "xtool-p2-55w": {
+      "rev": 1,
+      "hash": "858526fa7e",
+      "copies": {
+        "1": "33039d4842"
+      }
+    }
+  }
+}

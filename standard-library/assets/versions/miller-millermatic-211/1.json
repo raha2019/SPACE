@@ -1,0 +1,91 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "miller-millermatic-211",
+  "rev": 1,
+  "category": "metal",
+  "label": "Miller Millermatic 211 MIG welder",
+  "short": "MIG 211",
+  "make": "Miller Electric",
+  "model": "Millermatic 211",
+  "elementClass": "tool",
+  "widthFt": 0.9,
+  "depthFt": 1.7,
+  "risk": 4,
+  "noiseDba": 95,
+  "usageShare": 0.2,
+  "flammability": 3,
+  "fumes": 4,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "faceshield",
+    "gloves",
+    "respirator",
+    "hearing",
+    "closedtoe",
+    "apron",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Weld only in the booth behind screens; fume extraction at the arc; no flammables within 35 ft; check the area 30 min after welding; secure the gas cylinder.",
+  "specs": {
+    "widthIn": 11.25,
+    "depthIn": 20.5,
+    "heightIn": 12.5,
+    "weightLb": 38,
+    "power": "120 V (24.3 A at rated output) or 240 V (16.6 A at rated output), 50/60 Hz",
+    "other": "Rated 150 A at 21.5 VDC, 40 % duty cycle on 240 V; 30-230 A range. Usually stands on a cart with a shielding-gas cylinder; plan a welding table and screens around it."
+  },
+  "sources": [
+    "https://www.weldersupply.com/Content/files/ProductPDFs/Miller/MIL-Millermatic211-2024.pdf",
+    "https://hse.gov.uk/welding/health-risks-welding.htm"
+  ],
+  "valueNotes": "Power source 12.5 H x 11.25 W x 20.5 D in, 38 lb, input current and rating from Miller's Millermatic 211 spec sheet (April 2024); footprint is the machine only, not the cart, table or booth. A 211 PRO (May 2025) also exists. noiseDba is measured data for the process: UK HSE gives 95-102 dB(A) typical for MIG (low end used). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 167.647,
+        "w": 100,
+        "h": 235.294
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "hotWork": true,
+  "arcFlash": true,
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

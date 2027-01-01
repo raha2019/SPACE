@@ -1,0 +1,95 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "powermatic-pm2800b",
+  "category": "wood",
+  "label": "Powermatic PM2800B 18 in variable-speed drill press",
+  "short": "PM2800B",
+  "make": "Powermatic",
+  "model": "PM2800B 18\" Variable Speed Drill Press, 1 HP 1PH 115/230V (1792800B)",
+  "elementClass": "tool",
+  "widthFt": 1.5,
+  "depthFt": 1.69,
+  "risk": 3,
+  "noiseDba": 90,
+  "usageShare": 0.3,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Clamp the work or use a vise, never hand-hold small parts; remove the chuck key and wrenches before starting; no gloves, roll sleeves up and tie back hair; right speed for the bit and material.",
+  "specs": {
+    "widthIn": 18,
+    "depthIn": 20.25,
+    "heightIn": 71,
+    "weightLb": 246,
+    "power": "1 HP TEFC, single-phase 115/230 V (prewired 115 V), 15 / 7.5 A FLA; 20 A circuit at 115 V, 15 A at 230 V; plug installed",
+    "workArea": "18 in swing; 6 in spindle travel; 250-3000 RPM variable; table 20-1/2 x 14 in, tilts 0-90 deg L and R; 26-5/8 in max spindle to table, 44-3/4 in spindle to base",
+    "other": "Keyed 5/8 in chuck, JT-3 arbor, MT-2 spindle. Quill 2.6 in. Base 13-1/2 x 20-1/2 in; column 3-1/8 in. Fence 20 x 2-3/4 in with stop. Class II laser, work light. Shipping weight 266 lb."
+  },
+  "sources": [
+    "https://www.powermatic.com/pm2800b-drill-press-1hp-1ph-115-230v",
+    "https://www.purdue.edu/bidc/wp-content/uploads/2022/07/Drill-Press_manual-2.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.powermatic.com/pm2800b-drill-press-1hp-1ph-115-230v"
+    },
+    {
+      "label": "Manual",
+      "url": "https://assets.jpwindustries.com/m/61737d240225e9e/original/PM2800B-Manual.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the shop list names only \"Powermatic drill press\"; the PM2800B 18 in is Powermatic's standard floor drill press and the most common in university shops (the 20 in PM2820EVS is the larger alternative). All specs from Powermatic manual M-1792800B Rev. E1 04/2019 (read via a university-hosted copy) and the product page. The manual gives overall 18 L x 20-1/4 W x 71 H in; with the manual's own L/W use for the table (20-1/2 L x 14 W) and base (13-1/2 L x 20-1/2 W), L reads as side to side, so width 18 in, depth 20-1/4 in. The 20-1/2 in table overhangs that width a little, and the head and motor may reach further back than the base; check on site. noiseDba is published: 90 dB at 1 m without load. That is high for a drill press (generic 82, JET JDP-17 file 75) but it is the maker's figure; measure yours. Ratings and usageShare are kept equal to the generic drill press (chemical 0). Work zones (operator 2 ft wide x 2.5 ft in front, as the generic) are PLACEHOLDER estimates; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 123.964,
+        "w": 133.333,
+        "h": 147.929
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

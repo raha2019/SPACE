@@ -1,0 +1,63 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "printer-farm-rack",
+  "rev": 1,
+  "category": "furniture",
+  "label": "3D printer farm rack (60 × 24 in)",
+  "short": "Printer rack",
+  "elementClass": "furniture",
+  "subtype": "shelf",
+  "widthFt": 5,
+  "depthFt": 2,
+  "flammability": 2,
+  "safetyPractices": "Leave airflow around enclosed printers; one printer per shelf position; route power through a rated strip per shelf; smoke detector above the rack.",
+  "generic": true,
+  "valueNotes": "Typical dimensions for this kind of furniture, not one model. Furniture blocks walking routes; tables, shelves and carts hold benchtop machines; what's stored on it (flammability: 0 nothing, 1 parts & tools, 2 combustible stock, 3 flammable liquids) adds to the fire checks. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 125,
+        "w": 100,
+        "h": 150
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true,
+    "zoneSpec": {
+      "sides": [
+        "front"
+      ],
+      "depth": 3
+    }
+  },
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

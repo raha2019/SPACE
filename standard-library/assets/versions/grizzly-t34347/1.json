@@ -1,0 +1,97 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "grizzly-t34347",
+  "rev": 1,
+  "category": "metal",
+  "label": "Grizzly T34347 20-ton hydraulic shop press",
+  "short": "T34347",
+  "make": "Grizzly Industrial",
+  "model": "T34347 20-Ton Hydraulic Shop Press (H-frame)",
+  "elementClass": "tool",
+  "widthFt": 2.75,
+  "depthFt": 2.29,
+  "risk": 3,
+  "noiseDba": 60,
+  "usageShare": 0.05,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "faceshield",
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Safety glasses and a face shield; centre the work under the ram on the V-blocks or press plates; stand out of the projectile path; never stack pins or exceed 20 tons; both bed pins fully in; catch basket or support for parts that drop free; never feel for hydraulic leaks with your hands.",
+  "specs": {
+    "widthIn": 33,
+    "depthIn": 27.5,
+    "heightIn": 70,
+    "weightLb": 209,
+    "power": "None (hand-operated hydraulic pump)",
+    "workArea": "20 US tons (40,000 lb) ram force; 7-1/2 in ram stroke; 7/8-38-1/2 in ram to bed; bed on 1 in pins, 9 heights at 4-1/2 in spacing",
+    "other": "Base footprint 29 x 27-1/2 in. Ram piston 2.36 in, ram face 1.89 in; gauge in US and metric tons; 2 V-blocks; standard hydraulic jack oil. Minimum 30 in working clearance (manual Figure 4). Manual covers units made since 12/24. Shipping 61 x 11 x 11 in, 234 lb.",
+    "clearanceIn": 30
+  },
+  "sources": [
+    "https://cdn0.grizzly.com/specsheets/t34347_ds.pdf",
+    "https://cdn0.grizzly.com/manuals/t34347_m.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.grizzly.com/products/T34347"
+    },
+    {
+      "label": "Data sheet (PDF)",
+      "url": "https://cdn0.grizzly.com/specsheets/t34347_ds.pdf"
+    },
+    {
+      "label": "Owner's manual (PDF)",
+      "url": "https://cdn0.grizzly.com/manuals/t34347_m.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the list says only \"Grizzly hydraulic shop press\". The T34347 is the 20-ton H-frame shop press Grizzly currently sells (owner's manual for units made since 12/24); the G0731 / T28377 / G6006 numbers suggested earlier were not checked. Grizzly's T1241 20-ton double-pump press (about 32-1/2 x 33-1/2 x 72 in per a retailer) is the other likely candidate. Check the nameplate. Size 33 x 27-1/2 x 70 in, base 29 x 27-1/2 in, 209 lb and all press specs are from Grizzly's T34347 data sheet; the 30 in clearance and safety practices from the owner's manual (Figure 4 shows a minimum 30 in working clearance; which side it applies to could not be read from the figure text). noiseDba is estimated: hand-pumped, no published figure; kept at the generic's 60 dBA. Ratings and usageShare are kept from the generic. Work zones (operator 3 ft in front and 3 ft wide, sizes in feet kept from the generic) are PLACEHOLDER estimates.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 115.502,
+        "w": 109.091,
+        "h": 131.004
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "harrison-m300",
+  "rev": 1,
+  "category": "metal",
+  "label": "Harrison M300 Metal Lathe",
+  "short": "M300 Lathe",
+  "make": "Harrison (Colchester / Clausing)",
+  "model": "M300 (Colchester Student 2500), 1000 mm centres",
+  "elementClass": "tool",
+  "widthFt": 7,
+  "depthFt": 3.35,
+  "risk": 4,
+  "noiseDba": 80,
+  "usageShare": 0.25,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "noLoose",
+    "closedtoe",
+    "training"
+  ],
+  "safetyPractices": "Remove the chuck key before starting; no gloves near rotating stock; guard down; stop the spindle before measuring.",
+  "specs": {
+    "widthIn": 84,
+    "depthIn": 40,
+    "heightIn": 57,
+    "weightLb": 1587,
+    "power": "2.2 kW (3 hp) 3-phase; 230/460 V (Clausing US)",
+    "workArea": "13 in (330 mm) swing over bed, 480 mm in the gap; 1000 mm between centres; 40 mm spindle bore",
+    "other": "Self-contained coolant system. 635 mm-bed version: 1.68 × 0.97 m, 640 kg. Noise not published (about 75–85 dBA estimated)."
+  },
+  "sources": [
+    "https://www.colchester.co.uk/products/turning/manual-centre-lathes/colchester-student-2500-harrison-m300",
+    "https://colchester.co.uk/media/o2ufacvi/colchesterharrisonlathebrochure_2024_lo-res.pdf",
+    "https://clausing-industrial.com/product/m300/",
+    "https://lathes.co.uk/harrison-m/page2.html"
+  ],
+  "docs": [
+    {
+      "label": "Product page (Colchester)",
+      "url": "https://www.colchester.co.uk/products/turning/manual-centre-lathes/colchester-student-2500-harrison-m300"
+    },
+    {
+      "label": "Brochure 2024",
+      "url": "https://colchester.co.uk/media/o2ufacvi/colchesterharrisonlathebrochure_2024_lo-res.pdf"
+    },
+    {
+      "label": "Clausing M300 (US)",
+      "url": "https://clausing-industrial.com/product/m300/"
+    },
+    {
+      "label": "History and specs (lathes.co.uk)",
+      "url": "https://lathes.co.uk/harrison-m/page2.html"
+    },
+    {
+      "label": "Operation & parts manual (paid)",
+      "url": "https://store.lathes.co.uk/node/8148"
+    }
+  ],
+  "water": {
+    "drain": false,
+    "leak": 1
+  },
+  "valueNotes": "Size, weight and power from the Colchester 2024 brochure (1000 mm bed). Noise is an estimate (not published). Work zones are ESTIMATES from the maker's published clearances where given (marked placeholder): check them against the manual and your space. Operator at the front centre (3 ft); 1.75 ft behind for the electrics and lubrication; chips and a thrown part travel toward the operator (kickback); 3 ft at the headstock end for bar stock through the bore.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 94.776,
+        "w": 100,
+        "h": 89.552
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -76.119,
+        "w": 100,
+        "h": 52.239
+      }
+    ],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 25
+      }
+    ],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": -71.429,
+        "offsetY": 0,
+        "w": 42.857,
+        "h": 100
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

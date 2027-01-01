@@ -1,0 +1,50 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "floor-drain",
+  "category": "building",
+  "label": "Floor Drain",
+  "short": "Drain",
+  "elementClass": "amenity",
+  "subtype": "floor_drain",
+  "widthFt": 1,
+  "depthFt": 1,
+  "walkable": true,
+  "generic": true,
+  "description": "A floor or trench drain: where a waterjet, sink or other wet machine drains or overflows.",
+  "valueNotes": "PLACEHOLDER: a 12 x 12 in floor drain. Walkable. Machines marked \"needs a floor drain\" should have one within 15 ft (Work zones › Water: drains and leaks).",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 90,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "omax-maxiem-1515",
+  "category": "cnc",
+  "label": "OMAX MAXIEM 1515X Waterjet",
+  "short": "MAXIEM 1515",
+  "make": "OMAX",
+  "model": "MAXIEM 1515X",
+  "elementClass": "tool",
+  "widthFt": 13.25,
+  "depthFt": 12.42,
+  "risk": 4,
+  "noiseDba": 80,
+  "usageShare": 0.25,
+  "flammability": 0,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "eye",
+    "hearing",
+    "gloves",
+    "training"
+  ],
+  "safetyPractices": "Never put hands in the cutting stream or the tank while the pump is on; cut submerged where possible (Water Level Control); keep the abrasive hopper covered.",
+  "specs": {
+    "widthIn": 159,
+    "depthIn": 149,
+    "heightIn": 126,
+    "weightLb": 6000,
+    "power": "380–480 VAC 3-phase, 50/60 Hz; pump 20 / 30 / 40 HP MAXIEM or 30 HP DynaMAX 330 (M20: 27 A FLA / 40 A protection, M30: 38 A / 60 A, M40: 49 A / 80 A at 480 V); table controller 230 V 1-phase, 6 A",
+    "workArea": "5 ft 2 in × 5 ft 2 in X-Y travel, 12 in Z (motorized Z); table 7 ft 4 in × 5 ft 8 in",
+    "other": "14,114 lb operating (water-filled; about 970 gal derived). Footprint 13 ft 3 in × 12 ft 5 in includes pump and controller. Height 9 ft 8 in (spec sheet), 10 ft 6 in with scissor plumbing (product page). MAXIEM pump 52.5 × 31 × 42 in. Water 20 psi at 3.2 gpm; drain 5 gpm (none with water recycling); air 125–145 psi recommended, 2 scfm. Slab ≥ 4 in, 3000 psi reinforced. Max material load 300 lb/sq ft. Noise below 80 dBA at 1 m cutting submerged."
+  },
+  "sources": [
+    "https://www.omax.com/en/us/maxiem-waterjet/1515",
+    "https://www.omax.com/Download?fileID=HYP291315",
+    "https://www.omax.com/globalassets/omax/landing-pages/welcome/docs/401674b-omax-maxiem-globalmax-optimax-utility-requirements_0.pdf",
+    "https://www.omax.com/en/media-center/tips/preparing-your-waterjet/"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.omax.com/en/us/maxiem-waterjet/1515"
+    },
+    {
+      "label": "Spec sheet",
+      "url": "https://www.omax.com/Download?fileID=HYP291315"
+    },
+    {
+      "label": "Utility requirements (water, drain, air, power, floor)",
+      "url": "https://www.omax.com/globalassets/omax/landing-pages/welcome/docs/401674b-omax-maxiem-globalmax-optimax-utility-requirements_0.pdf"
+    },
+    {
+      "label": "Site preparation",
+      "url": "https://www.omax.com/en/media-center/tips/preparing-your-waterjet/"
+    },
+    {
+      "label": "Operator manuals (owner login)",
+      "url": "https://support.omax.com"
+    }
+  ],
+  "water": {
+    "drain": true,
+    "leak": 3
+  },
+  "valueNotes": "Size, weight, travel, pumps, power and noise from OMAX's MAXIEM 1515X product page and spec sheet (MKT101 rev 3, 9/2025); water, drain, air and pump amps from OMAX's utility requirements (sources). heightIn is the product page's 10 ft 6 in with scissor plumbing (the spec sheet gives 9 ft 8 in). weightLb is the tank-empty weight; about 970 gal of water (derived from the operating weight) puts it between the GlobalMAX 1530 (leak 3) and the MAXIEM 1530X (leak 4), so leak level 3. noiseDba is the published submerged-cutting figure; cutting above water is louder (not published). Work zones are ESTIMATES copied from the MAXIEM 1530X layout (marked placeholder): operator at the controller on the front (3 ft); 4 ft throughway behind (OMAX site prep); 3 ft at the pump end; 3 ft at the loading end. Check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 62.077,
+        "w": 100,
+        "h": 24.155
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -66.103,
+        "w": 100,
+        "h": 32.206
+      },
+      {
+        "type": "shape",
+        "offsetX": -61.321,
+        "offsetY": 0,
+        "w": 22.642,
+        "h": 100
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": 61.321,
+        "offsetY": 0,
+        "w": 22.642,
+        "h": 100
+      }
+    ],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

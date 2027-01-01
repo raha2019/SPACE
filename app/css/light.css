@@ -1,0 +1,85 @@
+/* ============================================================
+   LIGHT THEME — <html data-theme="light"> (the default; toggle in the
+   top bar). Redefines the theme variables, then fixes the few places
+   that were drawn for a dark page (plan labels, overlays, shadows).
+   The plan's walls / rooms switch to the plan editor's paper palette
+   (PlanRender.THEME.paper) in plan_sync.js.
+   ============================================================ */
+:root[data-theme="light"]{
+  --bg:#f3f5f9;
+  --bg-2:#ffffff;
+  --panel:#ffffff;
+  --panel-2:#f2f5fa;
+  --panel-3:#e5eaf2;
+  --line:#dde3ec;
+  --line-2:#c6cfdd;
+  --text:#18202e;
+  --text-dim:#465268;
+  --text-mute:#5f6b80;
+  --accent:#2563d8;
+  --accent-2:#1f55bd;
+  --good:#16804f;
+  --warn:#9a5b00;
+  --bad:#c8303f;
+  --crit:#c4152f;
+  --notice:#2f5fcc;
+  --fixed:#5f6b80;
+  --shadow:0 1px 3px rgba(20,32,56,.08), 0 2px 10px rgba(20,32,56,.05);
+  --topbar:#ffffff;
+  --sunk:#f2f5fa;
+  --stage-bg:#eef1f6;
+  --stage-wrap:#e3e8f0;
+  --on-accent:#ffffff;
+  --danger-text:#b4232f;
+  --hover-tint:rgba(20,32,56,.06);
+  --sel-tint:rgba(37,99,216,.10);
+  color-scheme:light;
+}
+
+/* theme toggle icon: show the one for the other theme */
+.ico-sun{display:none}
+:root[data-theme="dark"] .ico-moon{display:none}
+:root[data-theme="dark"] .ico-sun{display:inline}
+
+:root[data-theme="light"] .pop-menu{box-shadow:0 10px 30px rgba(20,32,56,.16)}
+:root[data-theme="light"] .modal-backdrop{background:rgba(24,32,46,.35)}
+:root[data-theme="light"] .transform-panel{box-shadow:0 8px 24px rgba(20,32,56,.16)}
+:root[data-theme="light"] .ctrl .switch::after{background:#ffffff;box-shadow:0 1px 2px rgba(20,32,56,.3)}
+:root[data-theme="light"] .el-row:hover{background:var(--panel-2)}
+
+/* plan area: a light sheet like the plan editor's paper */
+:root[data-theme="light"] .stage::before{background:none}
+:root[data-theme="light"] .stage .floor-tint{background:transparent}
+:root[data-theme="light"] .stage .region-shade{border-color:rgba(20,32,56,.12)}
+:root[data-theme="light"] .stage .region-shade .lbl{color:#465268;background:rgba(255,255,255,.85);border-color:rgba(20,32,56,.12)}
+:root[data-theme="light"] .stage .cg-label{color:rgba(47,79,140,.8);text-shadow:none}
+:root[data-theme="light"] .stage .coord-grid .cg-line{stroke:rgba(47,79,140,.12)}
+:root[data-theme="light"] .stage .coord-grid .cg-major{stroke:rgba(47,79,140,.26)}
+
+/* elements on the plan: dark labels on the tinted boxes */
+:root[data-theme="light"] .zone{
+  color:#18202e;border-color:rgba(24,32,46,.35);
+  box-shadow:0 1px 3px rgba(20,32,56,.18);
+}
+:root[data-theme="light"] .zone:hover{box-shadow:0 2px 8px rgba(20,32,56,.22), 0 0 0 2px rgba(37,99,216,.45)}
+:root[data-theme="light"] .zone .row1{text-shadow:none}
+:root[data-theme="light"] .zone .row1 .warn-ico{color:#b86e00;filter:none}
+:root[data-theme="light"] .zone .row1 .warn-ico.crit{color:#c4152f}
+:root[data-theme="light"] .zone .tag{color:#465268}
+:root[data-theme="light"] .zone .badge{background:rgba(255,255,255,.85);border-color:rgba(24,32,46,.18);color:#18202e}
+:root[data-theme="light"] .zone.shape-only{border-color:rgba(24,32,46,.18)}
+:root[data-theme="light"] .zone.shape-only .row1{background:rgba(255,255,255,.88)}
+:root[data-theme="light"] .zone.r0{background:rgba(120,132,155,.16);border-color:rgba(90,102,125,.55)}
+:root[data-theme="light"] .zone.fixed{background:rgba(120,132,155,.14)}
+:root[data-theme="light"] .zone .composite-svg .fp{fill:rgba(24,32,46,.08)}
+
+/* notices, chips, results */
+:root[data-theme="light"] .notice-banner{background:rgba(37,99,216,.06);border-color:rgba(37,99,216,.25)}
+:root[data-theme="light"] .tl-play{color:#ffffff}
+:root[data-theme="light"] #issuesCard .wcard{background:var(--panel-2)}
+:root[data-theme="light"] .sim-row b[style*="--good"]{filter:none}
+
+/* the Element Builder (opened from the plan editor) keeps the page theme */
+:root[data-theme="light"] .shape-canvas .grid-line{stroke:rgba(20,32,56,.08)}
+:root[data-theme="light"] .shape-canvas .center-line{stroke:rgba(20,32,56,.2)}
+:root[data-theme="light"] .struct-canvas .grid-line{stroke:rgba(20,32,56,.08)}

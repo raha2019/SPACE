@@ -1,0 +1,52 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "wall-tv-65",
+  "rev": 1,
+  "category": "facility",
+  "label": "Wall-mounted TV / Display (65 in)",
+  "short": "TV",
+  "elementClass": "amenity",
+  "subtype": "display",
+  "widthFt": 4.8,
+  "depthFt": 0.3,
+  "generic": true,
+  "description": "A wall-mounted screen for schedules, safety slides or a class.",
+  "valueNotes": "PLACEHOLDER: a 65-in screen is about 4.8 ft wide. Its viewing area (16 ft in front, 35 degrees each side) only notes tall items standing in front of it (machines, shelves, cabinets); it is not scored.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 90,
+      "length": 40
+    },
+    "operatorFootprints": [],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "viewZone": {
+      "ft": 16,
+      "spread": 35
+    },
+    "placeholder": true
+  },
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

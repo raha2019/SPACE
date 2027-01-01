@@ -1,0 +1,100 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "formlabs-form-4l",
+  "category": "3d-printing",
+  "label": "Formlabs Form 4L large-format resin printer",
+  "short": "Form 4L",
+  "make": "Formlabs",
+  "model": "Form 4L",
+  "elementClass": "tool",
+  "widthFt": 2.18,
+  "depthFt": 1.73,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 50,
+  "usageShare": 0.4,
+  "flammability": 1,
+  "fumes": 2,
+  "chemical": 3,
+  "ppe": [
+    "gloves",
+    "eye",
+    "training"
+  ],
+  "safetyPractices": "Nitrile gloves and eye protection when handling resin or parts; wipe spills immediately; keep the area ventilated; cured-waste and IPA disposal per local rules. Two people to lift the 129 lb printer; set it on a level table rated for its weight, away from machines that make dust or sparks.",
+  "specs": {
+    "widthIn": 26.1,
+    "depthIn": 20.8,
+    "heightIn": 31.3,
+    "weightLb": 129,
+    "power": "100-240 VAC, maximum 9 A, 50/60 Hz, 900 W",
+    "workArea": "353 x 196 x 350 mm (13.9 x 7.7 x 13.8 in), 24.2 L",
+    "clearanceIn": "minimum access envelope 35.0 W x 46.0 D x 32.0 H in (Formlabs workspace guide)",
+    "other": "Large-format MSLA (Low Force Display). Prints taller than 30.5 cm (12 in) need the resin tank removed to take the part off. Post-processing is separate: Form 4L Finish Kit needs 21.7 x 33.5 x 35.4 in, Form Wash L 40 x 48 x 48 in and Form Cure L V2 23.6 x 43.3 x 22.0 in of access space."
+  },
+  "sources": [
+    "https://formlabs.com/3d-printers/form-4l/",
+    "https://formlabs.com/support/Preparing-your-workspace-for-the-Form-4L-generation-printer/",
+    "https://hawkridgesys.com/formlabs-form-4l-3d-printer",
+    "https://formlabs.com/store/3d-printers/form-4l/",
+    "https://formlabs.com/3d-printers/resin/tech-specs/"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://formlabs.com/3d-printers/form-4l/"
+    },
+    {
+      "label": "Preparing your workspace for the Form 4L (access space, power)",
+      "url": "https://formlabs.com/support/Preparing-your-workspace-for-the-Form-4L-generation-printer/"
+    }
+  ],
+  "valueNotes": "Build volume from Formlabs' Form 4L product page. Minimum access envelope 88.9 x 116.8 x 81.3 cm, power (900 W, max 9 A), Finish Kit / Form Wash L / Form Cure L V2 access sizes and the advice to keep it away from dust- and spark-producing machinery from Formlabs' Form 4L workspace guide. Printer size 66.4 x 52.8 x 79.4 cm and weight 58.5 kg from reseller Hawk Ridge Systems' spec table (Formlabs' own tech-spec pages did not show the Form 4L column to automated reads). Benchtop: kept true like the Form 4. Formlabs' store page and workspace guide list no stand or cart for the Form 4L, and at 31 in tall it is meant to sit on a sturdy table (rated for 129 lb plus resin); add it on a table in the plan. Formlabs publishes no noise figure; 50 dBA is estimated, equal to the Form 4. Ratings and usageShare are SPACE estimates kept equal to the Form 4; chemical 3 reflects uncured resin handling. Operator zone kept at the Form 4's 2 ft in front. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 107.803,
+        "w": 100,
+        "h": 115.607
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

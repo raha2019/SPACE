@@ -1,0 +1,109 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "doall-c-916",
+  "category": "metal",
+  "label": "DoAll C-916 9 x 16 in horizontal bandsaw",
+  "short": "C-916",
+  "make": "DoAll",
+  "model": "C-916 horizontal band sawing machine (9 x 16 in)",
+  "elementClass": "tool",
+  "widthFt": 6.5,
+  "depthFt": 4.75,
+  "risk": 3,
+  "noiseDba": 85,
+  "usageShare": 0.2,
+  "flammability": 1,
+  "fumes": 0,
+  "chemical": 1,
+  "ppe": [
+    "eye",
+    "hearing"
+  ],
+  "safetyPractices": "Stop the machine before reaching into the cutting area; band wheel covers closed before tensioning or starting; hands away from the moving band; clear cut-offs with a hook or rake; gloves only for handling bands, never while cutting; avoid skin contact with coolant.",
+  "specs": {
+    "widthIn": 78,
+    "depthIn": 57,
+    "heightIn": 72.5,
+    "weightLb": 1000,
+    "power": "2 HP drive motor; 3-phase at the voltage ordered (208 V and 440 V units appear in dealer listings); check the nameplate and electrical schematic",
+    "workArea": "9 in high x 16 in wide rectangular, 10-3/4 in round at 90°; vise bed carries up to 1,800 lb evenly spread",
+    "other": "Approximate floor space 78 x 57 in; head-down height 53-1/8 in, head-up height 72-1/2 in. Band 157-159 in long, 1 in wide, 0.035 in gage; 105-275 fpm variable band speed; 14-1/2 in wheels. Flood coolant: 5 gal (19 L) reservoir and pump under the right wheel door. Weight about 1,000 lb (dealer data; 1,200-1,310 lb listed for automatic C-916A units and units with conveyors). Variants: C-916M (manual), C-916A (automatic feed), C-916S (swivel head)."
+  },
+  "sources": [
+    "https://www.manualslib.com/manual/3658271/Doall-C-916.html",
+    "https://www.manualslib.com/manual/4718419/Doall-C-916m.html",
+    "https://me.berkeley.edu/facility/doall-c916m-horizontal-band-saw/",
+    "https://www.aucto.com/data/doall-c-916",
+    "https://surplusrecord.com/listing/9-x-16-doall-c-916-horizontal-bandsaw-1-x-0-035-x-158-blade-105-275-fpm-14-wheel-2-hp-manual-clamp-1061426/"
+  ],
+  "docs": [
+    {
+      "label": "Instruction manual (ManualsLib)",
+      "url": "https://www.manualslib.com/manual/3658271/Doall-C-916.html"
+    },
+    {
+      "label": "C-916M operator's manual (ManualsLib)",
+      "url": "https://www.manualslib.com/manual/4718419/Doall-C-916m.html"
+    }
+  ],
+  "valueNotes": "Model confirmed: DoAll C-916 (discontinued; DoAll no longer posts a product page, so the old instruction manual is the source). Floor space 78 x 57 in, head-down / head-up heights, 9 x 16 in and 10-3/4 in capacities, 1,800 lb load, band size and the 5 gal coolant reservoir are from the DoAll C-916 instruction manual (read via ManualsLib). 2 HP, 105-275 fpm and 14-1/2 in wheels are from the UC Berkeley facility page and dealer listings. Weight is NOT in the manual: about 1,000 lb is from dealer data (aucto), other listings give 1,200-1,310 lb with options. Voltage depends on the unit; check the nameplate. noiseDba is estimated: no published figure; kept at the generic horizontal bandsaw's 85 dBA. Ratings and usageShare are kept from the generic horizontal bandsaw, except chemical 1 (flood coolant: avoid skin contact) and a water block for the 5 gal coolant system (spill risk, no drain). The manual asks for room to feed and remove stock and for head elevation, door opening and maintenance, but gives no clearance figure. Work zones (operator 3 ft in front, 4 x 2 ft stock zone on the left, sizes in feet kept from the generic) are PLACEHOLDER estimates; stock usually enters from one end, so flip the stock zone if yours feeds from the right.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 81.579,
+        "w": 100,
+        "h": 63.158
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [
+      {
+        "type": "shape",
+        "offsetX": -80.769,
+        "offsetY": 0,
+        "w": 61.538,
+        "h": 42.105
+      }
+    ],
+    "placeholder": true
+  },
+  "water": {
+    "drain": false,
+    "leak": 1
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-28",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

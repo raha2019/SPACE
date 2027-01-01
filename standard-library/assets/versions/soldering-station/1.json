@@ -1,0 +1,69 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "soldering-station",
+  "rev": 1,
+  "category": "electronics",
+  "label": "Soldering Station",
+  "short": "Soldering",
+  "elementClass": "tool",
+  "widthFt": 2,
+  "depthFt": 1.5,
+  "benchtop": true,
+  "risk": 2,
+  "noiseDba": 45,
+  "usageShare": 0.5,
+  "flammability": 2,
+  "fumes": 3,
+  "chemical": 1,
+  "ppe": [
+    "eye"
+  ],
+  "safetyPractices": "Fume extraction at the joint; wash hands after handling solder.",
+  "generic": true,
+  "valueNotes": "noiseDba = typical A-weighted level at the operator while working (midpoint of published ranges for the machine type). usageShare = share of open hours the machine typically runs. flammability / fumes / chemical are SPACE 0-4 ratings. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 116.667,
+        "w": 100,
+        "h": 133.333
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-27",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

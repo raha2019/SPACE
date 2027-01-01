@@ -1,0 +1,111 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "powermatic-3520c",
+  "rev": 1,
+  "category": "wood",
+  "label": "Powermatic 3520C 20 x 35 in wood lathe",
+  "short": "3520C",
+  "make": "Powermatic",
+  "model": "3520C (1353001), 2 HP, 230 V 1-phase input",
+  "elementClass": "tool",
+  "widthFt": 5.79,
+  "depthFt": 3.04,
+  "risk": 4,
+  "noiseDba": 88,
+  "usageShare": 0.2,
+  "flammability": 2,
+  "fumes": 0,
+  "chemical": 0,
+  "ppe": [
+    "faceshield",
+    "eye",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Check the blank for cracks, checks and knots and make sure glue joints are cured. Turn the tool rest by hand before starting. Start at the lowest speed and bring it up to a safe speed for the size of the work, and lower it if anything vibrates. Take the tool rest off before sanding or finishing. Face shield over safety glasses; no gloves, loose sleeves or jewelry.",
+  "specs": {
+    "widthIn": 69.5,
+    "depthIn": 36.5,
+    "heightIn": 47,
+    "weightLb": 726,
+    "power": "2 HP (1.5 kW) TEFC 3-phase motor on a VFD; input 230 V single-phase, 60 Hz, 10 A; 20 A circuit recommended; plug not supplied (hard-wire or fit a 240 V plug). Most VFD lathes do not work on standard GFCI outlets.",
+    "workArea": "20 in swing over bed (15-3/4 in over tool rest base); 36 in between centers (56 in with the optional 20 in bed extension); 38 in max outboard turning with the extension in low position",
+    "other": "Variable speed 15-1,200 / 40-3,200 RPM (2-step pulley), forward/reverse; spindle 1-1/4 x 8 TPI, #2 Morse taper, 48 indexing positions. Floor to spindle centerline 40-5/8 in (+4 in with riser blocks). Overall 69-1/2 L x 36-1/2 W x 47 H in (+4 in with riser blocks); stand footprint 51-3/4 x 24 in. Shipping weight 770 lb. Sound emission without load 78 dB at 20 in from the motor (manual)."
+  },
+  "sources": [
+    "https://www.powermatic.com/3520c-35-by-20-inch-lathe-2hp-1ph-220v",
+    "https://assets.jpwindustries.com/m/4310794e10611814/original/3520C-Manual.pdf"
+  ],
+  "docs": [
+    {
+      "label": "Product page",
+      "url": "https://www.powermatic.com/3520c-35-by-20-inch-lathe-2hp-1ph-220v"
+    },
+    {
+      "label": "Manual (Edition 8, 01/2026, with specifications)",
+      "url": "https://assets.jpwindustries.com/m/4310794e10611814/original/3520C-Manual.pdf"
+    }
+  ],
+  "valueNotes": "Model ASSUMED: the shop lists only a Powermatic wood lathe. The 3520 series is Powermatic's flagship and most common full-size lathe, and the 3520C (1353001) is the current version, so it was used. Older 3520A/B units are close in size. Overall 69-1/2 x 36-1/2 x 47 in (L x W x H), stand footprint, 726 lb, electrical, capacities, speeds, spindle height and noise are from the specification table of Powermatic's 3520C manual (Edition 8, 01/2026). The product page gives the same swing, between-centers and speed values. The lathe is worked from its long side, so width here is the 69-1/2 in length and depth is the 36-1/2 in front to back (tool rest and handles included). noiseDba 78 is Powermatic's published sound emission with no load (78 dB at 20 in from the motor). Turning and sanding are louder (the generic lathe uses 88 dB(A)), so measure your own. Ratings, PPE and usageShare are kept from the generic wood lathe. Work zones are kept from the generic in feet: a 6 ft wide x 3 ft operator zone in front, a 2 ft maintenance zone behind, and the kickback (thrown-work) vector toward the operator. They are PLACEHOLDER estimates. Thrown work also leaves the lathe in line with the blank, so check the zones against your space. noiseDba 88: the published 78 dB is measured without a cut, so SPACE uses the louder of that and the typical working level for this kind of machine.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 99.342,
+        "w": 103.627,
+        "h": 98.684
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -82.895,
+        "w": 103.627,
+        "h": 65.789
+      }
+    ],
+    "kickbackVectors": [
+      {
+        "type": "vector",
+        "offsetX": 0,
+        "offsetY": 50,
+        "angle": 90,
+        "angleSpread": 25
+      }
+    ],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "published": {
+    "rev": 1,
+    "date": "2026-12-28",
+    "note": "In the first published library",
+    "by": {
+      "github": "raha2019"
+    },
+    "approvedBy": {
+      "github": "raha2019"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "tormach-1100mx",
+  "category": "cnc",
+  "label": "Tormach 1100MX CNC mill",
+  "short": "1100MX",
+  "make": "Tormach",
+  "model": "1100MX",
+  "elementClass": "tool",
+  "widthFt": 5.8,
+  "depthFt": 4.7,
+  "risk": 4,
+  "noiseDba": 70,
+  "usageShare": 0.25,
+  "flammability": 1,
+  "fumes": 1,
+  "chemical": 2,
+  "ppe": [
+    "eye",
+    "hearing",
+    "closedtoe",
+    "noLoose",
+    "training"
+  ],
+  "safetyPractices": "Doors closed while the spindle runs; never reach in near a turning tool; chips with a brush, not hands; manage coolant mist and skin contact.",
+  "specs": {
+    "widthIn": 69,
+    "depthIn": 56.5,
+    "heightIn": 96,
+    "weightLb": 1600,
+    "power": "230 VAC single-phase, 50/60 Hz, 20 A breaker; NEMA 6-20P plug (needs a 6-20R receptacle)",
+    "workArea": "18 x 11 x 16.25 in travels (X/Y/Z); 34 x 9.5 in table",
+    "other": "2 hp (1.49 kW) BT30 spindle, 10,000 rpm. Typical system weight 1,600 lb (1,850 lb with ATC); 500 lb max on table. Coolant system and full enclosure are accessories."
+  },
+  "sources": [
+    "https://tormach.com/support/mill/1100mx-technical-specifications",
+    "https://tormach.com/media/asset/u/m/um10540_1100m_1223a_web.pdf",
+    "https://tormach.com/support/mill/pcnc-1100-technical-specifications"
+  ],
+  "valueNotes": "SUBSTITUTED: the PCNC 1100 (1.5 hp, 1,130 lb without stand) is now listed only under upgrades; the 1100MX is Tormach's current 1100-class mill. Footprint 69 x 56.5 in, height 96 in, weight and power from Tormach's 1100MX spec page. noiseDba is published for the 1100M (same frame): 70 dB(A) at the operator station with axes moving and spindle running, not cutting; cutting is louder. Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 81.915,
+        "w": 100,
+        "h": 63.83
+      }
+    ],
+    "maintenanceFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": -76.596,
+        "w": 100,
+        "h": 53.191
+      }
+    ],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "water": {
+    "drain": false,
+    "leak": 1
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}

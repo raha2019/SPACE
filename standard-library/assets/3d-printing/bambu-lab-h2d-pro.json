@@ -1,0 +1,86 @@
+{
+  "kind": "space-asset",
+  "version": 1,
+  "id": "bambu-lab-h2d-pro",
+  "category": "3d-printing",
+  "label": "Bambu Lab H2D Pro 3D printer",
+  "short": "H2D Pro",
+  "make": "Bambu Lab",
+  "model": "H2D Pro",
+  "elementClass": "tool",
+  "widthFt": 1.6,
+  "depthFt": 1.7,
+  "benchtop": true,
+  "risk": 1,
+  "noiseDba": 55,
+  "usageShare": 0.6,
+  "flammability": 2,
+  "fumes": 2,
+  "chemical": 1,
+  "ppe": [
+    "training"
+  ],
+  "safetyPractices": "Let the nozzle and bed cool before reaching in; keep the door closed and filters current when printing ABS/ASA/PC; do not leave overnight jobs without a smoke detector nearby.",
+  "specs": {
+    "widthIn": 19.4,
+    "depthIn": 20.2,
+    "heightIn": 24.6,
+    "weightLb": 68.3,
+    "power": "100-120 VAC / 200-240 VAC, 50/60 Hz; max 2200 W @ 220 V, 1320 W @ 110 V; average 1050 W",
+    "workArea": "325 x 320 x 325 mm single nozzle; 300 x 320 x 325 mm both nozzles",
+    "other": "Enclosed dual-nozzle FFF, 350 C nozzle, 65 C active chamber heating. G3 pre-filter + H12 HEPA + activated-carbon filter. Ethernet (RJ45), 802.1X, WPA2-Enterprise, physical network kill switches, removable network module."
+  },
+  "sources": [
+    "https://emona.com.au/wp-content/uploads/2025/09/Bambu-Lab-H2D-PRO_Emona.pdf",
+    "https://3dprintingindustry.com/news/bambu-lab-launches-the-h2d-pro-with-new-network-security-features-technical-specifications-and-pricing-242974/",
+    "https://3dprintingindustry.com/news/bambu-lab-discontinues-the-x1-series-after-four-years-on-the-market-250791/",
+    "https://3dprintergear.com.au/assets/brochures/BL_X1E.pdf"
+  ],
+  "valueNotes": "SUBSTITUTED: the X1E (with X1/X1C) ceased production on 31 March 2026; the H2D Pro is Bambu's current enterprise model with the X1E's network-security features. For reference the X1E is 389 x 389 x 457 mm, 16 kg, 1400 W @ 220 V (Bambu X1E spec sheet). H2D Pro dimensions 492 x 514 x 626 mm, 31 kg and power from Bambu's spec sheet (via Emona) and 3D Printing Industry. noiseDba is estimated (Bambu publishes none for this model). Ratings are SPACE estimates. Work zones (operator, maintenance, kickback, material) are PLACEHOLDER guesses by machine type; check them against the manual and your space.",
+  "footprint": {
+    "shapes": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100,
+        "rotation": 0
+      }
+    ],
+    "principalAxis": {
+      "angle": 0,
+      "length": 40
+    },
+    "operatorFootprints": [
+      {
+        "type": "shape",
+        "offsetX": 0,
+        "offsetY": 108.824,
+        "w": 100,
+        "h": 117.647
+      }
+    ],
+    "maintenanceFootprints": [],
+    "kickbackVectors": [],
+    "materialVectors": [],
+    "placeholder": true
+  },
+  "fireClasses": [
+    "A",
+    "C"
+  ],
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-27",
+      "note": "In the first published library",
+      "by": {
+        "github": "raha2019"
+      },
+      "approvedBy": {
+        "github": "raha2019"
+      }
+    }
+  ]
+}
