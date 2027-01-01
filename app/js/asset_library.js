@@ -25,7 +25,10 @@
    ================================================================== */
 (function(){
 
-const INDEX_URL = "library/assets/index.json";   // the server serves standard-library/ as library/
+// app/serve.py serves standard-library/ as library/. A static host (GitHub Pages) serves the
+// repository as it is, so there the folder is found one level up, beside app/.
+const INDEX_URLS = ["library/assets/index.json", "../standard-library/assets/index.json"];
+let indexUrl = INDEX_URLS[0];   // the one that answered
 const PPE_KEYS = ["eye","hearing","gloves","respirator","faceshield","closedtoe","apron","noLoose","training"];
 const GEOM_KEYS = ["shapes","principalAxis","operatorFootprints","maintenanceFootprints","kickbackVectors","materialVectors","zoneSpec","activityZones","approachZone","viewZone"];
 const ZONE_KEYS = ["principalAxis","operatorFootprints","maintenanceFootprints","kickbackVectors","materialVectors","zoneSpec","activityZones","approachZone","viewZone"];
@@ -187,10 +190,11 @@ function loadStarter(){
   if(_starter) return Promise.resolve(_starter);
   if(_starterLoading) return _starterLoading;
   const getJson = url => fetch(url, { cache:"no-store" }).then(r => { if(!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
-  _starterLoading = getJson(INDEX_URL)
+  _starterLoading = getJson(INDEX_URLS[0])
+    .catch(() => getJson(indexUrl = INDEX_URLS[1]))
     .then(idx => {
       if(!idx || idx.kind !== "space-asset-index" || !Array.isArray(idx.files)) throw new Error("standard-library/assets/index.json is not an asset index");
-      const base = INDEX_URL.replace(/[^/]+$/, "");
+      const base = indexUrl.replace(/[^/]+$/, "");
       return Promise.all(idx.files.map(f => getJson(base + f).then(a => a, e => { _starterSkipped.push(`${f}: ${e.message}`); return null; })))
         .then(list => {
           const lib = { kind:"space-asset-library", version:1, name:idx.name || "SPACE standard library", description:idx.description || "",
@@ -729,14 +733,14 @@ const KIT_CAT = "workstations";
    index.json lists which ones exist. A copy is the item at that version plus "published":
    that version's history entry (who published and approved it). */
 let _versions = {};
-const VERSIONS_URL = INDEX_URL.replace(/[^/]+$/, "") + "versions/";
+const versionsUrl = () => indexUrl.replace(/[^/]+$/, "") + "versions/";
 function savedVersions(id){ const v = _versions[id]; return v && v.copies ? Object.keys(v.copies).map(Number).sort((a, b) => a - b) : []; }
 const hasCopy = (id, rev) => savedVersions(id).includes(+rev);
 const _verCache = new Map();
 function fetchVersion(id, rev){
   if(!hasCopy(id, rev)) return Promise.resolve(null);
   const k = id + "@" + rev; if(_verCache.has(k)) return _verCache.get(k);
-  const p = fetch(VERSIONS_URL + encodeURIComponent(id) + "/" + (+rev) + ".json", { cache:"no-store" })
+  const p = fetch(versionsUrl() + encodeURIComponent(id) + "/" + (+rev) + ".json", { cache:"no-store" })
     .then(r => r.ok ? r.json() : null).then(_fromCopy).catch(() => null);
   _verCache.set(k, p); return p;
 }

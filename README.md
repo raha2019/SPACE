@@ -9,7 +9,9 @@
 
 Plan a makerspace, check the layout for safety and accessibility,<br>and compare the next version before you move a single machine.
 
-[Run it](#run-it) · [What it does](#what-it-does) · [Standard library](standard-library) · [Contribute](.github/CONTRIBUTING.md)
+**[Open SPACE →](https://raha2019.github.io/SPACE/app/)**
+
+[What it does](#what-it-does) · [Standard library](standard-library) · [Contribute](.github/CONTRIBUTING.md)
 
 </div>
 
@@ -33,19 +35,10 @@ Plan a makerspace, check the layout for safety and accessibility,<br>and compare
 > SPACE gives recommendations, not approvals. Its results are estimates, and some library values are
 > first guesses. Read the [disclaimer](app/docs/DISCLAIMER.md) before you build, buy or move anything.
 
-## Run it
+## Use it
 
-SPACE runs on your computer, in your browser. There is no account, and your projects stay in that browser.
-
-1. Install [Python 3](https://www.python.org/downloads/).
-2. Download this repository (**Code → Download ZIP**) and unzip it.
-3. In that folder, run:
-
-   ```sh
-   python app/serve.py
-   ```
-
-4. Open <http://127.0.0.1:8123>.
+**Open <https://raha2019.github.io/SPACE/app/>** in your browser. There is nothing to install and no account,
+and your projects stay in that browser. Export a project to back it up or move it to another computer.
 
 ## What's in this repository
 
@@ -59,8 +52,15 @@ SPACE runs on your computer, in your browser. There is no account, and your proj
 **Add your machines.** Items and corrections from any makerspace are welcome, and you don't need to
 write code: see [Contributing](.github/CONTRIBUTING.md).
 
-**Work on the app.** Start with the [architecture](app/docs/ARCHITECTURE.md). With
-[Node.js](https://nodejs.org) installed:
+**Work on the app.** Start with the [architecture](app/docs/ARCHITECTURE.md). To run your own copy,
+install [Python 3](https://www.python.org/downloads/), download or clone this repository, and in that
+folder run:
+
+```sh
+python app/serve.py
+```
+
+Then open <http://127.0.0.1:8123>. To run the tests, install [Node.js](https://nodejs.org), then:
 
 ```sh
 cd app
